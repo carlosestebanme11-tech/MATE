@@ -2420,7 +2420,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     async function begin(q,ix,pr){
       for(let n=0;n<150&&!$('#ovTap').hidden;n++)await sleep(100);
       if(pr&&pr.gm==='x'){
-        const it=q.slice(0,20).map(t=>String(t).slice(0,40)).filter(FAC.valid);if(!it.length)return;
+        const it=q.slice(0,20).map(t=>String(t).slice(0,220)).filter(FAC.valid);if(!it.length)return;
         $('#ovRoom').hidden=true;hideRoomOvl();$('#ovMenu').hidden=true;$('#ovStart').hidden=true;FAC.room(it,ix);return;
       }
       FAC.hide();$('#ovMenu').hidden=true;
@@ -2736,6 +2736,7 @@ const FAC=(()=>{
   const css=document.createElement('style');
   css.textContent='#ovFac{position:fixed;inset:0;z-index:95;overflow:auto;background:#0b0628;color:#f4f1ff;font-family:var(--mono);padding:14px 16px 28px}#ovFac[hidden]{display:none}.fw{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px;text-align:center}.ftop{display:flex;justify-content:space-between;align-items:center;gap:8px}.ftop b{font-family:var(--display);font-size:20px;color:#22d3ee}.fq{font-weight:800;font-size:clamp(22px,7vw,34px);padding:14px 8px;border:2px solid #a78bfa;border-radius:12px;background:#14104a}.fans{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:19px;font-weight:800;color:#facc15}.fans input{width:58px;height:44px;text-align:center;font:inherit;color:#f4f1ff;background:#14104a;border:2px solid #6d5bd0;border-radius:8px}.fsteps{display:flex;flex-direction:column;gap:8px}.fs{padding:8px;border-radius:10px;border:1.5px solid #3a2f8f;background:#0e0840;font-size:14px;line-height:1.5;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}.fs.res{font-size:clamp(17px,5.4vw,24px);font-weight:800;color:#4ade80;border:3px solid #4ade80;box-shadow:0 0 22px rgba(74,222,128,.6)}.fconf{position:fixed;top:45%;left:50%;width:8px;height:8px;z-index:99;pointer-events:none;animation:fconf 1.2s ease-out forwards}@keyframes fconf{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}#ovFac [hidden]{display:none!important}.ftop{flex-wrap:wrap}.ftop .btn{padding:8px 10px;font-size:12px}.fcol{display:flex;flex-direction:column;gap:12px}.fans label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#c4b5fd}.fitem{display:flex;gap:8px;align-items:center;text-align:left;border:1.5px solid #3a2f8f;border-radius:10px;padding:8px}.fitem span{flex:1}.fitem button{min-width:40px;min-height:34px;background:#14104a;color:#c4b5fd;border:1.5px solid #6d5bd0;border-radius:8px}body.stu #fTut,body.stu #fBack,body.host #fBack{display:none}#fMsg{min-height:20px;margin:0;font-size:13px}';
   css.textContent+='.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25}.frac>span{padding:0 .3em}.frac>span+span{border-top:2px solid currentColor}.fcolx{flex-direction:column;align-items:stretch}.fopt{font:800 18px var(--mono);color:#f4f1ff;background:#14104a;border:2px solid #6d5bd0;border-radius:12px;padding:12px;min-height:52px;cursor:pointer}.fopt.good{border-color:#4ade80;background:#0f3d2c}.fopt.bad{border-color:#f472b6;opacity:.55}.fpair{display:flex;align-items:center;gap:8px;text-align:left;font-weight:800}.fpair span{flex:1}.fpair select{font:800 18px var(--mono);min-width:64px;min-height:44px;border-radius:8px}.fkey{text-align:left;border:1.5px dashed #6d5bd0;border-radius:8px;padding:8px}#fNums[hidden],#fFields[hidden],#fExpr[hidden]{display:none}';
+  css.textContent+='.sqrt{border-top:2px solid currentColor;padding:0 .1em;margin-right:.1em}.fed{display:flex;flex-direction:column;gap:10px;border:2px solid #6d5bd0;border-radius:12px;padding:12px}.fed[hidden]{display:none}.fed h3{margin:0;font-size:17px}.fedB,.fedF{display:flex;flex-direction:column;gap:6px}.fedF i{display:block;height:3px;background:#f4f1ff;border-radius:2px}.fedIn{width:100%;box-sizing:border-box;text-align:center;font:800 18px var(--mono);background:#14104a;color:#f4f1ff;border:2px solid #6d5bd0;border-radius:8px;padding:9px}.fedO{display:flex;gap:8px;justify-content:center}.fedO select,.fedO button{font:700 15px var(--mono);min-height:40px;border-radius:8px}.fedK{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.fedK button{min-height:42px;font:800 16px var(--mono);border-radius:8px;border:1.5px solid #6d5bd0;background:#2a2270;color:#fff}.fed label{display:flex;flex-direction:column;gap:5px;font-size:13px}.fedV{display:flex;flex-direction:column;gap:6px;overflow-x:auto}.fedV:empty{display:none}.fq,.fopt,.fs{overflow-x:auto}';
   document.head.appendChild(css);
   const ov=document.createElement('div');ov.id='ovFac';ov.hidden=true;
   ov.innerHTML='<div class="fw"><div class="ftop"><b id="fName"></b><span><button type="button" class="btn" id="fRoom">Sala</button> <button type="button" class="btn" id="fTut">🔒 Tutor</button> <button type="button" class="btn" id="fBack">☰ Menú</button></span></div><div id="fPinBox" class="fans" hidden><input id="fPin" type="password" inputmode="numeric" maxlength="4" aria-label="PIN del tutor" style="width:150px" placeholder="PIN"><button type="button" class="btn pri" id="fPinOk">Entrar</button></div><div id="fPlay" class="fcol"><section class="hud"><div class="hearts">vidas<b id="fLives"></b></div><div>puntos<b id="fScore"></b></div><div>racha<b id="fStreak"></b></div><div>ejercicio<b id="fIdx"></b></div></section><p id="fTask" style="margin:0;color:#c4b5fd"></p><div class="fq" id="fQ"></div><div class="fans" id="fAns"></div><p id="fMsg" role="status"></p><button type="button" class="btn pri" id="fCheck">Comprobar</button><div class="fsteps" id="fSteps"></div><button type="button" class="btn good" id="fNext" hidden></button></div><div id="fTutor" class="fcol" hidden><p id="fHelp" style="margin:0;color:#c4b5fd"></p><input id="fExpr" class="field" autocomplete="off" spellcheck="false" aria-label="Ejercicio"><div id="fFields"></div><div id="fNums" class="fans"></div><button type="button" class="btn pri" id="fAdd">Agregar a la lista</button><button type="button" class="btn" id="fRand">Agregar uno al azar</button><p id="fNote" style="margin:0;color:#f472b6"></p><label><input type="checkbox" id="fUse"> Jugar con mi lista en este dispositivo</label><div id="fList" class="fcol"></div><div class="fsteps" id="fDemo"></div></div></div>';
@@ -2795,8 +2796,8 @@ const FAC=(()=>{
   const X=n=>'x '+(n<0?'− ':'+ ')+Math.abs(n);
   const F=(n,d)=>'⟦'+n+'|'+d+'⟧';
   const deep=(s,f)=>{const re=/⟦([^|⟦⟧]*)\|([^⟦⟧]*)⟧/g;let p;do{p=s;s=s.replace(re,f)}while(s!==p);return s};
-  const plain=s=>deep(s,(_,n,d)=>'('+n+')/('+d+')');
-  const rich=s=>deep(s,(_,n,d)=>'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>');
+  const plain=s=>deep(s.replace(/√⟨([^⟨⟩]*)⟩/g,(_,a)=>/^(\d+|[a-z])$/.test(a)?'√'+a:'√('+a+')'),(_,n,d)=>'('+n+')/('+d+')');
+  const rich=s=>deep(s.replace(/⟨([^⟨⟩]*)⟩/g,'<span class="sqrt">$1</span>'),(_,n,d)=>'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>');
   const MC=(task,q,opts,steps,res)=>({task,q,opts,steps,res,ok:v=>v===0});
   Object.assign(BUILD,{
     difcuad(a,b){
@@ -2901,8 +2902,232 @@ const FAC=(()=>{
   const ALGN={difcuad:'Diferencia de cuadrados',general:'Fórmula general',notable:'Fórmula notable',sintetica:'División sintética',completar:'Completación de cuadrados',combinacion:'Combinación de métodos',simplificar:'Simplificación algebraica',racionalizar:'Racionalización',fracciones:'Fracciones algebraicas',complejas:'Fracciones complejas'};
   const ALGF={difcuad:['a','b'],general:['a','m','n'],notable:['n₁','n₂','n₃','n₄'],sintetica:['raíz r','raíz s','raíz t'],completar:['k','m (1 o 2)'],combinacion:['tipo 1 o 2','a','b'],simplificar:['a','b'],racionalizar:['tipo 1, 2 o 3','a','b'],fracciones:['tipo 1, 2 o 3','a','b'],complejas:['tipo 1, 2 o 3','a']};
   const ALGH={difcuad:'a²x² − b², con a y b sin factor común.',general:'(ax + m)(x + n), con a de 2 a 5 y a, m sin factor común.',notable:'(x+n₁)², (x−n₂)², x³+n₃³, x³−n₄³ (de 1 a 9).',sintetica:'Polinomio (x−r)(x−s)(x−t), raíces de −5 a 5 sin cero. Se divide entre x − r.',completar:'x⁴ᵐ + 4k⁴, con k de 1 a 4.',combinacion:'1: ax³ − ab²x. 2: (x+a)² − b².',simplificar:'(x² − a²) / ((x + a)(x + b)).',racionalizar:'1: (x−a²)/(√x−a), b = 0. 2: a/(√x−√b). 3: (√(x+a)−b)/(x−(b²−a)).',fracciones:'1: multiplicación. 2: división. 3: suma. a y b de 1 a 9.',complejas:'Tres formas distintas; a de 2 a 12.'};
+  /* ---------- fracciones y raíces creadas por el tutor: se dibujan y se corrigen solas ---------- */
+  const FX=(()=>{
+    const fail=m=>{throw new Error(m)};
+    /* lectura */
+    function parseX(src){
+      const s=String(src).replace(/[−–]/g,'-').replace(/·|×/g,'*').replace(/÷|:/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'').toLowerCase();
+      if(!s)fail('Falta escribir una parte del ejercicio.');
+      const t=s.match(/\d+|[a-z]|√|[-+*/^()]|./g);let i=0,v='';
+      const E=()=>{let a=T();while(t[i]==='+'||t[i]==='-'){const o=t[i++];a={o,a,b:T()}}return a};
+      const T=()=>{let a=U();for(;;){if(t[i]==='*'||t[i]==='/'){const o=t[i++];a={o,a,b:U()}}else if(i<t.length&&/^([a-z]|√|\()/.test(t[i]))a={o:'j',a,b:U()};else return a}};
+      const U=()=>{if(t[i]==='-'){i++;return{o:'neg',a:U()}}return W()};
+      const W=()=>{let a=A();while(t[i]==='^'){i++;let p=t[i++];const par=p==='(';if(par)p=t[i++];if(!/^\d$/.test(p)||+p>8)fail('El exponente debe ser un número del 0 al 8.');if(par&&t[i++]!==')')fail('Falta cerrar un paréntesis.');a={o:'^',a,p:+p}}return a};
+      const A=()=>{const k=t[i++];if(k===undefined)fail('El ejercicio está incompleto.');
+        if(/^\d+$/.test(k)){if(k.length>5)fail('Usa números más pequeños.');return{o:'n',v:+k}}
+        if(/^[a-z]$/.test(k)){if(v&&v!==k)fail('Usa una sola letra en cada ejercicio.');v=k;return{o:'x'}}
+        if(k==='('){const a=E();if(t[i++]!==')')fail('Falta cerrar un paréntesis.');return a}
+        if(k==='√'){if(t[i]==='(')return{o:'r',a:A()};return{o:'r',a:A()}}
+        fail('No entiendo el signo «'+k+'».')};
+      const n=E();if(i!==t.length)fail('Revisa los paréntesis y los signos.');
+      return{n,v:v||'x'};
+    }
+    /* valor numérico (para comprobar que dos expresiones son iguales) */
+    const val=(e,x)=>{switch(e.o){case'n':return e.v;case'x':return x;case'neg':return-val(e.a,x);case'^':return val(e.a,x)**e.p;case'r':return Math.sqrt(val(e.a,x));case'+':return val(e.a,x)+val(e.b,x);case'-':return val(e.a,x)-val(e.b,x);case'/':return val(e.a,x)/val(e.b,x);default:return val(e.a,x)*val(e.b,x)}};
+    const PTS=[.0137,.0719,.213,.377,1.73,2.41,5.37,13.37,29.1,57.3,-.77,-3.31];
+    function equal(a,b){let n=0;for(const x of PTS){const p=val(a,x),q=val(b,x);if(!isFinite(p)||!isFinite(q))continue;if(Math.abs(p-q)>1e-6*Math.max(1,Math.abs(p),Math.abs(q)))return false;n++}return n>=3}
+    /* dibujo */
+    const SU='⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const lvl=e=>e.o==='+'||e.o==='-'?1:e.o==='*'||e.o==='j'||e.o==='neg'?2:3;
+    function show(e,v){
+      const w=(c,m)=>lvl(c)<m?'('+show(c,v)+')':show(c,v);
+      switch(e.o){
+        case'n':return String(e.v);case'x':return v;
+        case'neg':return'−'+w(e.a,2);
+        case'+':return show(e.a,v)+' + '+w(e.b,e.b.o==='neg'?3:1);
+        case'-':return show(e.a,v)+' − '+w(e.b,e.b.o==='neg'?3:2);
+        case'*':return w(e.a,2)+' · '+w(e.b,2);
+        case'j':return w(e.a,2)+(e.b.o==='n'||e.b.o==='neg'?' · ':'')+w(e.b,e.b.o==='neg'?3:2);
+        case'/':return'⟦'+show(e.a,v)+'|'+show(e.b,v)+'⟧';
+        case'^':return w(e.a,3)+(e.a.o==='^'?'':'')+SU[e.p];
+        case'r':return'√⟨'+show(e.a,v)+'⟩';
+      }
+    }
+    /* álgebra exacta: polinomios enteros (coeficiente i = grado i) */
+    const ab=a=>a<0n?-a:a,ig=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a};
+    const tr=p=>{while(p.length&&!p[p.length-1])p.pop();return p};
+    const pa=(a,b,s=1n)=>tr(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0n)+s*(b[i]||0n)));
+    const pm=(a,b)=>{if(!a.length||!b.length)return[];if(a.length+b.length>40)fail('El ejercicio es demasiado grande.');const r=Array(a.length+b.length-1).fill(0n);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return tr(r)};
+    const cont=p=>p.reduce((g,c)=>ig(g,c),0n)||1n;
+    const prim=p=>{const c=cont(p)*(p.length&&p[p.length-1]<0n?-1n:1n);return p.map(x=>x/c)};
+    const prem=(a,b)=>{a=a.slice();while(a.length>=b.length&&a.length){const k=a.length-b.length,la=a[a.length-1],lb=b[b.length-1];a=a.map(x=>x*lb);b.forEach((y,i)=>a[i+k]-=la*y);tr(a);if(a.length)a=prim(a)}return a};
+    const pg=(a,b)=>{a=prim(a);b=prim(b);while(b.length){[a,b]=[b,prem(a,b)];if(b.length)b=prim(b)}return a};
+    const pdiv=(a,b)=>{a=a.slice();const q=Array(Math.max(0,a.length-b.length+1)).fill(0n);while(a.length>=b.length&&a.length){const k=a.length-b.length,c=a[a.length-1]/b[b.length-1];if(c*b[b.length-1]!==a[a.length-1])return null;q[k]=c;b.forEach((y,i)=>a[i+k]-=c*y);tr(a)}return a.length?null:tr(q)};
+    const R=(n,d)=>{if(!d.length)fail('Hay una división entre cero.');if(!n.length)return{n:[],d:[1n]};const g=pg(n,d);n=pdiv(n,g);d=pdiv(d,g);let c=ig(cont(n),cont(d));if(d[d.length-1]<0n)c=-c;return{n:n.map(x=>x/c),d:d.map(x=>x/c)}};
+    const ra=(a,b,s=1n)=>R(pa(pm(a.n,b.d),pm(b.n,a.d),s),pm(a.d,b.d));
+    const rm=(a,b)=>R(pm(a.n,b.n),pm(a.d,b.d));
+    /* expresión = suma de (fracción de polinomios) · raíces */
+    function solveExpr(tree){
+      const rad=[];
+      const one=r=>{const m=new Map();if(r.n.length)m.set(0,r);return m};
+      const put=(m,k,r)=>{const s=m.has(k)?ra(m.get(k),r):r;if(s.n.length)m.set(k,s);else m.delete(k)};
+      const add=(a,b,s=1n)=>{const m=new Map(a);b.forEach((r,k)=>put(m,k,s<0n?{n:r.n.map(x=>-x),d:r.d}:r));return m};
+      const mul=(a,b)=>{const m=new Map();a.forEach((x,i)=>b.forEach((y,j)=>{let r=rm(x,y);rad.forEach((p,k)=>{if(i&j&(1<<k))r=rm(r,{n:p,d:[1n]})});put(m,i^j,r)}));return m};
+      const inv=z=>{
+        if(!z.size)fail('Hay una división entre cero.');
+        let bits=0;z.forEach((_,k)=>bits|=k);
+        if(!bits){const r=z.get(0);return one(R(r.d,r.n))}
+        const bit=bits&-bits,conj=new Map();z.forEach((r,k)=>conj.set(k,k&bit?{n:r.n.map(x=>-x),d:r.d}:r));
+        return mul(conj,inv(mul(z,conj)));
+      };
+      const go=e=>{
+        switch(e.o){
+          case'n':return one(R(e.v?[BigInt(e.v)]:[],[1n]));
+          case'x':return one(R([0n,1n],[1n]));
+          case'neg':return add(new Map(),go(e.a),-1n);
+          case'+':return add(go(e.a),go(e.b));
+          case'-':return add(go(e.a),go(e.b),-1n);
+          case'*':case'j':return mul(go(e.a),go(e.b));
+          case'/':return mul(go(e.a),inv(go(e.b)));
+          case'^':{let r=one(R([1n],[1n]));const a=go(e.a);for(let i=0;i<e.p;i++)r=mul(r,a);return r}
+          case'r':{
+            const a=go(e.a),r=a.get(0);
+            if(!a.size)return a;
+            if(a.size!==1||!r||r.d.length!==1||r.d[0]!==1n)fail('Dentro de la raíz solo puede ir un número o un polinomio.');
+            let p=r.n,k=1n;const c=cont(p);
+            for(let f=2n;f*f<=c&&f<2000n;f++)while(p.every(x=>x%(f*f)===0n)){p=p.map(x=>x/(f*f));k*=f}
+            if(p.length===1){const q=BigInt(Math.round(Math.sqrt(Number(p[0]))));if(p[0]<0n)fail('No hay raíz real de un número negativo.');if(q*q===p[0])return one(R([k*q],[1n]))}
+            let i=rad.findIndex(q=>q.length===p.length&&q.every((x,j)=>x===p[j]));
+            if(i<0){if(rad.length>=3)fail('Usa como máximo 3 raíces distintas.');i=rad.push(p)-1}
+            return new Map([[1<<i,R([k],[1n])]]);
+          }
+        }
+      };
+      return{z:go(tree),rad};
+    }
+    /* escritura del resultado, factorizado */
+    const poly=(p,v)=>{let s='';for(let i=p.length-1;i>=0;i--){const c=p[i];if(!c)continue;const m=ab(c),x=i===0?'':v+(i>1?String(i).replace(/\d/g,d=>SU[d]):'');s+=(s?(c<0n?' − ':' + '):(c<0n?'−':''))+(m===1n&&x?'':m)+x}return s||'0'};
+    function factor(p){
+      if(!p.length)return{k:0n,f:[]};
+      let k=cont(p)*(p[p.length-1]<0n?-1n:1n);p=p.map(x=>x/k);const f=[];
+      const push=q=>{const o=f.find(e=>e.q.join()===q.join());if(o)o.m++;else f.push({q,m:1})};
+      while(p.length>1&&!p[0]){push([0n,1n]);p=p.slice(1)}
+      const divs=n=>{n=Number(ab(n));const r=[];for(let i=1;i<=Math.min(n,2000);i++)if(n%i===0)r.push(BigInt(i));return r};
+      let found=true;
+      while(found&&p.length>2){found=false;
+        for(const a of divs(p[p.length-1])){for(const b of divs(p[0])){for(const s of[1n,-1n]){const q=[s*b,a];if(ig(a,b)!==1n)continue;const r=pdiv(p,q);if(r){push(q);p=r;found=true;break}}if(found)break}if(found)break}}
+      if(p.length>1)push(p);else k*=p[0];
+      return{k,f};
+    }
+    function prod(F,v,k){
+      if(k===undefined)k=F.k;
+      const single=F.f.length===1&&F.f[0].m===1&&(k===1n);
+      let s=F.f.map(e=>{const mono=e.q.length===2&&!e.q[0]&&e.q[1]===1n;return(mono?v:single?poly(e.q,v):'('+poly(e.q,v)+')')+(e.m>1?SU[e.m]||'^'+e.m:'')}).join('');
+      if(!F.f.length)return poly([k],v);
+      return(k===1n?'':k===-1n?'−':poly([k],v))+s;
+    }
+    function write(sol,v){
+      const{z,rad}=sol;if(!z.size)return'0';
+      if(z.size===1&&z.has(0)){const r=z.get(0),n=factor(r.n),d=factor(r.d);
+        const one=r.d.length===1&&r.d[0]===1n;
+        if(one)return n.f.length>1||(n.f.length===1&&(n.k!==1n||n.f[0].m>1))?prod(n,v):poly(r.n,v);
+        const neg=n.k<0n,top=prod(n,v,ab(n.k));return(neg?'−':'')+'⟦'+top+'|'+prod(d,v)+'⟧'}
+      let den=[1n],dk=1n;
+      z.forEach(r=>{const p=prim(r.d),g=pg(den,p);den=pm(den,pdiv(p,g));const c=cont(r.d);dk=dk/ig(dk,c)*c});
+      const D=den.map(x=>x*dk);let out='';
+      [...z.keys()].sort((a,b)=>(a===0)-(b===0)||a-b).forEach(key=>{
+        const r=z.get(key),num=pm(r.n,pdiv(D,r.d));
+        const roots=rad.map((p,i)=>key&(1<<i)?'√⟨'+poly(p,v)+'⟩':'').join('');
+        if(!roots){const c=poly(num,v);out+=out?(c[0]==='−'?' − '+c.slice(1):' + '+c):c;return}
+        let neg=num[num.length-1]<0n;const q=neg?num.map(x=>-x):num;
+        let c=poly(q,v);
+        {if(q.filter(x=>x).length>1)c='('+c+')';else if(c==='1')c=''}
+        out+=(out?(neg?' − ':' + '):(neg?'−':''))+c+roots;
+      });
+      return D.length===1&&D[0]===1n?out:'⟦'+out+'|'+prod(factor(D),v)+'⟧';
+    }
+    return{parseX,val,equal,show,solveExpr,write,factor,prod,poly};
+  })();
+  /* lo que se dibuja (con fracciones y raíces) vuelve a poder leerse */
+  const back=s=>{const re=/⟦([^|⟦⟧]*)\|([^⟦⟧]*)⟧/g;let p;do{p=s;s=s.replace(re,'(($1)/($2))')}while(s!==p);return s.replace(/⟨/g,'(').replace(/⟩/g,')').replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]/g,d=>'^'+'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d))};
+  const USERK=['simplificar','racionalizar','fracciones','complejas'];
+  const OPS={'*':' · ','/':' ÷ ','+':' + ','-':' − '};
+  /* código: "n;d" o "n;d;op;n;d…" y, opcional, "~respuesta" */
+  function custom(kind,body){
+    if(!USERK.includes(kind)||body.length>200)return null;
+    const[main,given='']=body.split('~'),p=main.split(';');
+    if((p.length+1)%3||p.length>8)fail2('Ejercicio incompleto.');
+    let src='',q='',v='';const parts=[],blocks=[];
+    for(let i=0;i<p.length;i+=3){
+      const n=FX.parseX(p[i]),d=p[i+1].trim()?FX.parseX(p[i+1]):null;
+      for(const e of[n,d]){if(e&&/[a-z]/i.test(back(FX.show(e.n,e.v)))){if(v&&v!==e.v)fail2('Usa una sola letra en cada ejercicio.');v=e.v}}
+      const tree=d?{o:'/',a:n.n,b:d.n}:n.n;blocks.push({n,d,tree});
+    }
+    v=v||'x';
+    let sum=null,term=null,sign='+';
+    blocks.forEach((b,i)=>{
+      const op=i?p[i*3-1]:'';if(i&&!OPS[op])fail2('Operación no válida.');
+      const t=blocks.length>1&&!b.d&&(b.tree.o==='+'||b.tree.o==='-');
+      q+=(i?OPS[op]:'')+(t?'(':'')+FX.show(b.tree,v)+(t?')':'');
+      if(!i){term=b.tree}else if(op==='*'||op==='/')term={o:op,a:term,b:b.tree};
+      else{sum=sum?{o:sign,a:sum,b:term}:term;sign=op;term=b.tree}
+    });
+    const tree=sum?{o:sign,a:sum,b:term}:term;
+    const sol=FX.solveExpr(tree),auto=FX.write(sol,v),autoTree=FX.parseX(back(auto)).n;
+    if(!FX.equal(tree,autoTree))fail2('No pude resolver este ejercicio con seguridad. Prueba escribiendo tu respuesta.');
+    let res=auto,resTree=autoTree;
+    if(given.trim()){const g=FX.parseX(given);if(!FX.equal(tree,g.n))fail2('Tu respuesta no es igual al ejercicio. La respuesta calculada es: '+plain(auto));res=FX.show(g.n,g.v);resTree=g.n}
+    /* respuestas falsas */
+    const opts=[res],trees=[resTree];
+    const flip=(s,k)=>{let i=0;return s.replace(/ ([+−]) /g,(m,o)=>i++===k?(o==='+'?' − ':' + '):m)};
+    const cand=[];for(let k=0;k<3;k++)cand.push(flip(res,k));
+    const m=/^(−?)⟦([^⟦⟧]*)\|([^⟦⟧]*)⟧$/.exec(res);
+    if(m)cand.push(m[1]+'⟦'+m[3]+'|'+m[2]+'⟧');else cand.push('⟦1|'+res+'⟧');
+    const nums=[...res.matchAll(/\d+/g)];
+    nums.slice(-3).reverse().forEach(m=>cand.push(res.slice(0,m.index)+(+m[0]+1)+res.slice(m.index+m[0].length)));
+    cand.push(res[0]==='−'?res.slice(1):/ [+−] /.test(res)&&res[0]!=='⟦'&&res[0]!=='('?'−('+res+')':'−'+res,res+' + 1',res+' − 1','2 · ('+res+')');
+    for(const c of cand){if(opts.length===4)break;if(/\|1⟧$/.test(c))continue;try{const t=FX.parseX(back(c)).n;if(FX.equal(t,t)&&trees.every(o=>!FX.equal(o,t))&&!opts.includes(c)){opts.push(c);trees.push(t)}}catch(_){}}
+    if(opts.length<4)return null;
+    const steps=[];
+    blocks.forEach(b=>[b.n,b.d].forEach(e=>{if(!e)return;try{const s=FX.solveExpr(e.n);if(s.z.size!==1||!s.z.has(0))return;const r=s.z.get(0);if(r.d.length!==1||r.d[0]!==1n)return;const F=FX.factor(r.n);if(F.f.reduce((a,x)=>a+x.m,0)+(F.k!==1n&&F.k!==-1n)<2)return;const line='Factoriza:<br>'+FX.show(e.n,e.v)+' = '+FX.prod(F,e.v);if(!steps.includes(line))steps.push(line)}catch(_){}}));
+    if(sol.rad.length)steps.push('Si hay una raíz que quitar, multiplica arriba y abajo por el conjugado');
+    if(blocks.length>1){const o=p.filter((_,i)=>i%3===2);if(o.includes('/'))steps.push('Para dividir, invierte la segunda fracción y multiplica');if(o.some(x=>x==='+'||x==='-'))steps.push('Busca el denominador común y opera los numeradores')}
+    steps.push('Cancela los factores comunes y reduce');
+    return MC(sum?'Opera y simplifica':'Simplifica',q,opts,steps,res);
+  }
+  function fail2(m){throw new Error(m)}
+  /* ---- editor visual del tutor ---- */
+  function editor(onAdd,note){
+    const box=document.createElement('div');box.className='fed';
+    box.innerHTML='<h3>Dibuja tu ejercicio</h3><div class="fedB"></div><button type="button" class="btn" data-a="more">+ Otra fracción</button><div class="fedK"></div><label>Respuesta correcta (opcional: si la dejas vacía, se calcula sola)<input class="fedIn" data-a="ans" autocomplete="off" spellcheck="false"></label><div class="fedV" aria-live="polite"></div><button type="button" class="btn pri" data-a="add">Agregar ejercicio</button>';
+    const B=box.querySelector('.fedB'),V=box.querySelector('.fedV'),ans=box.querySelector('[data-a=ans]');
+    let last=null;
+    const block=first=>{
+      const d=document.createElement('div');d.className='fedF';
+      d.innerHTML=(first?'':'<div class="fedO"><select aria-label="Operación"><option value="*">· multiplicar</option><option value="/">÷ dividir</option><option value="+">+ sumar</option><option value="-">− restar</option></select><button type="button" aria-label="Quitar fracción">✕</button></div>')+'<input class="fedIn" data-p="n" placeholder="numerador" aria-label="Numerador" autocomplete="off" spellcheck="false"><i></i><input class="fedIn" data-p="d" placeholder="denominador (puede ir vacío)" aria-label="Denominador" autocomplete="off" spellcheck="false">';
+      if(!first)d.querySelector('.fedO button').onclick=()=>{d.remove();preview()};
+      B.appendChild(d);
+    };
+    const body=()=>[...B.children].map((d,i)=>(i?d.querySelector('select').value+';':'')+d.querySelector('[data-p=n]').value+';'+d.querySelector('[data-p=d]').value).join(';').replace(/\s+/g,'')+(ans.value.trim()?'~'+ans.value.replace(/\s+/g,''):'');
+    const read=()=>{const b=body();if(b.length>200)fail2('El ejercicio es demasiado largo.');if((b.match(/~/g)||[]).length>1)fail2('No uses el signo ~.');const e=custom(kind,b);if(!e)fail2('No pude crear 4 opciones para este ejercicio. Prueba con otro.');return{e,b}};
+    function preview(){
+      V.replaceChildren();if(!B.querySelector('[data-p=n]').value.trim())return;
+      try{const{e}=read();V.innerHTML='<small>Así lo verán</small><div class="fq">'+rich(e.q)+'</div><small>Respuesta correcta</small><div class="fs res">'+rich(e.res)+'</div>'}
+      catch(x){V.textContent=x.message}
+    }
+    box.addEventListener('input',preview);box.addEventListener('change',preview);
+    box.addEventListener('focusin',e=>{if(e.target.classList.contains('fedIn'))last=e.target});
+    [['x','x'],['x²','²'],['x³','³'],['xⁿ','^'],['√','√()'],['( )','()'],['+','+'],['−','−'],['·','·'],['a/b','()/()'],['0','0'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6'],['7','7'],['8','8'],['9','9'],['←','←'],['→','→'],['⌫','⌫']].forEach(([t,v])=>{
+      const k=document.createElement('button');k.type='button';k.textContent=t;
+      k.onpointerdown=e=>e.preventDefault();
+      k.onclick=()=>{
+        const i=last&&box.contains(last)?last:B.querySelector('input');let a=i.selectionStart??i.value.length,z=i.selectionEnd??a;
+        if(v==='←'||v==='→'){a=Math.max(0,Math.min(i.value.length,a+(v==='←'?-1:1)));i.focus();i.setSelectionRange(a,a);return}
+        if(v==='⌫'){if(a===z&&a)a--;i.value=i.value.slice(0,a)+i.value.slice(z)}
+        else{i.value=i.value.slice(0,a)+v+i.value.slice(z);a+=v==='()/()'?1:v.endsWith('()')||v==='()'?v.length-1:v.length}
+        i.focus();i.setSelectionRange(a,a);preview();
+      };
+      box.querySelector('.fedK').appendChild(k);
+    });
+    box.querySelector('[data-a=more]').onclick=()=>{if(B.children.length<3){block(false);preview()}};
+    box.querySelector('[data-a=add]').onclick=()=>{try{const{b}=read();onAdd(kind+':u:'+b);reset()}catch(x){note(x.message)}};
+    function reset(){B.replaceChildren();block(true);ans.value='';V.replaceChildren();last=null}
+    reset();
+    return{el:box,reset};
+  }
   const code=(k,i)=>k+':'+RAND[k](i).join(',');
-  const parse=c=>{const m=/^([a-z]{3,14}):(-?\d{1,3}(,-?\d{1,3}){1,3})$/.exec(String(c));return m&&Object.prototype.hasOwnProperty.call(BUILD,m[1])?BUILD[m[1]](...m[2].split(',').map(Number)):null};
+  const parse=c=>{const u=/^([a-z]{3,14}):u:([^]*)$/.exec(String(c));if(u){try{return custom(u[1],u[2])}catch(_){return null}}const m=/^([a-z]{3,14}):(-?\d{1,3}(,-?\d{1,3}){1,3})$/.exec(String(c));return m&&Object.prototype.hasOwnProperty.call(BUILD,m[1])?BUILD[m[1]](...m[2].split(',').map(Number)):null};
   const NAME={factor:'Factor común',binomios:'Binomios',trinomios:'Trinomios',polinomios:'Polinomios'};
   Object.assign(NAME,ALGN);
   const TOTAL=5;
@@ -3001,7 +3226,7 @@ const FAC=(()=>{
   function tutorDraw(){
     const L=list(kind),box=el('fList');box.replaceChildren();
     el('fHelp').textContent=HELP[kind];el('fUse').checked=L.use;
-    const al=isAlg(kind);el('fExpr').value='';el('fExpr').placeholder=EXAMPLE[kind]||'';el('fExpr').hidden=al;el('fFields').hidden=al;el('fNums').hidden=!al;
+    const al=isAlg(kind);ED.el.hidden=!USERK.includes(kind);el('fExpr').value='';el('fExpr').placeholder=EXAMPLE[kind]||'';el('fExpr').hidden=al;el('fFields').hidden=al;el('fNums').hidden=!al;
     el('fNums').innerHTML=al?FIELDS[kind].map(t=>'<label>'+t+'<input autocomplete="off" inputmode="text"></label>').join(''):'';
     if(!L.l.length)box.textContent='La lista está vacía: se usan ejercicios al azar.';
     L.l.forEach((c,i)=>{
@@ -3023,11 +3248,13 @@ const FAC=(()=>{
   el('fFields').appendChild(mathPad(el('fExpr')));
   el('fRand').onclick=()=>add(code(kind,rnd(0,4)));
   el('fUse').onchange=()=>{list(kind).use=el('fUse').checked;save()};
+  const ED=editor(c=>add(c),m=>{el('fNote').textContent=m});el('fHelp').after(ED.el);
+  el('fTut').addEventListener('click',()=>ED.reset());
   {const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='⚙ Configurar menú principal';b.onclick=()=>GRUPO.open();el('fTutor').appendChild(b)}
   el('fRoom').onclick=()=>$('#rm').click();
   el('fCheck').onclick=check;
   el('fAns').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-  el('fBack').onclick=()=>{location.href=location.pathname+location.search};
+  el('fBack').onclick=()=>{if(window.__goMenu)window.__goMenu();else location.href=location.pathname+location.search};
   ['ovRoom','ovWait','ovPts'].forEach(id=>{const o=$('#'+id);document.body.appendChild(o);o.style.zIndex=id==='ovRoom'?'97':'96'});
   const hostList=()=>{const L=list(kind);if(!L.l.length){L.l=[0,1,2,3,4].map(i=>code(kind,i));save();if(!el('fTutor').hidden)tutorDraw()}return L.l.slice(0,20)};
   return{start,room,load,end,hostList,valid:c=>!!parse(c),text:c=>plain(parse(c).q),active:()=>!ov.hidden,hide:()=>{tok++;ov.hidden=true},has:k=>Object.prototype.hasOwnProperty.call(NAME,k)};
@@ -3144,12 +3371,12 @@ const FAC=(()=>{
   document.addEventListener('keydown',e=>{if(!ov.hidden&&e.key==='Escape')closeMode()});
   $('#mdGo').onclick=()=>{
     const m=MODES[pick];if(!m.ready)return;
-    clearInterval(timer);timer=null;menuMusic.stop();
+    menuMusic.stop();
     dlg.hidden=true;ov.hidden=true;
     if(FAC.has(m.id)){try{getAC()}catch(e){}$('#ovTap').hidden=true;FAC.start(m.id);return}
     setKind(m.id==='cuadratica'?'q':'lineal');
     sfx.ding();
-    $('#tapBtn').click();
+    if($('#tapBtn').disabled)setMode('game');else $('#tapBtn').click();
   };
   /* título que se «descifra» */
   function scramble(el,num,rest){
@@ -3191,7 +3418,16 @@ const FAC=(()=>{
   /* volver al menú desde el engranaje */
   const gm=document.createElement('button');gm.className='ibtn';gm.id='gMenu';gm.type='button';gm.setAttribute('role','menuitem');gm.textContent='☰ Menú principal';
   const gt=$('#gTutor');gt.parentNode.insertBefore(gm,gt);
-  gm.onclick=()=>{location.href=location.pathname+location.search};
+  const goMenu=()=>{
+    const cl=document.body.classList;
+    if(cl.contains('host')||cl.contains('stu')){try{$('#rmLeave').click()}catch(_){}}
+    FAC.hide();['ovRoom','ovWait','ovPts','ovPin','ovDl','ovDev','gmenu'].forEach(id=>{const o=$('#'+id);if(o)o.hidden=true});
+    try{music.want=null;if(music.cur)music.stopCur(.2)}catch(_){}
+    setMode('game');dlg.hidden=true;ov.hidden=false;window.scrollTo(0,0);
+    requestAnimationFrame(()=>layout(true));try{menuMusic.start()}catch(_){}
+  };
+  window.__goMenu=goMenu;
+  gm.onclick=goMenu;
   /* arranque */
   let timer=null;
   ov.hidden=false;
