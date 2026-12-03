@@ -428,7 +428,12 @@ body.kq #panel,body.kq #ctrlsTutor,body.kq #ctrlsGame,body.kq #speed,body.kq #ta
 #ovMenu .msub{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#a89c8a;margin-top:6px;text-transform:uppercase}
 #ovMenu .mcourse{align-self:flex-start;margin-top:8px;font-weight:800;font-size:clamp(28px,8vw,44px);letter-spacing:.14em;line-height:1;background:linear-gradient(180deg,#fff3b0,#f5c542 45%,#b8860b 75%,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(245,197,66,.45))}
 #ovMenu .mtitle{text-transform:uppercase;font-size:clamp(19px,5.5vw,38px);background:linear-gradient(180deg,#fff3b0,#f5c542 45%,#b8860b 75%,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(245,197,66,.45))}#ovMenu .mtitle .y{color:transparent}
-#ovMenu .mcourse{align-self:center;margin-top:18px;padding-left:.14em}#ovMenu .msub{margin-top:14px}
+#ovMenu .mtitle{font-size:clamp(16px,4.6vw,32px)}#ovMenu .mcourse{font-size:clamp(20px,5.8vw,32px)}#mnFs{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px);width:44px;height:44px;border-radius:50%;border:1.5px solid #6b5f50;background:#2a2623;color:#f4ecdf;font-size:20px;cursor:pointer}
+#ovMenu .mtitle{text-transform:none;white-space:normal;margin-top:52px}#mnBack{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #6b5f50;background:#2a2623;color:#f4ecdf;font:600 14px 'Outfit',system-ui,sans-serif;cursor:pointer}
+#mnOpts{max-height:46vh;overflow:auto;flex:none}
+#ovHome{position:absolute;inset:0;z-index:200;overflow:auto;background:#211e1c;padding:70px 16px 24px}#ovHome[hidden]{display:none}.hm{max-width:480px;margin:0 auto}.hmT{font-weight:800;font-size:clamp(20px,6.4vw,34px);line-height:1.25;color:#f2c14e;text-transform:uppercase;overflow-wrap:anywhere}.hmS{font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#a89c8a;margin:12px 0}.hmL{display:flex;flex-direction:column;gap:9px}.hmB{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid #f2c14e;border-left:7px solid var(--c);background:rgba(242,193,78,.08);color:#f4ecdf;font:600 17px 'Outfit',system-ui,sans-serif;cursor:pointer}
+#mnFs,#mnSnd{z-index:250}
+#ovCfg{position:fixed;inset:0;z-index:400;background:rgba(10,8,20,.85);display:flex;align-items:center;justify-content:center;padding:16px}#ovCfg[hidden]{display:none}.cfg{width:100%;max-width:380px;background:#14104a;color:#f4f1ff;border:2px solid #a78bfa;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;font-family:system-ui,sans-serif}.cfg h2{margin:0;font-size:19px}.cfg input{font-size:17px;padding:10px;border-radius:8px;border:1.5px solid #6d5bd0;background:#fff;color:#111}.cfg input[hidden]{display:none}.cfg button{min-height:46px;border-radius:10px;border:1.5px solid #a78bfa;background:#2a2270;color:#fff;font-weight:700;cursor:pointer}
 #mnStage{position:relative;flex:1;width:100%;max-width:900px;min-height:150px;margin-top:10px;pointer-events:none}
 .mcard{position:absolute;bottom:0;pointer-events:none;box-sizing:border-box;border:1px solid rgba(230,216,195,.32);background:#2a2623;border-radius:3px;overflow:hidden;transition:left .38s cubic-bezier(.2,.9,.2,1),width .38s cubic-bezier(.2,.9,.2,1),height .38s cubic-bezier(.2,.9,.2,1),opacity .3s;-webkit-tap-highlight-color:transparent}
 .mcard .hd{height:12%;display:flex;align-items:center;justify-content:space-between;padding:0 6%;color:#f8f1e6;font-weight:600;white-space:nowrap;overflow:hidden;gap:6px}
@@ -742,10 +747,11 @@ body.stu #gMenu,body.host #gMenu{display:none}
 </div>
 
 <div id="ovMenu" hidden>
+  <button id="mnFs" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
   <button id="mnSnd" type="button" aria-label="Música del menú" aria-pressed="true">♪</button>
   <div class="mtitle" id="mnTitle" aria-live="polite"></div>
-  <div class="mcourse">MAT001</div>
   <div class="msub">elige qué vas a practicar</div>
+  <div class="mcourse">MAT001</div>
   <div id="mnStage" aria-hidden="true"></div>
   <div id="mnOpts" role="group" aria-label="Modos de juego"></div>
   <div class="mfoot"><b>TUTORÍAS</b></div>
@@ -2248,15 +2254,7 @@ renderChips();
   document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==g)close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   /* modos de juego: añade aquí los nuevos (ready:true cuando estén listos) */
-  const MODES=[
-    {id:'lineal',name:'Ecuaciones lineales',ready:true},
-    {id:'cuadratica',name:'Ecuaciones cuadráticas',ready:true},
-    {id:'factor',name:'Factor común',ready:true},
-    {id:'binomios',name:'Binomios',ready:true},
-    {id:'trinomios',name:'Trinomios',ready:true},
-    {id:'polinomios',name:'Polinomios',ready:true},
-    {id:'sintetica',name:'División sintética',ready:false}
-  ];
+  const MODES=[{id:'lineal',name:'Ecuaciones lineales',ready:true},{id:'cuadratica',name:'Ecuaciones cuadráticas',ready:true},{id:'factor',name:'Factor común',ready:true},{id:'polinomios',name:'Agrupamiento',ready:true},{id:'difcuad',name:'Diferencia de cuadrados',ready:true},{id:'general',name:'Fórmula general',ready:true},{id:'notable',name:'Fórmula notable',ready:true},{id:'sintetica',name:'División sintética',ready:true},{id:'completar',name:'Completación de cuadrados',ready:true},{id:'combinacion',name:'Combinación de métodos',ready:true},{id:'simplificar',name:'Simplificación algebraica',ready:true},{id:'racionalizar',name:'Racionalización',ready:true},{id:'fracciones',name:'Fracciones algebraicas',ready:true},{id:'complejas',name:'Fracciones complejas',ready:true}];
   const curOf=()=>gameKind==='q'?'cuadratica':'lineal';
   const box=$('#gModes');
   const draw=()=>{box.replaceChildren();MODES.forEach(md=>{
@@ -2277,6 +2275,8 @@ renderChips();
   $('#devOk').onclick=()=>{$('#ovDev').hidden=true};
   $('#gTutor').onclick=()=>{close();$('#mTutor').click()};
   $('#gGame').onclick=()=>{close();$('#mGame').click()};
+  const gc=document.createElement('button');gc.type='button';gc.className='ibtn';gc.id='gCfg';gc.setAttribute('role','menuitem');gc.textContent='⚙ Configurar menú principal';
+  $('#gGame').after(gc);gc.onclick=()=>{close();GRUPO.open()};g.addEventListener('click',()=>{gc.hidden=mode!=='tutor'});
 })();
 $('#tapBtn').onclick=async()=>{
   $('#tapBtn').disabled=true;$('#tapBtn').textContent='Cargando…';
@@ -2620,13 +2620,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.addEventListener('beforeunload',()=>{leaving=true});
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!leaving)off=true});
   document.addEventListener('click',e=>{
-    if(off||document.fullscreenElement||!root.requestFullscreen||(e.target.closest&&e.target.closest('#fs,#dl,[data-dl]')))return;
+    if(off||document.fullscreenElement||!root.requestFullscreen||(e.target.closest&&e.target.closest('#fs,#mnFs,#dl,[data-dl]')))return;
     try{const p=root.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(_){}
   },true);
   const c=document.createElement('style');
   c.textContent='html:fullscreen{overflow:auto;background:#0b0628}@media (min-width:800px) and (min-height:720px){#ovFac .fw{zoom:1.3}}@media (min-width:1100px) and (min-height:900px){#ovFac .fw{zoom:1.6}}';
   document.head.appendChild(c);
 })();
+
+document.getElementById('mnFs').onclick=()=>{
+  const r=document.documentElement,on=document.fullscreenElement;
+  const no=()=>{const t=document.createElement('div');t.textContent='Este dispositivo no permite pantalla completa';t.style.cssText='position:fixed;left:16px;right:16px;bottom:80px;z-index:999;padding:10px;border:1px solid #f2c14e;border-radius:10px;background:#2a2623;color:#f2c14e;text-align:center';document.body.appendChild(t);setTimeout(()=>t.remove(),2500)};
+  try{const p=on?document.exitFullscreen():r.requestFullscreen?r.requestFullscreen():null;if(p&&p.catch)p.catch(no);else if(!p)no()}catch(_){no()}
+};
 
 /* ---------- teclado matemático del tutor ---------- */
 function mxSides(text){
@@ -2704,13 +2710,35 @@ function mathPad(input){
 }
 (()=>{const c=document.createElement('style');c.textContent='.mpad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}.mpad button{min-height:42px;padding:0;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff;font-family:var(--mono);font-weight:700;font-size:17px}.mpad button:active{background:#a78bfa;color:#1b0f4d}.mpad .wide{grid-column:span 4;font-size:13px}';document.head.appendChild(c)})();
 
+/* ---------- grupo a cargo (portada) ---------- */
+const GRUPO=(()=>{
+  const K='balanzax:grupo',clean=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,40);
+  let mem='';
+  try{const u=clean(new URLSearchParams(location.search).get('grupo'));if(u){mem=u;localStorage.setItem(K,u)}}catch(_){}
+  const get=()=>{if(mem)return mem;try{return clean(localStorage.getItem(K))||'Administración'}catch(_){return'Administración'}};
+  const paint=()=>{const e=document.getElementById('hmGrupo');if(e)e.textContent=get()};
+  const d=document.createElement('div');d.id='ovCfg';d.hidden=true;
+  d.innerHTML='<div class="cfg"><h2>Configurar menú principal</h2><label for="cfgG">Grupo a cargo</label><input id="cfgG" maxlength="40" autocomplete="off"><p id="cfgN" role="status"></p><input id="cfgL" readonly aria-label="Enlace para estudiantes" hidden><button type="button" id="cfgOk">Guardar</button><button type="button" id="cfgX">Cerrar</button></div>';
+  document.body.appendChild(d);
+  const q=id=>d.querySelector('#'+id);
+  const note=()=>{
+    const web=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),L=q('cfgL');
+    L.hidden=!web;if(web)L.value=location.origin+location.pathname+'?grupo='+encodeURIComponent(get());
+    q('cfgN').textContent=web?'El cambio queda en este dispositivo. Para que los estudiantes vean el grupo, compárteles este enlace:':'El cambio queda guardado en este dispositivo.';
+  };
+  q('cfgOk').onclick=()=>{const v=clean(q('cfgG').value);if(!v)return;mem=v;try{localStorage.setItem(K,v)}catch(_){}paint();note()};
+  q('cfgX').onclick=()=>{d.hidden=true};
+  return{get,paint,open(){q('cfgG').value=get();note();d.hidden=false}};
+})();
+
 /* ---------- modos de factorización: factor común, binomios, trinomios y polinomios ---------- */
 const FAC=(()=>{
   const css=document.createElement('style');
   css.textContent='#ovFac{position:fixed;inset:0;z-index:95;overflow:auto;background:#0b0628;color:#f4f1ff;font-family:var(--mono);padding:14px 16px 28px}#ovFac[hidden]{display:none}.fw{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px;text-align:center}.ftop{display:flex;justify-content:space-between;align-items:center;gap:8px}.ftop b{font-family:var(--display);font-size:20px;color:#22d3ee}.fq{font-weight:800;font-size:clamp(22px,7vw,34px);padding:14px 8px;border:2px solid #a78bfa;border-radius:12px;background:#14104a}.fans{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:19px;font-weight:800;color:#facc15}.fans input{width:58px;height:44px;text-align:center;font:inherit;color:#f4f1ff;background:#14104a;border:2px solid #6d5bd0;border-radius:8px}.fsteps{display:flex;flex-direction:column;gap:8px}.fs{padding:8px;border-radius:10px;border:1.5px solid #3a2f8f;background:#0e0840;font-size:14px;line-height:1.5;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}.fs.res{font-size:clamp(17px,5.4vw,24px);font-weight:800;color:#4ade80;border:3px solid #4ade80;box-shadow:0 0 22px rgba(74,222,128,.6)}.fconf{position:fixed;top:45%;left:50%;width:8px;height:8px;z-index:99;pointer-events:none;animation:fconf 1.2s ease-out forwards}@keyframes fconf{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}#ovFac [hidden]{display:none!important}.ftop{flex-wrap:wrap}.ftop .btn{padding:8px 10px;font-size:12px}.fcol{display:flex;flex-direction:column;gap:12px}.fans label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#c4b5fd}.fitem{display:flex;gap:8px;align-items:center;text-align:left;border:1.5px solid #3a2f8f;border-radius:10px;padding:8px}.fitem span{flex:1}.fitem button{min-width:40px;min-height:34px;background:#14104a;color:#c4b5fd;border:1.5px solid #6d5bd0;border-radius:8px}body.stu #fTut,body.stu #fBack,body.host #fBack{display:none}#fMsg{min-height:20px;margin:0;font-size:13px}';
+  css.textContent+='.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25}.frac>span{padding:0 .3em}.frac>span+span{border-top:2px solid currentColor}.fcolx{flex-direction:column;align-items:stretch}.fopt{font:800 18px var(--mono);color:#f4f1ff;background:#14104a;border:2px solid #6d5bd0;border-radius:12px;padding:12px;min-height:52px;cursor:pointer}.fopt.good{border-color:#4ade80;background:#0f3d2c}.fopt.bad{border-color:#f472b6;opacity:.55}.fpair{display:flex;align-items:center;gap:8px;text-align:left;font-weight:800}.fpair span{flex:1}.fpair select{font:800 18px var(--mono);min-width:64px;min-height:44px;border-radius:8px}.fkey{text-align:left;border:1.5px dashed #6d5bd0;border-radius:8px;padding:8px}#fNums[hidden],#fFields[hidden],#fExpr[hidden]{display:none}';
   document.head.appendChild(css);
   const ov=document.createElement('div');ov.id='ovFac';ov.hidden=true;
-  ov.innerHTML='<div class="fw"><div class="ftop"><b id="fName"></b><span><button type="button" class="btn" id="fRoom">Sala</button> <button type="button" class="btn" id="fTut">🔒 Tutor</button> <button type="button" class="btn" id="fBack">☰ Menú</button></span></div><div id="fPinBox" class="fans" hidden><input id="fPin" type="password" inputmode="numeric" maxlength="4" aria-label="PIN del tutor" style="width:150px" placeholder="PIN"><button type="button" class="btn pri" id="fPinOk">Entrar</button></div><div id="fPlay" class="fcol"><section class="hud"><div class="hearts">vidas<b id="fLives"></b></div><div>puntos<b id="fScore"></b></div><div>racha<b id="fStreak"></b></div><div>ejercicio<b id="fIdx"></b></div></section><p id="fTask" style="margin:0;color:#c4b5fd"></p><div class="fq" id="fQ"></div><div class="fans" id="fAns"></div><p id="fMsg" role="status"></p><button type="button" class="btn pri" id="fCheck">Comprobar</button><div class="fsteps" id="fSteps"></div><button type="button" class="btn good" id="fNext" hidden></button></div><div id="fTutor" class="fcol" hidden><p id="fHelp" style="margin:0;color:#c4b5fd"></p><input id="fExpr" class="field" autocomplete="off" spellcheck="false" aria-label="Ejercicio"><div id="fFields"></div><button type="button" class="btn pri" id="fAdd">Agregar a la lista</button><button type="button" class="btn" id="fRand">Agregar uno al azar</button><p id="fNote" style="margin:0;color:#f472b6"></p><label><input type="checkbox" id="fUse"> Jugar con mi lista en este dispositivo</label><div id="fList" class="fcol"></div><div class="fsteps" id="fDemo"></div></div></div>';
+  ov.innerHTML='<div class="fw"><div class="ftop"><b id="fName"></b><span><button type="button" class="btn" id="fRoom">Sala</button> <button type="button" class="btn" id="fTut">🔒 Tutor</button> <button type="button" class="btn" id="fBack">☰ Menú</button></span></div><div id="fPinBox" class="fans" hidden><input id="fPin" type="password" inputmode="numeric" maxlength="4" aria-label="PIN del tutor" style="width:150px" placeholder="PIN"><button type="button" class="btn pri" id="fPinOk">Entrar</button></div><div id="fPlay" class="fcol"><section class="hud"><div class="hearts">vidas<b id="fLives"></b></div><div>puntos<b id="fScore"></b></div><div>racha<b id="fStreak"></b></div><div>ejercicio<b id="fIdx"></b></div></section><p id="fTask" style="margin:0;color:#c4b5fd"></p><div class="fq" id="fQ"></div><div class="fans" id="fAns"></div><p id="fMsg" role="status"></p><button type="button" class="btn pri" id="fCheck">Comprobar</button><div class="fsteps" id="fSteps"></div><button type="button" class="btn good" id="fNext" hidden></button></div><div id="fTutor" class="fcol" hidden><p id="fHelp" style="margin:0;color:#c4b5fd"></p><input id="fExpr" class="field" autocomplete="off" spellcheck="false" aria-label="Ejercicio"><div id="fFields"></div><div id="fNums" class="fans"></div><button type="button" class="btn pri" id="fAdd">Agregar a la lista</button><button type="button" class="btn" id="fRand">Agregar uno al azar</button><p id="fNote" style="margin:0;color:#f472b6"></p><label><input type="checkbox" id="fUse"> Jugar con mi lista en este dispositivo</label><div id="fList" class="fcol"></div><div class="fsteps" id="fDemo"></div></div></div>';
   document.body.appendChild(ov);
   const el=id=>ov.querySelector('#'+id);
   const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -2760,12 +2788,128 @@ const FAC=(()=>{
     trinomios:i=>{const a=i<3?1:2;let m,n;do{m=nz(1,9);n=nz(1,9)}while(m+n===0||!BUILD.trinomios(a,m,n)||a*n+m===0);return[a,m,n]},
     polinomios:()=>{let p,q;do{p=nz(1,7);q=nz(1,7)}while(!BUILD.polinomios(p,q));return[p,q]}
   };
+  /* ---------- álgebra: actividades según el material del curso ---------- */
+  const SUP=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const PL=cs=>{const d=cs.length-1;let s='';cs.forEach((c,i)=>{if(!c)return;const p=d-i,v=p===0?'':p===1?'x':'x'+SUP(p),a=Math.abs(c);s+=(s?(c<0?' − ':' + '):(c<0?'−':''))+(a===1&&v?'':a)+v});return s||'0'};
+  const B=n=>'(x '+(n<0?'− ':'+ ')+Math.abs(n)+')';
+  const X=n=>'x '+(n<0?'− ':'+ ')+Math.abs(n);
+  const F=(n,d)=>'⟦'+n+'|'+d+'⟧';
+  const deep=(s,f)=>{const re=/⟦([^|⟦⟧]*)\|([^⟦⟧]*)⟧/g;let p;do{p=s;s=s.replace(re,f)}while(s!==p);return s};
+  const plain=s=>deep(s,(_,n,d)=>'('+n+')/('+d+')');
+  const rich=s=>deep(s,(_,n,d)=>'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>');
+  const MC=(task,q,opts,steps,res)=>({task,q,opts,steps,res,ok:v=>v===0});
+  Object.assign(BUILD,{
+    difcuad(a,b){
+      if(!(int(a,1,9)&&int(b,1,12)&&gcd(a,b)===1))return null;
+      const ax=a===1?'x':a+'x';
+      return{task:'Completa la diferencia de cuadrados',q:PL([a*a,0,-b*b]),tpl:'( □ x + □ ) ( □ x − □ )',ok:v=>same(v,[a,b,a,b]),
+        steps:['a² − b² = (a + b)(a − b)','√'+PL([a*a,0,0])+' = '+ax+'<br>√'+b*b+' = '+b],res:'('+ax+' + '+b+')('+ax+' − '+b+')'};
+    },
+    general(a,m,n){
+      if(!(int(a,2,5)&&nzi(m,9)&&nzi(n,9)&&gcd(a,m)===1&&a*n+m!==0))return null;
+      const b=a*n+m,c=m*n,D=b*b-4*a*c,r=Math.round(Math.sqrt(D));
+      return{task:'Factoriza con la fórmula general',q:PL([a,b,c]),tpl:'( □ x + □ ) ( x + □ )',ok:v=>same(v,[a,m,n]),
+        steps:['a = '+a+' &nbsp; b = '+N(b)+' &nbsp; c = '+N(c),'Discriminante: b² − 4ac = '+D,'x = '+F(N(-b)+' ± '+r,2*a)+'<br>x₁ = '+F(N(-m),a)+' &nbsp; x₂ = '+N(-n),'Cada raíz da un factor'],res:'('+a+'x '+(m<0?'− ':'+ ')+Math.abs(m)+')'+B(n)};
+    },
+    notable(a,b,c,d){
+      if(![a,b,c,d].every(v=>int(v,1,9)))return null;
+      const pairs=[[PL([1,2*a,a*a]),B(a)+'²'],[PL([1,-2*b,b*b]),B(-b)+'²'],[PL([1,0,0,c**3]),B(c)+PL2(1,-c,c*c)],[PL([1,0,0,-(d**3)]),B(-d)+PL2(1,d,d*d)]];
+      return{task:'Pareo: une cada expresión con su factorización',q:'Fórmulas notables',pairs,ok:v=>v.every((x,i)=>x===i),
+        steps:['(a ± b)² = a² ± 2ab + b²','a³ + b³ = (a + b)(a² − ab + b²)<br>a³ − b³ = (a − b)(a² + ab + b²)'],res:pairs.map(p=>p[0]+' = '+p[1]).join('<br>')};
+    },
+    sintetica(r,s,t){
+      if(!(nzi(r,5)&&nzi(s,5)&&nzi(t,5)))return null;
+      const c=[1,-(r+s+t),r*s+r*t+s*t,-r*s*t],q=[1,-(s+t),s*t],row=['Baja el primer coeficiente: <b>1</b>'];
+      for(let i=1;i<4;i++){const m=q[i-1]*r;row.push(N(r)+' · ('+N(q[i-1])+') = '+N(m)+'<br>'+N(c[i])+' + ('+N(m)+') = <b>'+N(c[i]+m)+'</b>'+(i===3?' (residuo)':''))}
+      return{task:'División sintética: completa el cociente al dividir entre '+B(-r),q:PL(c),tpl:'□ x² + □ x + □',ok:v=>same(v,q),
+        steps:['Coeficientes: '+c.map(N).join(' &nbsp; ')+'<br>Divisor: x = '+N(r),...row],res:B(-r)+'('+PL(q)+')'};
+    },
+    completar(k,m){
+      if(!(int(k,1,4)&&int(m,1,2)))return null;
+      const h='x'+SUP(2*m),l=m===1?'x':'x²',hh='x'+SUP(4*m),c=2*k*k;
+      return{task:'Completa cuadrados y factoriza',q:hh+' + '+4*k**4,tpl:'( '+h+' + □ '+l+' + □ ) ( '+h+' − □ '+l+' + □ )',ok:v=>same(v,[2*k,c,2*k,c]),
+        steps:['Suma y resta '+4*k*k+h+':<br>('+hh+' + '+4*k*k+h+' + '+4*k**4+') − '+4*k*k+h,'Fórmula notable:<br>('+h+' + '+c+')² − '+4*k*k+h,'Diferencia de cuadrados:<br>√ = '+h+' + '+c+' &nbsp; y &nbsp; '+2*k+l],
+        res:'('+h+' + '+2*k+l+' + '+c+')('+h+' − '+2*k+l+' + '+c+')'};
+    },
+    combinacion(t,a,b){
+      if(t===1){if(!(int(a,2,6)&&int(b,2,9)))return null;
+        return MC('Combina métodos: factoriza por completo',PL([a,0,-a*b*b,0]),[a+'x'+B(b)+B(-b),a+'x'+B(-b)+'²',a+B(b)+B(-b),'x'+B(a*b)+B(-b)],
+          ['Primero el factor común:<br>'+a+'x('+PL([1,0,-b*b])+')','Después, diferencia de cuadrados'],a+'x'+B(b)+B(-b))}
+      if(!(t===2&&int(a,1,9)&&int(b,1,9)&&a!==b))return null;
+      return MC('Combina métodos: factoriza por completo',PL([1,2*a,a*a])+' − '+b*b,[B(a+b)+B(a-b),B(a)+'² − '+(b*b+b),B(a+b)+B(b-a),B(-(a+b))+B(b-a)],
+        ['Agrupa el trinomio cuadrado perfecto:<br>'+B(a)+'² − '+b*b,'Diferencia de cuadrados:<br>('+X(a)+' + '+b+')('+X(a)+' − '+b+')'],B(a+b)+B(a-b));
+    },
+    simplificar(a,b){
+      if(!(int(a,1,9)&&nzi(b,9)&&Math.abs(b)!==a))return null;
+      const res=F(X(-a),X(b));
+      return MC('Simplifica la fracción',F(PL([1,0,-a*a]),PL([1,a+b,a*b])),[res,F(X(a),X(b)),F(X(-a),X(a)),F(-a,PL([a+b,a*b]))],
+        ['Numerador (diferencia de cuadrados):<br>'+B(a)+B(-a),'Denominador (trinomio):<br>'+B(a)+B(b),'Cancela el factor '+B(a)],res);
+    },
+    racionalizar(t,a,b){
+      if(t===1){if(!int(a,2,12))return null;const r='√x + '+a;
+        return MC('Racionaliza y simplifica',F('x − '+a*a,'√x − '+a),[r,'√x − '+a,'x + '+a,F(1,r)],
+          ['Multiplica arriba y abajo por el conjugado: √x + '+a,'Abajo queda: x − '+a*a,'Cancela x − '+a*a],r)}
+      if(t===2){if(!(int(a,2,9)&&int(b,2,9)&&a!==b))return null;const res=F(a+'(√x + √'+b+')','x − '+b);
+        return MC('Racionaliza el denominador',F(a,'√x − √'+b),[res,F(a+'(√x − √'+b+')','x − '+b),F(a+'(√x + √'+b+')','x + '+b),F(a,'x − '+b)],
+          ['Conjugado: √x + √'+b,'Abajo: (√x)² − (√'+b+')² = x − '+b],res)}
+      if(!(t===3&&int(a,1,20)&&int(b,2,6)&&b*b>a))return null;
+      const n=b*b-a,u='√(x + '+a+')',res=F(1,u+' + '+b);
+      return MC('Racionaliza el numerador y simplifica',F(u+' − '+b,'x − '+n),[res,F(1,u+' − '+b),u+' + '+b,F(1,'x + '+n)],
+        ['Conjugado: '+u+' + '+b,'Arriba queda: x + '+a+' − '+b*b+' = x − '+n,'Cancela x − '+n],res);
+    },
+    fracciones(t,a,b){
+      if(!(int(a,1,9)&&int(b,1,9)))return null;
+      if(t===1){if(a===b)return null;const res='x'+B(a);
+        return MC('Multiplica y simplifica',F(PL([1,0,-a*a]),X(b))+' · '+F(PL([1,b,0]),X(-a)),[res,'x'+B(-a),F('x',X(a)),B(a)+B(b)],
+          ['Factoriza:<br>'+PL([1,0,-a*a])+' = '+B(a)+B(-a)+'<br>'+PL([1,b,0])+' = x'+B(b),'Cancela '+B(-a)+' y '+B(b)],res)}
+      if(t===2){if(b<2)return null;const res=F(X(a),b);
+        return MC('Divide y simplifica',F(PL([1,0,-a*a]),b+'x')+' ÷ '+F(X(-a),'x'),[res,F(X(-a),b),F(b,X(a)),F(X(a),b+'x')],
+          ['Invierte la segunda fracción y multiplica','Factoriza: '+PL([1,0,-a*a])+' = '+B(a)+B(-a),'Cancela '+B(-a)+' y x'],res)}
+      if(t!==3)return null;
+      const p=a,k=b,m=k+1,den=B(p)+B(-p),top=PL([k+m,(m-k)*p]),res=F(top,den);
+      return MC('Suma las fracciones',F(k,X(p))+' + '+F(m,X(-p)),[res,F(k+m,'2x'),F(PL([k+m,(k-m)*p]),den),F(k+m,den)],
+        ['Denominador común: '+den,'Numerador:<br>'+k+B(-p)+' + '+m+B(p),'= '+top],res);
+    },
+    complejas(t,a){
+      if(!int(a,2,12))return null;
+      if(t===1){const res='−'+F(1,a+'x');
+        return MC('Simplifica la fracción compleja',F(F(1,'x')+' − '+F(1,a),'x − '+a),[res,F(1,a+'x'),'−'+a+'x',F(1,'x − '+a)],
+          ['Arriba: '+F(a+' − x',a+'x'),'Divide entre x − '+a,a+' − x = −(x − '+a+'), y se cancela'],res)}
+      if(t===2){const res=F('x − '+a,'x');
+        return MC('Simplifica la fracción compleja',F('1 − '+F(a*a,'x²'),'1 + '+F(a,'x')),[res,F('x + '+a,'x'),'x − '+a,'1 − '+a],
+          ['Arriba: '+F('x² − '+a*a,'x²')+'<br>Abajo: '+F('x + '+a,'x'),'Invierte y multiplica','Cancela x + '+a+' y una x'],res)}
+      if(t!==3)return null;
+      return MC('Simplifica la fracción compleja',F(F('x',a)+' − '+F(a,'x'),F(1,a)+' + '+F(1,'x')),['x − '+a,'x + '+a,F('x − '+a,a+'x'),F(1,'x − '+a)],
+        ['Arriba: '+F('x² − '+a*a,a+'x')+'<br>Abajo: '+F('x + '+a,a+'x'),'Invierte y multiplica','Cancela x + '+a],'x − '+a);
+    }
+  });
+  function PL2(a,b,c){return'('+PL([a,b,c])+')'}
+  const two=(lo,hi)=>{const a=rnd(lo,hi);let b;do{b=rnd(lo,hi)}while(b===a);return[a,b]};
+  const until=(k,f)=>{let p;do{p=f()}while(!BUILD[k](...p));return p};
+  Object.assign(RAND,{
+    difcuad:()=>until('difcuad',()=>[rnd(1,8),rnd(1,9)]),
+    general:()=>until('general',()=>[rnd(2,3),nz(1,7),nz(1,6)]),
+    notable:()=>[rnd(2,9),rnd(2,9),rnd(1,5),rnd(1,5)],
+    sintetica:()=>[nz(1,3),nz(1,4),nz(1,4)],
+    completar:()=>[rnd(1,4),rnd(1,2)],
+    combinacion:i=>i%2?[2,...two(1,8)]:[1,rnd(2,6),rnd(2,9)],
+    simplificar:()=>until('simplificar',()=>[rnd(1,8),nz(1,9)]),
+    racionalizar:i=>{const t=i%3+1;return t===1?[1,rnd(2,12),0]:t===2?[2,...two(2,9)]:until('racionalizar',()=>[3,rnd(1,15),rnd(2,5)])},
+    fracciones:i=>{const t=i%3+1;return t===1?[1,...two(1,8)]:[t,rnd(1,8),rnd(2,7)]},
+    complejas:i=>[i%3+1,rnd(2,12)]
+  });
+  const ALGN={difcuad:'Diferencia de cuadrados',general:'Fórmula general',notable:'Fórmula notable',sintetica:'División sintética',completar:'Completación de cuadrados',combinacion:'Combinación de métodos',simplificar:'Simplificación algebraica',racionalizar:'Racionalización',fracciones:'Fracciones algebraicas',complejas:'Fracciones complejas'};
+  const ALGF={difcuad:['a','b'],general:['a','m','n'],notable:['n₁','n₂','n₃','n₄'],sintetica:['raíz r','raíz s','raíz t'],completar:['k','m (1 o 2)'],combinacion:['tipo 1 o 2','a','b'],simplificar:['a','b'],racionalizar:['tipo 1, 2 o 3','a','b'],fracciones:['tipo 1, 2 o 3','a','b'],complejas:['tipo 1, 2 o 3','a']};
+  const ALGH={difcuad:'a²x² − b², con a y b sin factor común.',general:'(ax + m)(x + n), con a de 2 a 5 y a, m sin factor común.',notable:'(x+n₁)², (x−n₂)², x³+n₃³, x³−n₄³ (de 1 a 9).',sintetica:'Polinomio (x−r)(x−s)(x−t), raíces de −5 a 5 sin cero. Se divide entre x − r.',completar:'x⁴ᵐ + 4k⁴, con k de 1 a 4.',combinacion:'1: ax³ − ab²x. 2: (x+a)² − b².',simplificar:'(x² − a²) / ((x + a)(x + b)).',racionalizar:'1: (x−a²)/(√x−a), b = 0. 2: a/(√x−√b). 3: (√(x+a)−b)/(x−(b²−a)).',fracciones:'1: multiplicación. 2: división. 3: suma. a y b de 1 a 9.',complejas:'Tres formas distintas; a de 2 a 12.'};
   const code=(k,i)=>k+':'+RAND[k](i).join(',');
-  const parse=c=>{const m=/^(factor|binomios|trinomios|polinomios):(-?\d{1,3}(,-?\d{1,3}){1,2})$/.exec(String(c));return m?BUILD[m[1]](...m[2].split(',').map(Number)):null};
+  const parse=c=>{const m=/^([a-z]{3,14}):(-?\d{1,3}(,-?\d{1,3}){1,3})$/.exec(String(c));return m&&Object.prototype.hasOwnProperty.call(BUILD,m[1])?BUILD[m[1]](...m[2].split(',').map(Number)):null};
   const NAME={factor:'Factor común',binomios:'Binomios',trinomios:'Trinomios',polinomios:'Polinomios'};
+  Object.assign(NAME,ALGN);
   const TOTAL=5;
   const FIELDS={factor:['factor k','a (de x)','número b'],binomios:['tipo: 2, 3 o 4','a (o n si es tipo 4)','b'],trinomios:['a: 1 o 2','m','n'],polinomios:['p','q']};
   const HELP={factor:'Escribe un binomio con factor común, por ejemplo 6x+9.',binomios:'Escribe (x+3)², (2x−1)³ o una diferencia de cuadrados como x²−25.',trinomios:'Escribe un trinomio que se pueda factorizar, con x² o 2x², por ejemplo x²+5x+6.',polinomios:'Escribe cuatro términos agrupables, por ejemplo x³+2x²+3x+6.'};
+  Object.assign(FIELDS,ALGF);Object.assign(HELP,ALGH);NAME.polinomios='Agrupamiento';
+  const isAlg=k=>Object.prototype.hasOwnProperty.call(ALGN,k);
   let kind,E,tok=0;
   const EXAMPLE={factor:'6x+9',binomios:'(x+3)²',trinomios:'x²+5x+6',polinomios:'x³+2x²+3x+6'};
   function fromText(text){
@@ -2792,9 +2936,14 @@ const FAC=(()=>{
   function show(k){kind=k;el('fName').textContent=NAME[k];el('fRoom').hidden=$('#rm').hidden;ov.hidden=false;ov.scrollTop=0}
   function load(){
     tok++;const c=G.items[G.order[G.i]];show(c.split(':')[0]);view(false);E=parse(c);
-    el('fTask').textContent=E.task;el('fQ').textContent=E.q;el('fSteps').replaceChildren();el('fNext').hidden=true;el('fCheck').hidden=false;
-    el('fAns').innerHTML=E.tpl.split(BOX).map(t=>'<span>'+t+'</span>').join('<input autocomplete="off" aria-label="Número (puede ser negativo)">');
-    msg('Escribe en cada casilla un número; usa − si es negativo.');hudF();sfx.whoosh();
+    el('fTask').textContent=E.task;el('fQ').innerHTML=rich(E.q);el('fSteps').replaceChildren();el('fNext').hidden=true;el('fCheck').hidden=false;
+    const mix=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+    el('fCheck').hidden=!!E.opts;el('fAns').className=E.opts||E.pairs?'fans fcolx':'fans';
+    if(E.opts){el('fAns').replaceChildren(...mix(E.opts.length).map(i=>{const b=document.createElement('button');b.type='button';b.className='fopt';b.dataset.i=i;b.innerHTML=rich(E.opts[i]);b.onclick=()=>pick(b);return b}))}
+    else if(E.pairs){const ord=mix(E.pairs.length),L='ABCD';
+      el('fAns').innerHTML=E.pairs.map((p,i)=>'<div class="fpair"><b>'+(i+1)+'.</b><span>'+p[0]+'</span><select aria-label="Pareja de la expresión '+(i+1)+'"><option value="">–</option>'+ord.map((_,j)=>'<option value="'+ord[j]+'">'+L[j]+'</option>').join('')+'</select></div>').join('')+ord.map((o,j)=>'<div class="fkey"><b>'+L[j]+')</b> '+E.pairs[o][1]+'</div>').join('')}
+    else el('fAns').innerHTML=E.tpl.split(BOX).map(t=>'<span>'+t+'</span>').join('<input autocomplete="off" aria-label="Número (puede ser negativo)">');
+    msg(E.opts?'Toca la respuesta correcta.':E.pairs?'Elige la letra que le corresponde a cada número.':'Escribe en cada casilla un número; usa − si es negativo.');hudF();sfx.whoosh();
   }
   function newGame(items,i){return{kind:'x',items,order:items.map((_,j)=>j),i:i||0,lives:3,score:0,streak:0,best:0,right:0,log:[],wrong:0,hints:0,over:false,hideEnd:false}}
   function start(k){
@@ -2806,12 +2955,12 @@ const FAC=(()=>{
     const t=tok,L=ex.steps.concat(ex.res);box.replaceChildren();
     L.forEach((h,i)=>setTimeout(()=>{
       if(t!==tok||ov.hidden)return;
-      const last=i===L.length-1,d=document.createElement('div');d.className='fs'+(last?' res':'');d.innerHTML=h;box.appendChild(d);
+      const last=i===L.length-1,d=document.createElement('div');d.className='fs'+(last?' res':'');d.innerHTML=rich(h);box.appendChild(d);
       if(last){if(good){sfx.win();confetti()}else sfx.ding();if(after)after()}else sfx.step(i);
       d.scrollIntoView({block:'nearest',behavior:'smooth'});
     },300+i*900));
   }
-  function solve(good,after){el('fCheck').hidden=true;el('fAns').querySelectorAll('input').forEach(i=>i.disabled=true);steps(el('fSteps'),E,good,after)}
+  function solve(good,after){el('fCheck').hidden=true;el('fAns').querySelectorAll('input,select,button').forEach(i=>i.disabled=true);steps(el('fSteps'),E,good,after)}
   const nextBtn=(text,fn)=>{const b=el('fNext');b.textContent=text;b.onclick=fn;b.hidden=false};
   function end(){
     tok++;G.over=true;view(false);ov.hidden=false;el('fCheck').hidden=true;
@@ -2823,12 +2972,19 @@ const FAC=(()=>{
     const over=G.lives<=0||G.i+1>=G.order.length;
     nextBtn(over?'Ver resultado →':'Siguiente ejercicio →',()=>{if(over)end();else{G.i++;loadGameProblem()}});
   }
+  function pick(b){
+    if(b.disabled||!el('fSteps').children.length&&G.over)return;
+    const good=+b.dataset.i===0;b.classList.add(good?'good':'bad');if(!good)b.disabled=true;judge(good);
+  }
   function check(){
-    if(el('fCheck').hidden||!el('fAns').children.length)return;
-    const v=[...el('fAns').querySelectorAll('input')].map(i=>{const s=i.value.replace(/\s/g,'').replace(/[−–]/g,'-');return /^[+-]?\d{1,4}$/.test(s)?+s:NaN});
-    if(v.some(Number.isNaN)){msg('Completa todas las casillas con números enteros.','#f472b6');sfx.buzz();return}
-    const log=ok=>G.log.push({t:E.q,a:E.res,ok});
-    if(E.ok(v)){
+    if(el('fCheck').hidden||E.opts||!el('fAns').children.length)return;
+    const v=[...el('fAns').querySelectorAll(E.pairs?'select':'input')].map(i=>{const s=i.value.replace(/\s/g,'').replace(/[−–]/g,'-');return /^[+-]?\d{1,4}$/.test(s)?+s:NaN});
+    if(v.some(Number.isNaN)){msg(E.pairs?'Elige una letra en cada número.':'Completa todas las casillas con números enteros.','#f472b6');sfx.buzz();return}
+    judge(E.ok(v));
+  }
+  function judge(right){
+    const log=ok=>G.log.push({t:plain(E.q),a:plain(E.res),ok});
+    if(right){
       const took=(Date.now()-G.t0)/1000,bonus=G.wrong===0&&took<=45?PTS_FAST:0;
       G.score+=PTS_OK+bonus;G.streak++;G.best=Math.max(G.best,G.streak);G.right++;log(true);
       if(G.ex){G.ex.ok=true;G.ex.fast=bonus>0;G.ex.fails=G.wrong;G.ex.took=took}
@@ -2837,7 +2993,7 @@ const FAC=(()=>{
       G.wrong++;G.lives--;G.streak=0;const loss=Math.min(G.score,PTS_FAIL);G.score-=loss;
       if(G.ex){G.ex.lost=(G.ex.lost||0)+loss;G.ex.fails=G.wrong}
       hud();hudF();sfx.buzz();
-      if(G.lives>0)msg('No es correcto. Revisa los signos e intenta otra vez.','#f472b6');
+      if(G.lives>0)msg('No es correcto. Revisa e intenta otra vez.','#f472b6');
       else{log(false);msg('Se acabaron las vidas. Mira la solución.','#f472b6');solve(false,advance)}
     }
   }
@@ -2845,11 +3001,12 @@ const FAC=(()=>{
   function tutorDraw(){
     const L=list(kind),box=el('fList');box.replaceChildren();
     el('fHelp').textContent=HELP[kind];el('fUse').checked=L.use;
-    el('fExpr').value='';el('fExpr').placeholder=EXAMPLE[kind];
+    const al=isAlg(kind);el('fExpr').value='';el('fExpr').placeholder=EXAMPLE[kind]||'';el('fExpr').hidden=al;el('fFields').hidden=al;el('fNums').hidden=!al;
+    el('fNums').innerHTML=al?FIELDS[kind].map(t=>'<label>'+t+'<input autocomplete="off" inputmode="text"></label>').join(''):'';
     if(!L.l.length)box.textContent='La lista está vacía: se usan ejercicios al azar.';
     L.l.forEach((c,i)=>{
       const ex=parse(c),d=document.createElement('div');d.className='fitem';
-      const t=document.createElement('span');t.textContent=(i+1)+'. '+ex.q;
+      const t=document.createElement('span');t.innerHTML=(i+1)+'. '+rich(ex.pairs?'Pareo: '+ex.pairs[0][0]+'…':ex.q);
       const see=document.createElement('button');see.type='button';see.textContent='ver';see.onclick=()=>{tok++;steps(el('fDemo'),ex,false)};
       const del=document.createElement('button');del.type='button';del.textContent='✕';del.setAttribute('aria-label','Borrar');del.onclick=()=>{L.l.splice(i,1);save();tutorDraw()};
       d.append(t,see,del);box.appendChild(d);
@@ -2862,17 +3019,18 @@ const FAC=(()=>{
     el('fPinBox').hidden=false;el('fPin').value='';el('fPin').focus();
   };
   el('fPinOk').onclick=()=>{if(el('fPin').value===getPin())openTutor();else{sfx.buzz();el('fPin').value='';el('fPin').placeholder='PIN incorrecto'}};
-  el('fAdd').onclick=()=>{let c;try{c=fromText(el('fExpr').value)}catch(e){el('fNote').textContent=e.message;return}add(c)};
+  el('fAdd').onclick=()=>{if(isAlg(kind)){const v=[...el('fNums').querySelectorAll('input')].map(i=>i.value.trim().replace(/[−–]/g,'-'));add(kind+':'+v.join(','));return}let c;try{c=fromText(el('fExpr').value)}catch(e){el('fNote').textContent=e.message;return}add(c)};
   el('fFields').appendChild(mathPad(el('fExpr')));
   el('fRand').onclick=()=>add(code(kind,rnd(0,4)));
   el('fUse').onchange=()=>{list(kind).use=el('fUse').checked;save()};
+  {const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='⚙ Configurar menú principal';b.onclick=()=>GRUPO.open();el('fTutor').appendChild(b)}
   el('fRoom').onclick=()=>$('#rm').click();
   el('fCheck').onclick=check;
   el('fAns').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
   el('fBack').onclick=()=>{location.href=location.pathname+location.search};
   ['ovRoom','ovWait','ovPts'].forEach(id=>{const o=$('#'+id);document.body.appendChild(o);o.style.zIndex=id==='ovRoom'?'97':'96'});
   const hostList=()=>{const L=list(kind);if(!L.l.length){L.l=[0,1,2,3,4].map(i=>code(kind,i));save();if(!el('fTutor').hidden)tutorDraw()}return L.l.slice(0,20)};
-  return{start,room,load,end,hostList,valid:c=>!!parse(c),text:c=>parse(c).q,active:()=>!ov.hidden,hide:()=>{tok++;ov.hidden=true},has:k=>Object.prototype.hasOwnProperty.call(NAME,k)};
+  return{start,room,load,end,hostList,valid:c=>!!parse(c),text:c=>plain(parse(c).q),active:()=>!ov.hidden,hide:()=>{tok++;ov.hidden=true},has:k=>Object.prototype.hasOwnProperty.call(NAME,k)};
 })();
 
 /* ---------- menú principal: cascada de tarjetas de muestra (sin parar) + opciones abajo ---------- */
@@ -2894,16 +3052,43 @@ const FAC=(()=>{
     {id:'sistemas',desc:'Dos ecuaciones, dos incógnitas: encuentra el punto donde las rectas se cruzan.',name:'Sistemas de ecuaciones',col:'#4f6f5f',art:A('M10 88H90M12 12V88')+A('M16 76L86 22')+A('M16 28L86 80')+dot(50,52,3)+T(50,98,'(x , y)')},
     {id:'trigo',desc:'Seno, coseno y tangente sobre el círculo unitario.',name:'Trigonometría',col:'#6a6f9a',art:A('M50 14a36 36 0 1 0 0.1 0z M10 50H90 M50 10V90')+A('M50 50L76 25M76 25V50')+A('M60 50a10 10 0 0 0 -3 -7')+dot(76,25,2.6)+T(63,44,'θ')}
   ];
+  const card=(id,name,col,sign,desc,ready)=>({id,name,col,desc,ready,art:A('M14 20h72v60h-72z')+T(50,56,sign)});
+  const ALL=MODES.slice();
+  const base=id=>ALL.find(m=>m.id===id);
+  const ren=(id,name,x)=>Object.assign({},base(id),{name},x||{});
+  const nuevo=(id,name,col,sign,desc)=>card(id,name,col,sign,desc,1);
+  const soon=(id,name,sign)=>card(id,name,'#6b6259',sign,'Este tema estará disponible cuando se añada su material.',0);
+  const TEMAS=[
+    {id:'algebra',name:'Álgebra',col:'#6f7a55',m:[base('factor'),ren('polinomios','Agrupamiento'),
+      nuevo('difcuad','Diferencia de cuadrados','#8a6a3b','a² − b²','Completa los dos paréntesis.'),
+      nuevo('general','Fórmula general','#5f7487','x₁ , x₂','Factoriza usando las raíces de la fórmula general.'),
+      nuevo('notable','Fórmula notable','#76609a','(a+b)²','Pareo: une cada expresión con su factorización.'),
+      ren('sintetica','División sintética',{ready:1,desc:'Completa el cociente con el método de división sintética.'}),
+      nuevo('completar','Completación de cuadrados','#9a5a5a','+ − k²','Completa los factores después de completar cuadrados.'),
+      nuevo('combinacion','Combinación de métodos','#4f7a7a','1 + 2','Selección múltiple usando más de un método.'),
+      nuevo('simplificar','Simplificación algebraica','#6a6f9a','a/a = 1','Selección múltiple: factoriza y cancela.'),
+      nuevo('racionalizar','Racionalización','#8d5b45','√x','Selección múltiple con el conjugado.'),
+      nuevo('fracciones','Fracciones algebraicas','#4f6f5f','p/q','Multiplica, divide y suma fracciones.'),
+      nuevo('complejas','Fracciones complejas','#7a5a82','½ / ¾','Fracciones sobre fracciones: elige el resultado.')]},
+    {id:'ecuaciones',name:'Ecuaciones',col:'#8d5b45',m:[ren('lineal','Ecuaciones lineales'),ren('cuadratica','Ecuaciones cuadráticas'),ren('sistemas','Sistemas de ecuaciones')]},
+    {id:'desigualdades',name:'Desigualdades',col:'#5f7487',m:[soon('s1','Desigualdades','a < b')]},
+    {id:'geometria',name:'Geometría analítica',col:'#8a6a3b',m:[soon('s2','Geometría analítica','(x , y)')]},
+    {id:'funciones',name:'Funciones',col:'#7a5a82',m:[base('funciones')]},
+    {id:'trigo',name:'Funciones trigonométricas',col:'#6a6f9a',m:[ren('trigo','Funciones trigonométricas')]},
+    {id:'explog',name:'Función exponencial y logarítmica',col:'#9a5a5a',m:[soon('s3','Función exponencial y logarítmica','eˣ  ln')]}
+  ];
+  let tema=TEMAS[0];
+  try{const v=sessionStorage.getItem('bx:tema');tema=TEMAS.find(t=>t.id===v)||null}catch(_){tema=null}
   const stage=$('#mnStage'),opts=$('#mnOpts');
   const svgOf=m=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+m.art+'</svg>';
   /* --- cascada de muestra: empieza en «Factor común» y no se detiene --- */
-  const SHOW=MODES.slice(2).concat(MODES.slice(0,2)),N=SHOW.length;
-  const els=SHOW.map(m=>{
+  let SHOW=[],N=1,els=[],cur=0,prevD=[];
+  const mk=m=>{
     const c=document.createElement('div');c.className='mcard';c.setAttribute('aria-hidden','true');
     c.innerHTML='<div class="hd" style="background:'+m.col+'"><span>'+m.name+'</span></div>'+svgOf(m);
-    stage.appendChild(c);return c});
-  let cur=0,prevD=els.map((_,j)=>j);
+    stage.appendChild(c);return c};
   function layout(first){
+    if(!els.length)return;
     const sw=stage.clientWidth,sh=stage.clientHeight;
     const W=Math.min(340,sw*.74,sh/1.02);let right=sw-6;
     const D=els.map((_,j)=>((cur-j)%N+N)%N);
@@ -2923,11 +3108,25 @@ const FAC=(()=>{
   function title(){const t=$('#mnCount');if(t)t.textContent=String(MODES.length)}
   window.addEventListener('resize',()=>{if(!ov.hidden)layout(true)});
   /* --- opciones para elegir (abajo) --- */
-  MODES.forEach((m,i)=>{
+  function setTema(t){
+    tema=t;try{sessionStorage.setItem('bx:tema',t.id)}catch(_){}
+    MODES.length=0;MODES.push(...t.m);SHOW=t.m;N=SHOW.length;cur=0;prevD=SHOW.map((_,j)=>j);
+    stage.replaceChildren();els=SHOW.map(mk);opts.replaceChildren();fill();
+    home.hidden=true;ov.classList.remove('inhome');$('#mnTitle').textContent=t.name;
+    requestAnimationFrame(()=>layout(true));
+  }
+  const home=document.createElement('div');home.id='ovHome';
+  home.innerHTML='<div class="hm"><div class="hmT">TUTORÍAS<br>MATEMÁTICAS GENERAL<br><span id="hmGrupo"></span></div><div class="hmS">elige un tema para practicar</div><div class="hmL" role="group" aria-label="Temas"></div></div>';
+  ov.appendChild(home);GRUPO.paint();
+  TEMAS.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='hmB';b.style.setProperty('--c',t.col);b.textContent=t.name;
+    b.onclick=()=>{try{tone(560,.1,'triangle',.05,1.6)}catch(e){}setTema(t)};home.querySelector('.hmL').appendChild(b)});
+  const showHome=()=>{home.hidden=false;ov.classList.add('inhome');try{sessionStorage.removeItem('bx:tema')}catch(_){}};
+  const back=document.createElement('button');back.type='button';back.id='mnBack';back.textContent='‹ Temas';back.onclick=showHome;ov.insertBefore(back,ov.firstChild);
+  function fill(){MODES.forEach((m,i)=>{
     const b=document.createElement('button');b.type='button';b.className='mopt'+(m.ready?' ok':'');b.style.setProperty('--c',m.col);
     b.innerHTML='<span>'+m.name+(m.ready?'':'<em>pronto</em>')+'</span>'+(m.ready?'<i></i>':'');
     b.onclick=()=>openMode(i);opts.appendChild(b);
-  });
+  })}
   /* --- cuadro del modo elegido --- */
   const dlg=$('#mnMode');let pick=0;
   function openMode(i){
@@ -2996,7 +3195,7 @@ const FAC=(()=>{
   /* arranque */
   let timer=null;
   ov.hidden=false;
-  requestAnimationFrame(()=>{layout(true);scramble($('#mnTitle'),MODES.length,'modos de matemática');menuMusic.load().then(()=>{try{menuMusic.start()}catch(e){}})});
+  requestAnimationFrame(()=>{if(tema)setTema(tema);else showHome();menuMusic.load().then(()=>{try{menuMusic.start()}catch(e){}})});
   const BEAT=.4598,FIRST=.4;
   let lastBeat=null,lastMove=performance.now();
   timer=setInterval(()=>{
