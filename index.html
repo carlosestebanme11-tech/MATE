@@ -426,6 +426,9 @@ body.kq #panel,body.kq #ctrlsTutor,body.kq #ctrlsGame,body.kq #speed,body.kq #ta
 #ovMenu .mtitle{font-weight:800;font-size:clamp(22px,6.2vw,40px);line-height:1.1;margin:clamp(14px,5vh,44px) 0 0;align-self:flex-start;max-width:100%;min-height:1.2em;white-space:nowrap}
 #ovMenu .mtitle .y{color:#f2c14e}
 #ovMenu .msub{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#a89c8a;margin-top:6px;text-transform:uppercase}
+#ovMenu .mcourse{align-self:flex-start;margin-top:8px;font-weight:800;font-size:clamp(28px,8vw,44px);letter-spacing:.14em;line-height:1;background:linear-gradient(180deg,#fff3b0,#f5c542 45%,#b8860b 75%,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(245,197,66,.45))}
+#ovMenu .mtitle{text-transform:uppercase;font-size:clamp(19px,5.5vw,38px);background:linear-gradient(180deg,#fff3b0,#f5c542 45%,#b8860b 75%,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(245,197,66,.45))}#ovMenu .mtitle .y{color:transparent}
+#ovMenu .mcourse{align-self:center;margin-top:18px;padding-left:.14em}#ovMenu .msub{margin-top:14px}
 #mnStage{position:relative;flex:1;width:100%;max-width:900px;min-height:150px;margin-top:10px;pointer-events:none}
 .mcard{position:absolute;bottom:0;pointer-events:none;box-sizing:border-box;border:1px solid rgba(230,216,195,.32);background:#2a2623;border-radius:3px;overflow:hidden;transition:left .38s cubic-bezier(.2,.9,.2,1),width .38s cubic-bezier(.2,.9,.2,1),height .38s cubic-bezier(.2,.9,.2,1),opacity .3s;-webkit-tap-highlight-color:transparent}
 .mcard .hd{height:12%;display:flex;align-items:center;justify-content:space-between;padding:0 6%;color:#f8f1e6;font-weight:600;white-space:nowrap;overflow:hidden;gap:6px}
@@ -741,10 +744,11 @@ body.stu #gMenu,body.host #gMenu{display:none}
 <div id="ovMenu" hidden>
   <button id="mnSnd" type="button" aria-label="Música del menú" aria-pressed="true">♪</button>
   <div class="mtitle" id="mnTitle" aria-live="polite"></div>
+  <div class="mcourse">MAT001</div>
   <div class="msub">elige qué vas a practicar</div>
   <div id="mnStage" aria-hidden="true"></div>
   <div id="mnOpts" role="group" aria-label="Modos de juego"></div>
-  <div class="mfoot"><b>balanza</b>x</div>
+  <div class="mfoot"><b>TUTORÍAS</b></div>
   <div id="mnMode" hidden role="dialog" aria-modal="true" aria-labelledby="mdName">
     <div class="mdcard">
       <div class="mdhd" id="mdHd"><span id="mdName"></span><b id="mdTag"></b></div>
@@ -2609,6 +2613,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }catch(e){}
 })();
+/* ---------- pantalla completa automática (los navegadores exigen un toque) ---------- */
+(()=>{
+  const root=document.documentElement;
+  let off=false,leaving=false;
+  window.addEventListener('beforeunload',()=>{leaving=true});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!leaving)off=true});
+  document.addEventListener('click',e=>{
+    if(off||document.fullscreenElement||!root.requestFullscreen||(e.target.closest&&e.target.closest('#fs,#dl,[data-dl]')))return;
+    try{const p=root.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(_){}
+  },true);
+  const c=document.createElement('style');
+  c.textContent='html:fullscreen{overflow:auto;background:#0b0628}@media (min-width:800px) and (min-height:720px){#ovFac .fw{zoom:1.3}}@media (min-width:1100px) and (min-height:900px){#ovFac .fw{zoom:1.6}}';
+  document.head.appendChild(c);
+})();
+
 /* ---------- teclado matemático del tutor ---------- */
 function mxSides(text){
   const s=String(text).toLowerCase().replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'');
