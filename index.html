@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Balanza X</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2854,11 +2855,13 @@ const FAC=(()=>{
       return{task:'Factoriza con la fórmula general',q:PL([a,b,c]),tpl:'( □ x + □ ) ( x + □ )',ok:v=>same(v,[a,m,n]),
         steps:['a = '+a+' &nbsp; b = '+N(b)+' &nbsp; c = '+N(c),'Discriminante: b² − 4ac = '+D,'x = '+F(N(-b)+' ± '+r,2*a)+'<br>x₁ = '+F(N(-m),a)+' &nbsp; x₂ = '+N(-n),'Cada raíz da un factor'],res:'('+a+'x '+(m<0?'− ':'+ ')+Math.abs(m)+')'+B(n)};
     },
-    notable(a,b,c,d){
-      if(![a,b,c,d].every(v=>int(v,1,9)))return null;
-      const pairs=[[PL([1,2*a,a*a]),B(a)+'²'],[PL([1,-2*b,b*b]),B(-b)+'²'],[PL([1,0,0,c**3]),B(c)+PL2(1,-c,c*c)],[PL([1,0,0,-(d**3)]),B(-d)+PL2(1,d,d*d)]];
-      return{task:'Pareo: une cada expresión con su factorización',q:'Fórmulas notables',pairs,ok:v=>v.every((x,i)=>x===i),
-        steps:['(a ± b)² = a² ± 2ab + b²','a³ + b³ = (a + b)(a² − ab + b²)<br>a³ − b³ = (a − b)(a² + ab + b²)'],res:pairs.map(p=>p[0]+' = '+p[1]).join('<br>')};
+    notable(m,b,sn){
+      if(!(int(m,1,5)&&int(b,1,12)&&(sn===1||sn===-1)&&gcd(m,b)===1))return null;
+      const ax=m===1?'x':m+'x',sg=sn<0?'−':'+',q=PL([m*m,2*m*b*sn,b*b]),res='('+ax+' '+sg+' '+b+')²';
+      return{task:'Factoriza el trinomio cuadrado perfecto',q,res,
+        steps:['Paso 1. Raíz de los extremos: √'+PL([m*m,0,0])+' = '+ax+' &nbsp; y &nbsp; √'+b*b+' = '+b,'Paso 2. Comprueba el término del medio: 2('+ax+')('+b+') = '+2*m*b+'x','Paso 3. Dos paréntesis iguales: ('+ax+' &nbsp; '+b+')('+ax+' &nbsp; '+b+')','Paso 4. Signos del trinomio: ('+sg+') × (+) = '+sg+'<br>('+ax+' '+sg+' '+b+')('+ax+' '+sg+' '+b+')','Paso 5. Se unen en uno solo, al cuadrado'],
+        hints:['Saca la raíz cuadrada del primer y del último término.','Multiplica 2 por las dos raíces: debe dar el término del medio.','El signo del paréntesis es el del término del medio.'],
+        ui:()=>notableW(m,b,sn)};
     },
     sintetica(r,s,t){
       if(!(nzi(r,5)&&nzi(s,5)&&nzi(t,5)))return null;
@@ -3003,7 +3006,7 @@ const FAC=(()=>{
   Object.assign(RAND,{
     difcuad:i=>i%5===1?[1,rnd(1,3),2]:i%5===2?[1,rnd(1,2),3]:i%5===3?until('difcuad',()=>[rnd(1,4),rnd(1,5),4]):i%5===4?until('difcuad',()=>[rnd(1,4),rnd(1,5),5]):until('difcuad',()=>[rnd(1,8),rnd(1,9)]),
     general:()=>until('general',()=>[rnd(2,3),nz(1,7),nz(1,6)]),
-    notable:()=>[rnd(2,9),rnd(2,9),rnd(1,5),rnd(1,5)],
+    notable:i=>until('notable',()=>[i%5<3?1:rnd(2,5),i%5<3?rnd(1,9):rnd(1,7),Math.random()<.5?1:-1]),
     sintetica:()=>[nz(1,3),nz(1,4),nz(1,4)],
     completar:()=>[rnd(1,4),rnd(1,2)],
     combinacion:i=>i%5===4?(()=>{const V=[];for(let s=2;s<=9;s++)for(let m=2;m<=12;m++)if(BUILD.combinacion(5,s,m))V.push([5,s,m]);return V[rnd(0,V.length-1)]})():i%4===1?[2,...two(1,8)]:i%4===2?[3,rnd(2,5),rnd(1,4)]:i%4===3?[4,1,rnd(1,3)]:[1,rnd(2,6),rnd(2,9)],
@@ -3017,8 +3020,8 @@ const FAC=(()=>{
     fresta:i=>until('fresta',()=>[i%3+1,rnd(1,9),rnd(1,9)])
   });
   const ALGN={difcuad:'Diferencia de cuadrados',general:'Fórmula general',notable:'Fórmula notable',sintetica:'División sintética',completar:'Completación de cuadrados',combinacion:'Combinación de métodos',simplificar:'Simplificación algebraica',racionalizar:'Racionalización',fracciones:'Fracciones algebraicas combinadas',complejas:'Fracciones complejas',fmult:'Multiplicación de fracciones algebraicas',fdiv:'División de fracciones algebraicas',fsuma:'Suma de fracciones algebraicas',fresta:'Resta de fracciones algebraicas'};
-  const ALGF={difcuad:['a','b'],general:['a','m','n'],notable:['n₁','n₂','n₃','n₄'],sintetica:['raíz r','raíz s','raíz t'],completar:['k','m (1 o 2)'],combinacion:['tipo 1 o 2','a','b'],simplificar:['a','b'],racionalizar:['tipo 1, 2 o 3','a','b'],fracciones:['tipo 1, 2 o 3','a','b'],complejas:['tipo 1, 2 o 3','a'],fmult:['tipo 1, 2 o 3','a','b'],fdiv:['tipo 1, 2 o 3','a','b'],fsuma:['tipo 1, 2 o 3','a','b'],fresta:['tipo 1, 2 o 3','a','b']};
-  const ALGH={difcuad:'a²x² − b² (también x⁴ − b⁴, x⁸ − b⁸) y a³x³ ± b³ (suma y diferencia de cubos).',general:'(ax + m)(x + n), con a de 2 a 5 y a, m sin factor común.',notable:'(x+n₁)², (x−n₂)², x³+n₃³, x³−n₄³ (de 1 a 9).',sintetica:'Polinomio (x−r)(x−s)(x−t), raíces de −5 a 5 sin cero. Se divide entre x − r.',completar:'x⁴ᵐ + 4k⁴, con k de 1 a 4.',combinacion:'1: ax³ − ab²x. 2: (x+a)² − b². 3: ax³ + ab³. 4: x⁶ − b⁶.',simplificar:'(x² − a²) / ((x + a)(x + b)).',racionalizar:'1: (x−a²)/(√x−a), b = 0. 2: a/(√x−√b). 3: (√(x+a)−b)/(x−(b²−a)).',fracciones:'1: multiplicación. 2: división. 3: suma. a y b de 1 a 9.',complejas:'Tres formas distintas; a de 2 a 12.',fmult:'1, 2 y 3: tres formas de multiplicar y cancelar factores. a y b de 1 a 9.',fdiv:'1, 2 y 3: tres formas de dividir (invierte y multiplica). a y b de 1 a 9.',fsuma:'1: denominadores x±a. 2: x y x+a. 3: factorizar x²−a².',fresta:'1: denominadores x±a. 2: x y x+a. 3: resta que se simplifica.'};
+  const ALGF={difcuad:['a','b'],general:['a','m','n'],notable:['m (de x)','b','signo: 1 o −1'],sintetica:['raíz r','raíz s','raíz t'],completar:['k','m (1 o 2)'],combinacion:['tipo 1 o 2','a','b'],simplificar:['a','b'],racionalizar:['tipo 1, 2 o 3','a','b'],fracciones:['tipo 1, 2 o 3','a','b'],complejas:['tipo 1, 2 o 3','a'],fmult:['tipo 1, 2 o 3','a','b'],fdiv:['tipo 1, 2 o 3','a','b'],fsuma:['tipo 1, 2 o 3','a','b'],fresta:['tipo 1, 2 o 3','a','b']};
+  const ALGH={difcuad:'a²x² − b² (también x⁴ − b⁴, x⁸ − b⁸) y a³x³ ± b³ (suma y diferencia de cubos).',general:'(ax + m)(x + n), con a de 2 a 5 y a, m sin factor común.',notable:'Trinomio cuadrado perfecto (mx ± b)², con m de 1 a 5 y b de 1 a 12.',sintetica:'Polinomio (x−r)(x−s)(x−t), raíces de −5 a 5 sin cero. Se divide entre x − r.',completar:'x⁴ᵐ + 4k⁴, con k de 1 a 4.',combinacion:'1: ax³ − ab²x. 2: (x+a)² − b². 3: ax³ + ab³. 4: x⁶ − b⁶.',simplificar:'(x² − a²) / ((x + a)(x + b)).',racionalizar:'1: (x−a²)/(√x−a), b = 0. 2: a/(√x−√b). 3: (√(x+a)−b)/(x−(b²−a)).',fracciones:'1: multiplicación. 2: división. 3: suma. a y b de 1 a 9.',complejas:'Tres formas distintas; a de 2 a 12.',fmult:'1, 2 y 3: tres formas de multiplicar y cancelar factores. a y b de 1 a 9.',fdiv:'1, 2 y 3: tres formas de dividir (invierte y multiplica). a y b de 1 a 9.',fsuma:'1: denominadores x±a. 2: x y x+a. 3: factorizar x²−a².',fresta:'1: denominadores x±a. 2: x y x+a. 3: resta que se simplifica.'};
   /* ---------- fracciones y raíces creadas por el tutor: se dibujan y se corrigen solas ---------- */
   const FX=(()=>{
     const fail=m=>{throw new Error(m)};
@@ -3918,7 +3921,7 @@ const FAC=(()=>{
     const c=v&&kind+':'+v.join(',');if(!c||!parse(c))bad();return c;
   }
   /* ---------- escribir el ejercicio con el teclado ---------- */
-  const CLS=['factor','binomios','trinomios','polinomios'],DIRK=['angulos','coterminal','referencia'],ITM=['notable','radianes','proplog','logforma'];
+  const CLS=['factor','binomios','trinomios','polinomios'],DIRK=['angulos','coterminal','referencia'],ITM=['radianes','proplog','logforma'];
   const nzS=s=>String(s).replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<br>/g,';').replace(/<\/?(sub|sup|b|i|span)[^>]*>/g,'').replace(/&nbsp;/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').toLowerCase()
     .replace(/[−–—]/g,'-').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/÷/g,'/').replace(/sin/g,'sen').replace(/[°\s·×*_]/g,'')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+/g,r=>'^'+[...r].map(c=>'0123456789-+n'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ'.indexOf(c)]).join(''))
@@ -3992,6 +3995,12 @@ const FAC=(()=>{
       if(!c||!parse(c))bad();return c;
     }
     if(ITM.includes(k))return itemCode(k,T,bad);
+    if(k==='notable'){let r;try{r=mxPoly(T)}catch(_){bad()}
+      const nt=()=>{throw new Error('Ese no es un trinomio cuadrado perfecto. Ejemplo: x² + 10x + 25 (√x² = x, √25 = 5 y 2(x)(5) = 10x).')};
+      if(r.length!==3||r.some(v=>Math.abs(v-Math.round(v))>1e-9))nt();
+      const[c0,c1,c2]=r.map(Math.round),m=Math.round(Math.sqrt(c2)),b=Math.round(Math.sqrt(c0));
+      if(m*m!==c2||b*b!==c0||!m||!b||Math.abs(c1)!==2*m*b)nt();
+      const c='notable:'+m+','+b+','+(c1<0?-1:1);if(!parse(c))throw new Error('Usa números más pequeños: x² con coeficiente hasta 25 y término independiente hasta 144, sin factor común.');return c}
     if(k==='ecabs'){
       const s=nzS(T),i=s.indexOf('|'),j=s.lastIndexOf('|');if(i<0||j<=i||s[j+1]!=='=')bad();
       const pre=/^(.*?)([+-]\d*)$/.exec(s.slice(0,i));if(!pre)bad();
@@ -4341,7 +4350,7 @@ const FAC=(()=>{
       if(c.length>1||c[0]!==1)rest=c;
       // armar la expresión
       const groups=[];const push=(f)=>{const key=JSON.stringify(f);const g=groups.find(x=>x.k===key);if(g)g.n++;else groups.push({k:key,f,n:1})};
-      if(z)push([0,1]);facs.forEach(f=>push(f));if(rest&&rest.length>1)push(rest);
+      for(let i=0;i<z;i++)push([0,1]);facs.forEach(f=>push(f));if(rest&&rest.length>1)push(rest);
       groups.sort((a,b)=>a.f.length-b.f.length||0);
       const fs=groups.map(g=>{if(g.f.length===2&&g.f[0]===0&&g.f[1]===1)return'x'+(g.n>1?sup(g.n):'');let t=polyStr(g.f);const lone=groups.length===1&&Math.abs(k)===1&&g.n===1;return(lone?'':'(')+t+(lone?'':')')+(g.n>1?sup(g.n):'')});
       let pre=Math.abs(k)===1?(k<0?MIN:''):String(k<0?MIN+Math.abs(k):k);
@@ -5164,6 +5173,113 @@ const FAC=(()=>{
     return kit.every(k=>{const i=sit.findIndex((t,j)=>!used.has(j)&&itemEq(t,k));if(i<0)return false;used.add(i);return true});
   }
   function sameAns(s,key){let m=null;try{m=AU.mvSame(s,key)}catch(_){}if(m===true||sameAns0(s,key)||sameSet(s,key)===true)return true;try{return AU.dcSame(s,key)}catch(_){return false}}
+  /* ---------- fórmula notable: el estudiante escribe la respuesta y la balanza la comprueba en 5 pasos animados ---------- */
+  function notableW(m,b,s){
+    if(!document.getElementById('ntwCss')){const c=document.createElement('style');c.id='ntwCss';
+      c.textContent='.ntw svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;background:#0e0840;border:1.5px solid #3a2f8f;border-radius:12px}.ntw svg text{font-family:var(--mono);font-weight:800;fill:#f4f1ff}.ntw .ln{fill:none;stroke:#facc15;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ntw .ln.sg{stroke:#4ade80}.ntw .ln.sr{stroke:#f87171}.ntw .ln.l{stroke:#a78bfa}.ntw svg .y{fill:#facc15}.ntw svg .g{fill:#4ade80}.ntw svg .r{fill:#f87171}.ntw svg .m{fill:#c4b5fd;font-weight:700}.ntw svg *{transform-box:fill-box;transform-origin:center}.ntw .ntn{margin:0;min-height:20px;font:700 14px var(--mono);line-height:1.45;text-align:center}.ntw .ntn.r{color:#f87171}.ntw .ntn.g{color:#4ade80}.ntw .ntn.y{color:#facc15}.ntw.busy .mpw{opacity:.4;pointer-events:none}';
+      document.head.appendChild(c)}
+    const NS='http://www.w3.org/2000/svg',uid='nt'+Math.random().toString(36).slice(2,8);
+    const w=document.createElement('div');w.className='gw ntw';
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 360 380');svg.setAttribute('role','img');svg.setAttribute('aria-label','Comprobación paso a paso');
+    const note=document.createElement('p');note.className='ntn';note.setAttribute('role','status');
+    const i=document.createElement('input');i.className='field';i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label','Tu respuesta');i.placeholder='Ejemplo: (x + 5)²';
+    const pad=mathPad(i,false);w.append(svg,note,i,pad);
+    const sg=s<0?'−':'+',T1=(m===1?'':m*m)+'x²',T2=2*m*b+'x',T3=String(b*b),ax=m===1?'x':m+'x';
+    const K=()=>{const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k'));return v>0?v:1};
+    const wait=ms=>new Promise(r=>setTimeout(r,ms*K()));
+    const E=(tag,at,par,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(par||svg).appendChild(e);return e};
+    const tx=(x,y,t,size,cls,par)=>E('text',{x,y,'text-anchor':'middle','font-size':size||28,class:cls||''},par,t);
+    const pop=(e,d)=>e.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.25)',offset:.7},{opacity:1,transform:'none'}],{duration:(d||450)*K(),easing:'ease-out'});
+    const draw=(p,d)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:(d||600)*K(),fill:'forwards',easing:'ease-in-out'}).finished.then(()=>{p.style.strokeDashoffset=0})};
+    const fade=(e,d)=>e.animate([{opacity:1},{opacity:0}],{duration:(d||400)*K(),fill:'forwards'});
+    const color=(e,c)=>{e.classList.remove('y','g','r');if(c)e.classList.add(c);e.setAttribute('filter',c?'url(#'+uid+c+')':'')};
+    const arrow=(x1,y1,x2,y2,cls,par)=>{const g=E('g',{},par),p=E('path',{d:'M'+x1+' '+y1+' L'+x2+' '+y2,class:'ln '+(cls||'')},g),a=Math.atan2(y2-y1,x2-x1),h=10,
+      hd=E('path',{d:'M'+(x2-h*Math.cos(a-.45))+' '+(y2-h*Math.sin(a-.45))+' L'+x2+' '+y2+' L'+(x2-h*Math.cos(a+.45))+' '+(y2-h*Math.sin(a+.45)),class:'ln '+(cls||''),opacity:0},g);
+      return draw(p,500).then(()=>{hd.setAttribute('opacity',1);pop(hd,250);return g})};
+    const fly=(src,x,y,t,size,par)=>{const b0=src.getBBox(),e=tx(x,y,t,size,'',par),b1=e.getBBox();
+      e.animate([{transform:'translate('+((b0.x+b0.width/2)-(b1.x+b1.width/2))+'px,'+((b0.y+b0.height/2)-(b1.y+b1.height/2))+'px) scale(1.15)',opacity:.3},{transform:'none',opacity:1}],{duration:750*K(),easing:'cubic-bezier(.3,.7,.3,1)'});return e};
+    function parseAns(v){
+      const n=String(v).replace(/\s/g,'').replace(/[−–—]/g,'-').replace(/[·×*]/g,'').replace(/\^\(2\)|\^2/g,'²').replace(/X/g,'x');
+      const P='\\((\\d*)x([+-])(\\d+)\\)',r=new RegExp('^'+P+'(?:²|'+P+')$').exec(n);if(!r)return null;
+      const q=(c,sn,d)=>({m:c===''?1:+c,s:sn==='-'?-1:1,b:+d});
+      const a=q(r[1],r[2],r[3]),z=r[4]!==undefined?q(r[4],r[5],r[6]):a;return{a,z,same:a.m===z.m&&a.s===z.s&&a.b===z.b};
+    }
+    let run=0;
+    async function play(A){
+      const me=++run,alive=()=>me===run&&svg.isConnected;svg.replaceChildren();note.textContent='';note.className='ntn';
+      const defs=E('defs');[['y','#facc15'],['g','#4ade80'],['r','#f87171']].forEach(([k,c])=>{const f=E('filter',{id:uid+k,x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);E('feGaussianBlur',{stdDeviation:3,result:'b'},f);const mg=E('feMerge',{},f);E('feMergeNode',{in:'b'},mg);E('feMergeNode',{in:'SourceGraphic'},mg)});
+      const end=(ok,t)=>{if(t){note.textContent=t;note.className='ntn '+(ok?'g':'r')}return ok};
+      /* insignia del paso */
+      const bc=E('circle',{cx:30,cy:30,r:17,fill:'#14104a',stroke:'#facc15','stroke-width':2.5,filter:'url(#'+uid+'y)'}),bn=tx(30,38,'',21,'y'),bl=E('text',{x:56,y:36,'font-size':14,class:'m'});
+      const stepN=(n,t)=>{bn.textContent=n;bl.textContent=t;pop(bc,400);pop(bn,400);bl.animate([{opacity:0},{opacity:1}],{duration:400*K()})};
+      /* trinomio */
+      const Y=128,X={t1:75,s1:137,t2:190,s2:245,t3:305};
+      const t1=tx(X.t1,Y,T1),s1=tx(X.s1,Y,sg),t2=tx(X.t2,Y,T2),s2=tx(X.s2,Y,'+'),t3=tx(X.t3,Y,T3);
+      [t1,s1,t2,s2,t3].forEach((e,j)=>e.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:350*K(),delay:j*80*K(),fill:'backwards'}));
+      await wait(700);if(!alive())return null;
+      /* PASO 1: raíz a los extremos */
+      stepN(1,'Raíz cuadrada a los extremos');await wait(500);if(!alive())return null;
+      const rad=e=>{const bb=e.getBBox(),x0=bb.x-5,x1=bb.x+bb.width+4,top=bb.y-3,bot=bb.y+bb.height+2;
+        return draw(E('path',{d:'M'+(x0-17)+' '+(bot-14)+' L'+(x0-12)+' '+(bot-17)+' L'+(x0-6)+' '+bot+' L'+(x0+1)+' '+top+' L'+x1+' '+top,class:'ln'}),650)};
+      await Promise.all([rad(t1),rad(t3)]);color(t1,'y');color(t3,'y');await wait(300);if(!alive())return null;
+      const ra=A.a.m===1?'x':A.a.m+'x',RY=205;
+      const r1=tx(X.t1,RY,ra),r2=tx(X.t3,RY,String(A.a.b));
+      [r1,r2].forEach(e=>e.animate([{opacity:0,transform:'translateY(-60px)'},{opacity:1,transform:'none'}],{duration:600*K(),easing:'cubic-bezier(.3,1.4,.5,1)'}));
+      await wait(900);if(!alive())return null;
+      if(A.a.m!==m){color(r1,'r');return end(false,'('+ra+')² = '+(A.a.m===1?'':A.a.m*A.a.m)+'x², no da '+T1+'.')}
+      if(A.a.b!==b){color(r2,'r');return end(false,'('+A.a.b+')² = '+A.a.b*A.a.b+', no da '+T3+'.')}
+      color(r1,'y');color(r2,'y');color(t1,'');color(t3,'');await wait(400);if(!alive())return null;
+      /* PASO 2: 2 por las raíces debe dar el término del medio */
+      stepN(2,'Comprueba el término del medio');await wait(500);if(!alive())return null;
+      const g2=E('g');
+      await Promise.all([arrow(X.t1+14,RY+10,170,250,'',g2),arrow(X.t3-14,RY+10,210,250,'',g2)]);if(!alive())return null;
+      const pr=tx(190,282,'2('+ra+')('+A.a.b+')',24,'y',g2);pop(pr,450);await wait(1000);if(!alive())return null;
+      fade(pr,250);await wait(250);const pv=tx(190,282,2*A.a.m*A.a.b+'x',28,'y',g2);pop(pv,450);await wait(600);if(!alive())return null;
+      await arrow(190,258,190,Y+10,'',g2);if(!alive())return null;
+      color(t2,'y');pop(t2,400);await wait(600);
+      [r1,r2,t2,pv].forEach(e=>color(e,'g'));g2.querySelectorAll('.ln').forEach(p=>p.classList.add('sg'));note.textContent='2('+ra+')('+A.a.b+') = '+T2+' ✓';note.className='ntn g';
+      await wait(1100);if(!alive())return null;
+      /* PASO 3: dos paréntesis iguales */
+      stepN(3,'Escribe dos paréntesis iguales');fade(g2,400);color(t2,'');note.textContent='';await wait(450);if(!alive())return null;g2.remove();
+      const PY=300,C=[104,256],G=C.map(cx=>{const g=E('g');const o=tx(cx-66,PY,'(',30,'',g),c=tx(cx+66,PY,')',30,'',g);pop(o,350);pop(c,350);return g});
+      await wait(450);if(!alive())return null;
+      const A1=C.map((cx,j)=>fly(r1,cx-36,PY,ra,28,G[j]));await wait(950);if(!alive())return null;
+      const B1=C.map((cx,j)=>fly(r2,cx+34,PY,String(A.a.b),28,G[j]));await wait(950);if(!alive())return null;
+      /* PASO 4: signos */
+      stepN(4,'Multiplica los signos del trinomio');color(r1,'');color(r2,'');await wait(400);if(!alive())return null;
+      await Promise.all([X.s1,X.s2].map(x=>draw(E('ellipse',{cx:x,cy:Y-9,rx:15,ry:18,class:'ln'}),450)));if(!alive())return null;
+      color(s1,'y');color(s2,'y');
+      {const ax0=X.s1+4,ax1=X.s2-4,ay=Y-30,cy=Y-84,cv=E('path',{d:'M'+ax0+' '+ay+' Q'+((ax0+ax1)/2)+' '+cy+' '+ax1+' '+ay,class:'ln'});await draw(cv,600);
+        const a=Math.atan2(ay-cy,ax1-(ax0+ax1)/2),h=11,hd=E('path',{d:'M'+(ax1-h*Math.cos(a-.45))+' '+(ay-h*Math.sin(a-.45))+' L'+ax1+' '+ay+' L'+(ax1-h*Math.cos(a+.45))+' '+(ay-h*Math.sin(a+.45)),class:'ln'});pop(hd,250)}
+      const mx=tx((X.s1+X.s2)/2,Y-60,'×',24,'y');pop(mx,350);await wait(500);if(!alive())return null;
+      const rule=s,rg=tx(X.s2+52,Y-60,'= '+sg,22,'y');pop(rg,400);
+      note.textContent='('+sg+') × (+) = '+sg;note.className='ntn y';await wait(900);if(!alive())return null;
+      const S=C.map((cx,j)=>fly(rg,cx,PY,A.a.s<0?'−':'+',28,G[j]));await wait(900);if(!alive())return null;
+      if(A.a.s!==rule){S.forEach(e=>color(e,'r'));return end(false,'Los signos dan '+sg+', pero escribiste '+(A.a.s<0?'−':'+')+'.')}
+      S.forEach(e=>color(e,'y'));await wait(500);if(!alive())return null;
+      if(!A.same){G[1].querySelectorAll('text').forEach(e=>color(e,'r'));return end(false,'Los dos paréntesis deben ser iguales: '+'('+ra+' '+sg+' '+A.a.b+')('+ra+' '+sg+' '+A.a.b+').')}
+      /* PASO 5: se funden en uno solo y se eleva al cuadrado */
+      stepN(5,'Se unen en uno solo, al cuadrado');note.textContent='';
+      G.forEach(g=>g.querySelectorAll('text').forEach(e=>color(e,'y')));await wait(500);if(!alive())return null;
+      G[1].animate([{transform:'none',opacity:1},{transform:'translateX(-152px)',opacity:0}],{duration:800*K(),fill:'forwards',easing:'ease-in'});
+      await wait(700);if(!alive())return null;
+      G[0].animate([{transform:'none'},{transform:'translateX(76px)'}],{duration:500*K(),fill:'forwards',easing:'ease-out'});await wait(520);if(!alive())return null;
+      const two=tx(C[0]+76+66+16,PY-16,'2',20,'',null);pop(two,450);await wait(450);if(!alive())return null;
+      const ok=A.a.m===m&&A.a.b===b&&A.a.s===s;
+      [...G[0].querySelectorAll('text'),two].forEach(e=>color(e,ok?'g':'r'));
+      const box=E('rect',{x:C[0]-4,y:PY-40,width:176,height:56,rx:12,fill:'none',class:'ln '+(ok?'sg':'sr'),filter:'url(#'+uid+(ok?'g':'r')+')'});draw(box,600);
+      await wait(700);return end(ok,ok?'('+ax+' '+sg+' '+b+')² ✓':'')
+    }
+    return{el:w,
+      check(){const v=i.value.trim();if(!v)return{need:'Escribe tu respuesta.'};const A=parseAns(v);
+        if(!A)return{need:'Escribe la respuesta como un binomio al cuadrado, por ejemplo (x + 5)².'};
+        w.classList.add('busy');i.blur();i.disabled=true;pad.hidden=true;
+        {const up=sm=>{const sc=w.closest('#ovFac'),q=sc&&sc.querySelector('#fQ'),top=(q||svg).getBoundingClientRect().top-(sc?sc.getBoundingClientRect().top:0)-8;if(sc)sc.scrollTo({top:Math.max(0,sc.scrollTop+top),behavior:sm?'smooth':'auto'});else svg.scrollIntoView({block:'start',behavior:'smooth'})};
+          setTimeout(()=>up(true),120);setTimeout(()=>up(false),900)}
+        return{wait:play(A).then(ok=>{w.classList.remove('busy');i.disabled=false;return !!ok})}},
+      unlock(){pad.hidden=false},
+      reveal(){}};
+  }
   function freeW(a){
     const w=document.createElement('div');w.className='gw';const i=document.createElement('input');i.className='field';i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label','Tu respuesta');i.placeholder='Escribe tu respuesta';
     w.append(i,mathPad(i,true));
@@ -5346,6 +5462,8 @@ const FAC=(()=>{
     if(el('fCheck').hidden||!el('fAns').children.length)return;
     if(E.ui){const r=E.w.check();
       if(r.need){msg(r.need,'#f472b6');SND.play('aviso');return}
+      if(r.wait){const t=tok,g=G;el('fCheck').hidden=true;ghelp.hidden=true;msg('Comprobando paso a paso…');
+        r.wait.then(ok=>{if(t!==tok||G!==g)return;judge(ok);if(!ok&&G.lives>0){el('fCheck').hidden=false;ghelp.hidden=false;if(E.w.unlock)E.w.unlock()}});return}
       judge(!!r.ok);if(!r.ok){if(G.lives>0)msg(r.msg,'#f472b6');else E.w.reveal()}return}
     if(E.table){const r=E.board.check();
       if(r.need){msg(r.need,'#f472b6');SND.play('aviso');return}
@@ -5444,7 +5562,7 @@ const FAC=(()=>{
     {id:'algebra',name:'Álgebra',col:'#6f7a55',m:[base('factor'),ren('polinomios','Agrupamiento'),
       nuevo('difcuad','Diferencia de cuadrados','#8a6a3b','a² − b²','Completa los dos paréntesis.'),
       nuevo('general','Fórmula general','#5f7487','x₁ , x₂','Factoriza usando las raíces de la fórmula general.'),
-      nuevo('notable','Fórmula notable','#76609a','(a+b)²','Pareo: une cada expresión con su factorización.'),
+      nuevo('notable','Fórmula notable','#76609a','(a+b)²','Escribe la factorización del trinomio cuadrado perfecto y mira la comprobación en 5 pasos.'),
       ren('sintetica','División sintética',{ready:1,desc:'Completa el cociente con el método de división sintética.'}),
       nuevo('completar','Completación de cuadrados','#9a5a5a','+ − k²','Completa los factores después de completar cuadrados.'),
       nuevo('combinacion','Combinación de métodos','#4f7a7a','1 + 2','Selección múltiple usando más de un método.'),
@@ -5669,3 +5787,5 @@ const FAC=(()=>{
 
 })();
 </script>
+
+</body></html>
