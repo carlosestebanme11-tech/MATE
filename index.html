@@ -2320,7 +2320,7 @@ window.__bx={music,get S(){return S},get P(){return P},get solved(){return solve
 /* ---------- sala por internet (solo fuera de Claude): cliente MQTT mínimo sobre WebSocket ----------
    Las copias descargadas/publicadas en un sitio web usan un broker MQTT público gratuito como "centralita":
    cada dispositivo publica su estado en balanzax/v1/<código>/<id> y escucha a los demás. Sin cuentas ni servidor propio. */
-const NETMODE=/*NETMODE*/false;
+const NETMODE=!(window.claude&&window.claude.use);
 const BX_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
 function mqttOpen(url,clientId,willTopic){
   return new Promise((resolve,reject)=>{
