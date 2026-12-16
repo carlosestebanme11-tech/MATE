@@ -419,6 +419,7 @@ body.kq #panel,body.kq #ctrlsTutor,body.kq #ctrlsGame,body.kq #speed,body.kq #ta
 /* ---- menú principal ---- */
 #ovMenu{position:fixed;inset:0;z-index:90;background:#211e1c;color:#f4ecdf;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:'Outfit',system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));touch-action:pan-y}
 #ovMenu[hidden]{display:none}
+#ovMenu{background:#060818}#ovMenu #ovHome{background:transparent}#ovMenu.inhome>#mnBack,#ovMenu.inhome>#mnTitle,#ovMenu.inhome>.msub,#ovMenu.inhome>.mcourse,#ovMenu.inhome>#mnStage,#ovMenu.inhome>#mnOpts,#ovMenu.inhome>.mfoot{visibility:hidden}#mnBg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 #ovMenu .mtitle{font-weight:800;font-size:clamp(22px,6.2vw,40px);line-height:1.1;margin:clamp(14px,5vh,44px) 0 0;align-self:flex-start;max-width:100%;min-height:1.2em;white-space:nowrap}
 #ovMenu .mtitle .y{color:#f2c14e}
 #ovMenu .msub{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#a89c8a;margin-top:6px;text-transform:uppercase}
@@ -438,6 +439,12 @@ body.kq #panel,body.kq #ctrlsTutor,body.kq #ctrlsGame,body.kq #speed,body.kq #ta
 .mcard svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:88%;padding:9%;box-sizing:border-box}
 .mcard .ln{fill:none;stroke:#e6d8c3;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .mcard .dt{fill:#f2c14e;stroke:none}
+.gpar{fill:none;stroke:#7dd3fc;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;animation:gpd 2.8s ease-in-out infinite}
+.gdt{fill:#f2c14e;transform-box:fill-box;transform-origin:center;animation:gdp 2.8s ease-out infinite}
+.mcard .gtx,.mdart .gtx{animation:gtf 2.8s ease-out infinite}
+@keyframes gpd{0%{stroke-dashoffset:1}45%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes gdp{0%,40%{opacity:0;transform:scale(0)}52%{opacity:1;transform:scale(1.7)}62%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes gtf{0%,50%{opacity:0}62%,92%{opacity:1}100%{opacity:0}}
 .mcard text{fill:#e6d8c3;font-family:'JetBrains Mono',monospace;font-size:8px;text-anchor:middle}
 .mcard.cur .ln{stroke-dasharray:1;animation:mdraw .8s ease both}
 @keyframes mdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -449,6 +456,30 @@ body.kq #panel,body.kq #ctrlsTutor,body.kq #ctrlsGame,body.kq #speed,body.kq #ta
 #mnToast.on{opacity:1}
 
 #mnOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:640px;margin:12px 0 4px}
+@media (max-width:600px){
+  #ovMenu{overflow-y:auto;justify-content:flex-start}
+  #ovMenu #mnStage{flex:none;height:clamp(110px,22vh,170px);min-height:0;margin-top:6px}
+  #mnOpts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;margin:12px 0 8px}
+  .mopt{min-height:62px;padding:8px 10px;font-size:15px;line-height:1.2;border-radius:12px}
+  .mopt i{width:10px;height:10px}
+  #ovMenu .mfoot{padding:8px 0 4px;flex:none}
+  #ovMenu .mtitle{margin-top:60px}
+  #ovHome{padding-top:68px}.hmB{min-height:58px;font-size:18px}
+}
+@media (min-width:900px){
+  #ovMenu{overflow-y:auto}
+  #ovMenu .mtitle,#ovMenu .msub,#ovMenu .mcourse{align-self:center;text-align:center}
+  #ovMenu .mtitle{margin-top:34px;font-size:clamp(24px,2.6vw,36px)}
+  #ovMenu #mnStage{flex:none;height:clamp(180px,28vh,300px);max-width:1000px;margin:10px auto 0}
+  #mnOpts{max-width:1000px;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;margin:14px auto 4px}
+  .mopt{min-height:60px;font-size:15px;padding:8px 12px}
+  .hm{max-width:720px}.hmB{min-height:60px;font-size:19px}
+  #ovHome{padding-top:84px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  #ovMenu{overflow-y:auto}#ovMenu #mnStage{display:none}#ovMenu .mtitle{margin-top:46px}
+  #mnOpts{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;overflow:visible}
+}
 .mopt{position:relative;min-height:52px;padding:6px 8px;border-radius:10px;border:1.5px solid #5a4f42;border-left:5px solid var(--c);background:#2a2623;color:#f4ecdf;font-family:inherit;font-size:clamp(11px,3.1vw,14px);font-weight:600;line-height:1.15;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px}
 .mopt.ok{border-color:#f2c14e;border-left-color:var(--c);background:rgba(242,193,78,.08)}
 .mopt i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;flex:none}
@@ -1690,7 +1721,8 @@ $('#mTutor').onclick=()=>{
   if(mode==='tutor')return;
   $('#pinTry').value='';$('#pinMsg').textContent='';$('#ovPin').hidden=false;sheetOpen=true;setTimeout(()=>$('#pinTry').focus(),50);
 };
-$('#pinOk').onclick=()=>{if($('#pinTry').value===getPin()){$('#ovPin').hidden=true;setMode('tutor')}else{$('#pinMsg').textContent='PIN incorrecto';sfx.buzz()}};
+$('#pinOk').onclick=()=>{if($('#pinTry').value===getPin()){$('#ovPin').hidden=true;setMode('tutor')}else{$('#pinMsg').textContent='PIN incorrecto';sfx.buzz();$('#pinTry').value='';$('#pinTry').focus()}};
+$('#pinTry').addEventListener('input',e=>{const t=e.target;const v=t.value.replace(/\D/g,'').slice(0,4);if(v!==t.value)t.value=v;if(v.length===4)$('#pinOk').click();else $('#pinMsg').textContent=''});
 $('#pinNo').onclick=()=>{$('#ovPin').hidden=true;sheetOpen=false;updateGameButtons()};
 $('#mGame').onclick=()=>{if(mode!=='game')setMode('game')};
 $('#toTutor').onclick=()=>{$('#ovEnd').hidden=true;$('#mTutor').click()};
@@ -2389,9 +2421,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (async()=>{
   try{
     const off=()=>{const b=document.getElementById('rm');if(!b)return;b.hidden=false;b.style.opacity='.6';b.onclick=()=>{const o=document.getElementById('ovRoom');if(o)o.hidden=false;['rmJoin','rmHost','rmLive'].forEach(k=>{const e=document.getElementById(k);if(e)e.hidden=true});const m=document.getElementById('rmMenu');if(m)m.hidden=false;['rmMk','rmJn'].forEach(k=>{const e=document.getElementById(k);if(e)e.hidden=true});const t=document.getElementById('rmMsg');if(t)t.textContent='La sala no está disponible en este momento. Cierre la pestaña, ábrala de nuevo desde el enlace de la página y entre con su cuenta de Claude. Si sigue igual, avíseme.'};const x=document.getElementById('rmClose');if(x)x.onclick=()=>{document.getElementById('ovRoom').hidden=true}};
-    const c=window.claude;if(!c||!c.use){off();return}
-    let lobby=null;try{lobby=await c.use('room')}catch(_){}if(!lobby){off();return}
-    const BASE=NETMODE?location.href.split('#')[0]:'https://claude.ai/artifact/PZPRdRghWcxe1ai9GPzsX8';
+    const c=window.claude;let lobby=null,NET=NETMODE;if(c&&c.use){try{lobby=await c.use('room')}catch(_){}}
+    if(!lobby){if(typeof netJoin==='function'&&typeof WebSocket==='function'){lobby={join:netJoin};NET=true}else{off();return}}
+    const BASE=NET?location.href.split('#')[0]:'https://claude.ai/artifact/PZPRdRghWcxe1ai9GPzsX8';
     const clean=t=>String(t||'').split('').filter(ch=>{const k=ch.charCodeAt(0);return k>31&&k!==127&&!(k>=0x200b&&k<=0x200f)&&!(k>=0x2028&&k<=0x202e)&&k!==0xfeff}).join('').trim().slice(0,16);
     let hostGm='',rm=null,unsub=null,role='',me='',rd=0,hostIx=0,hostStage='lobby',hostQ=[];
     const msg=t=>{$('#rmMsg').textContent=t};
@@ -2539,7 +2571,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       hostShow();
       show(['rmHost','rmLive']);msg('');
       rm.presence({h:1,rd:0,q:[]}).catch(()=>{});
-      if(NETMODE&&location.protocol==='file:')msg('Aviso: para que el QR funcione en los celulares, abre esta página desde su dirección en internet (https://…), no desde el archivo.');
+      if(NET&&location.protocol==='file:')msg('Aviso: para que el QR funcione en los celulares, abre esta página desde su dirección en internet (https://…), no desde el archivo.');
       draw();
     }
     function hostShow(){
@@ -2723,12 +2755,17 @@ function mxQuad(text){
 }
 function mathPad(input,ext){
   const box=document.createElement('div');box.className='mpad';
-  const keys=[['7'],['8'],['9'],['+'],['−'],['x'],['4'],['5'],['6'],['×'],['÷'],['□²','²'],['1'],['2'],['3'],['( )','()',1],['a/b','()/()',4],['□ⁿ','^'],['0'],['.'],['='],['√','√()',1],['□³','³'],['⌫','back'],['◀','left'],['▶','right'],['Borrar todo','clear']];
+  const keys=[['7'],['8'],['9'],['+'],['−'],['x'],['4'],['5'],['6'],['×'],['÷'],['□²','²'],['1'],['2'],['3'],['( )','()',1],['a/b','()/()',4],['□ⁿ','^'],['0'],['.'],['='],['√','√()',1],['□³','³'],['⌫','back'],['◀','left'],['▶','right'],['abc','abc'],['Borrar todo','clear']];
+  const NUM=box,box2=document.createElement('div');box2.className='mpad mpl';box2.hidden=true;
+  const LK=[...'qwertyuiop'].map(c=>[c]).concat([...'asdfghjkl'].map(c=>[c]),[['⌫','back']],[...'zxcvbnm'].map(c=>[c]),[['(','('],[')',')'],['^','^']],[['123','123']],[['+'],['−'],['×'],['÷'],['='],['⌨','kb']],[['◀','left'],['▶','right']]);
   const mk=(keys,box)=>keys.forEach(([label,ins=label,back])=>{
-    const b=document.createElement('button');b.type='button';b.textContent=label;if(ins==='clear')b.className='wide';
+    const b=document.createElement('button');b.type='button';b.textContent=label;if(ins==='clear')b.className='wide';if(ins==='123')b.className='k2';
     b.onpointerdown=e=>e.preventDefault();
     b.onclick=()=>{
       let v=input.value,a=input.selectionStart??v.length,z=input.selectionEnd??a;
+      if(ins==='abc'){NUM.hidden=true;box2.hidden=false;return}
+      if(ins==='123'){box2.hidden=true;NUM.hidden=false;return}
+      if(ins==='kb'){const on=input.inputMode!=='text';input.setAttribute('inputmode',on?'text':'none');b.classList.toggle('on',on);input.blur();setTimeout(()=>input.focus(),50);return}
       if(ins==='left')a=z=Math.max(0,a-1);
       else if(ins==='right')a=z=Math.min(v.length,z+1);
       else if(ins==='clear'){v='';a=z=0}
@@ -2739,7 +2776,7 @@ function mathPad(input,ext){
     };
     box.appendChild(b);
   });
-  mk(keys,box);
+  mk(keys,box);mk(LK,box2);
   input.setAttribute('inputmode','none');
   const pv=document.createElement('div');pv.className='mpv';pv.hidden=true;
   const upd=()=>{const v=input.value;if(!window.__rich||!/[\/^√_]/.test(v)){pv.hidden=true;return}try{pv.innerHTML=window.__rich(v);pv.hidden=false}catch(_){pv.hidden=true}};
@@ -2749,11 +2786,11 @@ function mathPad(input,ext){
     const w=document.createElement('div');w.className='mpw';const t=document.createElement('button');t.type='button';t.className='mpt';t.onpointerdown=e=>e.preventDefault();
     const b2=document.createElement('div');b2.className='mpad';b2.hidden=true;mk(K2,b2);
     const lab=()=>{t.textContent=b2.hidden?'Más teclas: letras, barras, desigualdades, trigonometría, logaritmos ▾':'Menos teclas ▴'};lab();
-    t.onclick=()=>{b2.hidden=!b2.hidden;lab()};w.append(pv,box,t,b2);return w;
+    t.onclick=()=>{b2.hidden=!b2.hidden;lab()};w.append(pv,box,box2,t,b2);return w;
   }
-  const w0=document.createElement('div');w0.className='mpw';w0.append(pv,box);return w0;
+  const w0=document.createElement('div');w0.className='mpw';w0.append(pv,box,box2);return w0;
 }
-(()=>{const c=document.createElement('style');c.textContent='.mpad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}.mpad button{min-height:42px;padding:0;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff;font-family:var(--mono);font-weight:700;font-size:17px}.mpad button:active{background:#a78bfa;color:#1b0f4d}.mpad .wide{grid-column:span 4;font-size:13px}.ffree{border:1.5px solid #6d5bd0;border-radius:10px;padding:8px;text-align:left}.ffree summary{cursor:pointer;font-weight:800;color:#c4b5fd}.ffree label{display:flex;flex-direction:column;gap:4px;font-size:13px;margin-top:8px}.ffree small{color:#c4b5fd;font-weight:500}.ffree textarea{width:100%;background:rgba(10,5,40,.65);border:2px solid rgba(167,139,250,.65);border-radius:10px;color:var(--ink);font:700 16px var(--mono);padding:8px 10px;resize:vertical}.ffree .field{font-size:16px}.mpad[hidden]{display:none}.mpv{text-align:center;font:800 20px var(--mono);padding:6px 8px;border:1px dashed #6d5bd0;border-radius:10px;color:#e9e3ff;overflow-x:auto}.mpv[hidden]{display:none}.gw>input.field{width:100%;box-sizing:border-box}.gpad{position:fixed;left:0;right:0;bottom:0;z-index:200;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0628;border-top:2px solid #6d5bd0}.gpad[hidden]{display:none}.gpad button{min-height:44px;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff;font:700 18px var(--mono)}.gpad button:active{background:#a78bfa;color:#1b0f4d}.mpw{display:flex;flex-direction:column;gap:6px;width:100%}.mpt{min-height:38px;border-radius:8px;border:1.5px dashed #a78bfa;background:transparent;color:#c4b5fd;font:700 12px var(--mono)}.fchips{display:flex;flex-wrap:wrap;gap:6px}.fchips:empty{display:none}.fchips button{font:700 13px var(--mono);padding:6px 10px;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff}';document.head.appendChild(c)})();
+(()=>{const c=document.createElement('style');c.textContent='.mpad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}.mpad button{min-height:42px;padding:0;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff;font-family:var(--mono);font-weight:700;font-size:17px}.mpad button:active{background:#a78bfa;color:#1b0f4d}.mpad .wide{grid-column:span 3;font-size:13px}.mpl{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.mpl button{font-size:16px;min-height:46px}.mpl .k2{grid-column:span 2;font-size:14px}.mpad button.on{background:#a78bfa;color:#1b0f4d}.ffree{border:1.5px solid #6d5bd0;border-radius:10px;padding:8px;text-align:left}.ffree summary{cursor:pointer;font-weight:800;color:#c4b5fd}.ffree label{display:flex;flex-direction:column;gap:4px;font-size:13px;margin-top:8px}.ffree small{color:#c4b5fd;font-weight:500}.ffree textarea{width:100%;background:rgba(10,5,40,.65);border:2px solid rgba(167,139,250,.65);border-radius:10px;color:var(--ink);font:700 16px var(--mono);padding:8px 10px;resize:vertical}.ffree .field{font-size:16px}.mpad[hidden]{display:none}.mpv{text-align:center;font:800 20px var(--mono);padding:6px 8px;border:1px dashed #6d5bd0;border-radius:10px;color:#e9e3ff;overflow-x:auto}.mpv[hidden]{display:none}.gw>input.field{width:100%;box-sizing:border-box}.gpad{position:fixed;left:0;right:0;bottom:0;z-index:200;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0628;border-top:2px solid #6d5bd0}.gpad[hidden]{display:none}.gpad button{min-height:44px;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff;font:700 18px var(--mono)}.gpad button:active{background:#a78bfa;color:#1b0f4d}.mpw{display:flex;flex-direction:column;gap:6px;width:100%}.mpt{min-height:38px;border-radius:8px;border:1.5px dashed #a78bfa;background:transparent;color:#c4b5fd;font:700 12px var(--mono)}.fchips{display:flex;flex-wrap:wrap;gap:6px}.fchips:empty{display:none}.fchips button{font:700 13px var(--mono);padding:6px 10px;border-radius:8px;border:1.5px solid #6d5bd0;background:#14104a;color:#f4f1ff}';document.head.appendChild(c)})();
 
 /* ---------- grupo a cargo (portada) ---------- */
 const GRUPO=(()=>{
@@ -2831,8 +2868,8 @@ const FAC=(()=>{
     },
     polinomios(p,q){
       if(!(nzi(p,12)&&nzi(q,12))||(p<0&&Number.isInteger(Math.sqrt(-p))))return null;
-      return{task:'Factoriza por agrupación',q:poly([1,q,p,p*q]),tpl:'( x² + □ ) ( x + □ )',ok:v=>same(v,[p,q]),
-        steps:['Agrupa de dos en dos:<br>('+poly([1,q,0,0])+') + ('+poly([p,p*q])+')','Factor común en cada grupo:<br>x²'+P([1,q])+(p<0?' − ':' + ')+Math.abs(p)+P([1,q]),'Se repite el factor '+P([1,q])],res:P([1,0,p])+P([1,q])};
+      return{task:'Factoriza por agrupación',q:poly([1,q,p,p*q]),ui:()=>{const sg=(c,t)=>(c<0?'-':'+')+Math.abs(c)+t,D=AU.agrupData('x^3'+sg(q,'x^2')+sg(p,'x')+sg(p*q,'')),res=P([1,0,p])+P([1,q]);return D?agrupW(D,v=>sameAns(v,res)):freeW(res)},
+        steps:['<b>Paso 1. Agrupar en pares</b> los términos que tienen algo en común:<br>('+poly([1,q,0,0])+') + ('+poly([p,p*q])+')<br>Primer par: comparten x² · Segundo par: comparten '+(Math.abs(p)===1?(p<0?'−1':'1'):p),'<b>Paso 2. Factor común de cada grupo</b> y comprobar que quedan dos paréntesis iguales:<br>('+poly([1,q,0,0])+') = x²'+P([1,q])+'<br>('+poly([p,p*q])+') = '+(Math.abs(p)===1?(p<0?'−':''):p)+P([1,q])+'<br>Paréntesis iguales: '+P([1,q]),'<b>Paso 3. Sacar otra vez factor común</b> (el paréntesis repetido):<br>x²'+P([1,q])+(p<0?' − ':' + ')+(Math.abs(p)===1?'':Math.abs(p))+P([1,q])+'<br>'+P([1,q])+'(x² '+(p<0?'− ':'+ ')+Math.abs(p)+')','Respuesta: '+P([1,0,p])+P([1,q])],res:P([1,0,p])+P([1,q])};
     }
   };
   const RAND={
@@ -2874,11 +2911,10 @@ const FAC=(()=>{
       return{task:'Completa la diferencia de cuadrados',q:PL([a*a,0,-b*b]),tpl:'( □ x + □ ) ( □ x − □ )',ok:v=>same(v,[a,b,a,b]),
         steps:['a² − b² = (a + b)(a − b)','√'+PL([a*a,0,0])+' = '+ax+'<br>√'+b*b+' = '+b],res:'('+ax+' + '+b+')('+ax+' − '+b+')'};
     },
-    general(a,m,n){
-      if(!(int(a,2,5)&&nzi(m,9)&&nzi(n,9)&&gcd(a,m)===1&&a*n+m!==0))return null;
-      const b=a*n+m,c=m*n,D=b*b-4*a*c,r=Math.round(Math.sqrt(D));
-      return{task:'Factoriza con la fórmula general',q:PL([a,b,c]),tpl:'( □ x + □ ) ( x + □ )',ok:v=>same(v,[a,m,n]),
-        steps:['a = '+a+' &nbsp; b = '+N(b)+' &nbsp; c = '+N(c),'Discriminante: b² − 4ac = '+D,'x = '+F(N(-b)+' ± '+r,2*a)+'<br>x₁ = '+F(N(-m),a)+' &nbsp; x₂ = '+N(-n),'Cada raíz da un factor'],res:'('+a+'x '+(m<0?'− ':'+ ')+Math.abs(m)+')'+B(n)};
+    general(a,b,c){
+      if(!(int(a,-99,99)&&a!==0&&int(b,-99,99)&&int(c,-999,999)))return null;
+      let D;try{D=gnData(gnTxt(a,b,c,Math.abs(a*7+b*3+c)%5===0))}catch(_){return null}
+      return gnEx(D);
     },
     notable(m,b,sn){
       if(!(int(m,1,5)&&int(b,1,12)&&(sn===1||sn===-1)&&gcd(m,b)===1))return null;
@@ -3030,7 +3066,14 @@ const FAC=(()=>{
   const until=(k,f)=>{let p;do{p=f()}while(!BUILD[k](...p));return p};
   Object.assign(RAND,{
     difcuad:i=>i%5===1?[1,rnd(1,3),2]:i%5===2?[1,rnd(1,2),3]:i%5===3?until('difcuad',()=>[rnd(1,4),rnd(1,5),4]):i%5===4?until('difcuad',()=>[rnd(1,4),rnd(1,5),5]):until('difcuad',()=>[rnd(1,8),rnd(1,9)]),
-    general:()=>until('general',()=>[rnd(2,3),nz(1,7),nz(1,6)]),
+    general:()=>{const rn=(l,h)=>l+Math.floor(Math.random()*(h-l+1)),nzr=(l,h)=>{let v;do v=rn(l,h);while(!v);return v};
+      for(;;){const t=rn(0,9);let a,b,c;
+        if(t<5){a=nzr(-3,3);const r=nzr(-6,6),q=nzr(-6,6);b=-a*(r+q);c=a*r*q}
+        else if(t<7){const p=nzr(-3,3),q=nzr(-5,5),m=nzr(1,3),n=nzr(-5,5);a=p*m;b=p*n+q*m;c=q*n}
+        else if(t===7){a=nzr(-4,4);b=0;c=nzr(-9,9)}
+        else if(t===8){a=nzr(-4,4);b=nzr(-9,9);c=0}
+        else{a=nzr(1,4);b=nzr(-5,5);c=nzr(2,9)}
+        if(BUILD.general(a,b,c))return[a,b,c]}},
     notable:i=>until('notable',()=>[i%5<3?1:rnd(2,5),i%5<3?rnd(1,9):rnd(1,7),Math.random()<.5?1:-1]),
     sintetica:()=>[nz(1,3),nz(1,4),nz(1,4)],
     completar:()=>[rnd(1,4),rnd(1,2)],
@@ -3045,8 +3088,8 @@ const FAC=(()=>{
     fresta:i=>until('fresta',()=>[i%3+1,rnd(1,9),rnd(1,9)])
   });
   const ALGN={difcuad:'Diferencia de cuadrados',general:'Fórmula general',notable:'Fórmula notable',sintetica:'División sintética',completar:'Completación de cuadrados',combinacion:'Combinación de métodos',simplificar:'Simplificación algebraica',racionalizar:'Racionalización',fracciones:'Fracciones algebraicas combinadas',complejas:'Fracciones complejas',fmult:'Multiplicación de fracciones algebraicas',fdiv:'División de fracciones algebraicas',fsuma:'Suma de fracciones algebraicas',fresta:'Resta de fracciones algebraicas'};
-  const ALGF={difcuad:['a','b'],general:['a','m','n'],notable:['m (de x)','b','signo: 1 o −1'],sintetica:['raíz r','raíz s','raíz t'],completar:['k','m (1 o 2)'],combinacion:['tipo 1 o 2','a','b'],simplificar:['a','b'],racionalizar:['tipo 1, 2 o 3','a','b'],fracciones:['tipo 1, 2 o 3','a','b'],complejas:['tipo 1, 2 o 3','a'],fmult:['tipo 1, 2 o 3','a','b'],fdiv:['tipo 1, 2 o 3','a','b'],fsuma:['tipo 1, 2 o 3','a','b'],fresta:['tipo 1, 2 o 3','a','b']};
-  const ALGH={difcuad:'a²x² − b² (también x⁴ − b⁴, x⁸ − b⁸) y a³x³ ± b³ (suma y diferencia de cubos).',general:'(ax + m)(x + n), con a de 2 a 5 y a, m sin factor común.',notable:'Trinomio cuadrado perfecto (mx ± b)², con m de 1 a 5 y b de 1 a 12.',sintetica:'Polinomio (x−r)(x−s)(x−t), raíces de −5 a 5 sin cero. Se divide entre x − r.',completar:'x⁴ᵐ + 4k⁴, con k de 1 a 4.',combinacion:'1: ax³ − ab²x. 2: (x+a)² − b². 3: ax³ + ab³. 4: x⁶ − b⁶.',simplificar:'(x² − a²) / ((x + a)(x + b)).',racionalizar:'1: (x−a²)/(√x−a), b = 0. 2: a/(√x−√b). 3: (√(x+a)−b)/(x−(b²−a)).',fracciones:'1: multiplicación. 2: división. 3: suma. a y b de 1 a 9.',complejas:'Tres formas distintas; a de 2 a 12.',fmult:'1, 2 y 3: tres formas de multiplicar y cancelar factores. a y b de 1 a 9.',fdiv:'1, 2 y 3: tres formas de dividir (invierte y multiplica). a y b de 1 a 9.',fsuma:'1: denominadores x±a. 2: x y x+a. 3: factorizar x²−a².',fresta:'1: denominadores x±a. 2: x y x+a. 3: resta que se simplifica.'};
+  const ALGF={difcuad:['a','b'],general:['a','b','c'],notable:['m (de x)','b','signo: 1 o −1'],sintetica:['raíz r','raíz s','raíz t'],completar:['k','m (1 o 2)'],combinacion:['tipo 1 o 2','a','b'],simplificar:['a','b'],racionalizar:['tipo 1, 2 o 3','a','b'],fracciones:['tipo 1, 2 o 3','a','b'],complejas:['tipo 1, 2 o 3','a'],fmult:['tipo 1, 2 o 3','a','b'],fdiv:['tipo 1, 2 o 3','a','b'],fsuma:['tipo 1, 2 o 3','a','b'],fresta:['tipo 1, 2 o 3','a','b']};
+  const ALGH={difcuad:'a²x² − b² (también x⁴ − b⁴, x⁸ − b⁸) y a³x³ ± b³ (suma y diferencia de cubos).',general:'Escribe un trinomio de grado 2, completo, incompleto o desordenado, por ejemplo −2h²+8h+24, 3u²+25 o −14+9x²+5x.',notable:'Trinomio cuadrado perfecto (mx ± b)², con m de 1 a 5 y b de 1 a 12.',sintetica:'Polinomio (x−r)(x−s)(x−t), raíces de −5 a 5 sin cero. Se divide entre x − r.',completar:'x⁴ᵐ + 4k⁴, con k de 1 a 4.',combinacion:'1: ax³ − ab²x. 2: (x+a)² − b². 3: ax³ + ab³. 4: x⁶ − b⁶.',simplificar:'(x² − a²) / ((x + a)(x + b)).',racionalizar:'1: (x−a²)/(√x−a), b = 0. 2: a/(√x−√b). 3: (√(x+a)−b)/(x−(b²−a)).',fracciones:'1: multiplicación. 2: división. 3: suma. a y b de 1 a 9.',complejas:'Tres formas distintas; a de 2 a 12.',fmult:'1, 2 y 3: tres formas de multiplicar y cancelar factores. a y b de 1 a 9.',fdiv:'1, 2 y 3: tres formas de dividir (invierte y multiplica). a y b de 1 a 9.',fsuma:'1: denominadores x±a. 2: x y x+a. 3: factorizar x²−a².',fresta:'1: denominadores x±a. 2: x y x+a. 3: resta que se simplifica.'};
   /* ---------- fracciones y raíces creadas por el tutor: se dibujan y se corrigen solas ---------- */
   const FX=(()=>{
     const fail=m=>{throw new Error(m)};
@@ -4026,6 +4069,7 @@ const FAC=(()=>{
       const[c0,c1,c2]=r.map(Math.round),m=Math.round(Math.sqrt(c2)),b=Math.round(Math.sqrt(c0));
       if(m*m!==c2||b*b!==c0||!m||!b||Math.abs(c1)!==2*m*b)nt();
       const c='notable:'+m+','+b+','+(c1<0?-1:1);if(!parse(c))throw new Error('Usa números más pequeños: x² con coeficiente hasta 25 y término independiente hasta 144, sin factor común.');return c}
+    if(k==='general'){const D=gnData(T);return freeCode('general',[T,D.res,[],[],[]])}
     if(k==='ecabs'){
       const s=nzS(T),i=s.indexOf('|'),j=s.lastIndexOf('|');if(i<0||j<=i||s[j+1]!=='=')bad();
       const pre=/^(.*?)([+-]\d*)$/.exec(s.slice(0,i));if(!pre)bad();
@@ -4446,7 +4490,11 @@ const FAC=(()=>{
       if(/\//.test(String(a))||/\//.test(String(b))){const r=ratSame(a,b);if(r!==null)return r}
       const A=mvStruct(a),B=mvStruct(b);if(!A||!B)return null;
       const ks=[...new Set([...Object.keys(A.F),...Object.keys(B.F)])];
-      return A.c===B.c&&ks.every(k=>(A.F[k]||0)===(B.F[k]||0));
+      if(A.c===B.c&&ks.every(k=>(A.F[k]||0)===(B.F[k]||0)))return true;
+      /* también vale la factorización completa del mismo polinomio (por ejemplo m(m+2)(1+m²n²) en vez de (m+2)(m+m³n²)) */
+      try{const alt=factorMV('polinomios',pStr(mvParse(String(b)))),C=mvStruct(alt.res);
+        if(C){const k2=[...new Set([...Object.keys(A.F),...Object.keys(C.F)])];if(A.c===C.c&&k2.every(k=>(A.F[k]||0)===(C.F[k]||0)))return true}}catch(_){}
+      return false;
     }
     let ORD=[];const ord=l=>{const i=ORD.indexOf(l);return i<0?99:i},bySeen=(p,q)=>ord(p)-ord(q)||(p<q?-1:1);
     const mono=(t,first)=>{const a=Math.abs(t.c),m=Object.keys(t.e).filter(l=>t.e[l]>0).sort(bySeen).map(l=>l+(t.e[l]>1?sup(t.e[l]):'')).join(''),body=(a===1&&m)?m:String(a)+m;return(first?(t.c<0?MIN:''):(t.c<0?' − ':' + '))+body};
@@ -4477,6 +4525,30 @@ const FAC=(()=>{
           const flip=pKey(D1)===pKey(D2b),same=pKey(D1)===pKey(D2a);if(!flip&&!same)continue;
           const G1=gcT({...c1,neg:false}),G2=gcT({...c2,neg:false}),G2s={c:flip?-G2.c:G2.c,e:G2.e};
           return{steps:['Agrupa los términos: ('+pStr(g1)+') + ('+pStr(g2)+')','Saca el factor común de cada grupo: '+mStr(G1)+'('+pStr(D1)+')'+(flip?' − ':' + ')+mStr(G2)+'('+pStr(flip?D2b:D2a)+')','Sale el mismo paréntesis ('+pStr(D1)+'): se saca como factor común.'],res:'('+pStr(D1)+')('+pStr([G1,G2s])+')'}}}
+      return null;
+    }
+    /* ---------- agrupamiento paso a paso: 1) agrupar en pares  2) factor común de cada par  3) factor común final ---------- */
+    function agrupMV(text){
+      let P;try{P=mvParse(text)}catch(e){return null}
+      if(P.length!==4||P.some(t=>!Number.isInteger(t.c)))return null;
+      ORD=[...new Set(mvNorm(text).match(/[A-Za-z]/g)||[])];
+      const cmn=(g,c)=>{const p=[];if(c.g>1)p.push(String(c.g));Object.keys(c.L).sort(bySeen).forEach(l=>p.push(l+(c.L[l]>1?sup(c.L[l]):'')));return p.join('')||'1'};
+      for(const pr of[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]]){
+        const g1=pr[0].map(k=>P[k]),g2=pr[1].map(k=>P[k]),c1=gcfOf(g1),c2=gcfOf(g2);
+        if(!Object.keys(c1.L).length&&c1.g===1||!Object.keys(c2.L).length&&c2.g===1)continue;
+        const D1=divBy(g1,{...c1,neg:false}),D2a=divBy(g2,{...c2,neg:false}),D2b=D2a.map(t=>({c:-t.c,e:t.e}));
+        const flip=pKey(D1)===pKey(D2b),same=pKey(D1)===pKey(D2a);if(!flip&&!same)continue;
+        const G1=gcT({...c1,neg:false}),G2=gcT({...c2,neg:false}),G2s={c:flip?-G2.c:G2.c,e:G2.e},D2=flip?D2b:D2a;
+        const inOrder=pr[0][1]===1,steps=[];
+        steps.push('Polinomio: '+pStr(P));
+        steps.push('<b>Paso 1. Agrupar en pares</b> los términos que tienen algo en común (número o letra):'+(inOrder?'':'<br>Se reordenan los términos para que cada par comparta algo.')+'<br>('+pStr(g1)+') + ('+pStr(g2)+')<br>Primer par: comparten '+cmn(g1,c1)+' · Segundo par: comparten '+cmn(g2,c2));
+        steps.push('<b>Paso 2. Factor común de cada grupo</b> y comprobar que quedan dos paréntesis iguales:<br>('+pStr(g1)+') = '+mStr(G1)+'('+pStr(D1)+')<br>('+pStr(g2)+') = '+(flip?'−':'')+mStr(G2)+'('+pStr(D2a)+')'+(flip?' = '+mStr(G2s)+'('+pStr(D1)+')':'')+'<br>Paréntesis iguales: ('+pStr(D1)+')');
+        steps.push('<b>Paso 3. Sacar otra vez factor común</b> (el paréntesis repetido):<br>'+mStr(G1)+'('+pStr(D1)+') '+(G2s.c<0?'− ':'+ ')+mStr({c:Math.abs(G2s.c),e:G2s.e})+'('+pStr(D1)+')<br>('+pStr(D1)+')('+pStr([G1,G2s])+')');
+        const res='('+pStr(D1)+')('+pStr([G1,G2s])+')';
+        steps.push('Respuesta: '+res);
+        const data={T:P.map(t=>({b:mStr({c:Math.abs(t.c),e:t.e}),n:t.c<0})),ord:[pr[0][0],pr[0][1],pr[1][0],pr[1][1]],moved:!inOrder,c1:cmn(g1,c1),c2:cmn(g2,c2),gs1:pStr(g1),gs2:pStr(g2),G1:mStr(G1),G2:mStr(G2s),G2a:mStr({c:Math.abs(G2s.c),e:G2s.e}),n2:G2s.c<0,D1:pStr(D1),res};
+        return{steps,res,data};
+      }
       return null;
     }
     function factorMV(kind,text){
@@ -4697,6 +4769,7 @@ const FAC=(()=>{
     }
     function ratEq(a,b){const A=ratParse(a),B=ratParse(b),C=fmulF(A,finvF(B));return C.f.size===0&&C.c[0]===1&&C.c[1]===1}
     function factor(text,kind){
+      if(kind==='polinomios'){let g=null;try{g=agrupMV(text)}catch(_){}if(g)return g}
       if(((String(text).match(/[A-Za-z]/g))||[]).some(ch=>ch!=='x'))return factorMV(kind,text);
       text=String(text).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUPD.indexOf(c)).join(''));let r;try{r=mxPoly(text)}catch(e){r=polyFn(text)}
       if(r.some(v=>Math.abs(v-Math.round(v))>1e-7)||r.length<2||r.length>14)throw new Error('Escribe un polinomio de grado 1 a 13 con coeficientes enteros.');
@@ -5136,7 +5209,7 @@ const FAC=(()=>{
           const ls=Object.keys(v).sort((x,y)=>ord.indexOf(x)-ord.indexOf(y)).map(l=>l+(v[l]>1?'^'+v[l]:'')).join('');const ac=Math.abs(c[0]);return(c[0]<0?'-':(i?'+':''))+((ac===1&&ls)?'':ac)+ls}).join('')}
       return{parse,solve,same,cubes:solveCubes,chain,combo,expand};
     })();
-    return{parseDC:DC.expand,dcSame:DC.same,solve,compile,num,synth,polyOf,polyAn,signData,mvSame,mvStruct,ratSolve,ratEq,ratParse,can:k=>FACT.concat(EQ,INEQ,['dominio','ecutrig','recta','razones','angulos','coterminal','referencia']).includes(k)};
+    return{agrupData:t=>{const g=agrupMV(t);return g&&g.data},parseDC:DC.expand,dcSame:DC.same,solve,compile,num,synth,polyOf,polyAn,signData,mvSame,mvStruct,ratSolve,ratEq,ratParse,can:k=>FACT.concat(EQ,INEQ,['dominio','ecutrig','recta','razones','angulos','coterminal','referencia']).includes(k)};
   })();
   /* ---------- ejercicio libre: cualquier ejercicio, con respuestas editables ---------- */
   const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
@@ -5235,7 +5308,7 @@ const FAC=(()=>{
     const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 360 420');svg.setAttribute('role','img');svg.setAttribute('aria-label','Comprobación paso a paso');
     const note=document.createElement('p');note.className='ntn';note.setAttribute('role','status');
     const i=document.createElement('input');i.className='field';i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label','Tu respuesta');i.placeholder='Ejemplo: 6x²(2x + 3)';
-    const pad=mathPad(i,false);w.append(svg,note,i,pad);note.textContent='Escribe el factor común con su paréntesis y presiona Comprobar: aquí se arma la tabla y la animación paso a paso.';note.className='ntn y';
+    const pad=mathPad(i,false);svg.setAttribute('hidden','');w.append(svg,note,i,pad);note.textContent='Escribe el factor común con su paréntesis y presiona Comprobar.';note.className='ntn y';
     const K=()=>{const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k'));return v>0?v:1};
     const wait=ms=>new Promise(r=>setTimeout(r,ms*K()));
     const E=(tag,at,par,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(par||svg).appendChild(e);return e};
@@ -5336,17 +5409,495 @@ const FAC=(()=>{
     return{el:w,
       check(){const v=i.value.trim();if(!v)return{need:'Escribe tu respuesta.'};const A=parseAns(v);
         if(!A)return{need:'Escribe el factor común y el paréntesis, por ejemplo 6x²(2x + 3).'};if(A.g<0){A.g=-A.g;A.inner=A.inner.map(v=>-v)}
-        w.classList.add('busy');i.blur();i.disabled=true;pad.hidden=true;
+        svg.removeAttribute('hidden');w.classList.add('busy');i.blur();i.disabled=true;pad.hidden=true;
         {const up=sm=>{const sc=w.closest('#ovFac'),q=sc&&sc.querySelector('#fQ'),top=(q||svg).getBoundingClientRect().top-(sc?sc.getBoundingClientRect().top:0)-8;if(sc)sc.scrollTo({top:Math.max(0,sc.scrollTop+top),behavior:sm?'smooth':'auto'});else svg.scrollIntoView({block:'start',behavior:'smooth'})};
           setTimeout(()=>up(true),120);setTimeout(()=>up(false),900)}
         return{wait:play(A).then(ok=>{w.classList.remove('busy');i.disabled=false;return !!ok})}},
       unlock(){pad.hidden=false},
-      demo(){i.hidden=true;pad.hidden=true;const inner=[];FR.forEach(([c,e])=>inner[e]=c);for(let k=0;k<inner.length;k++)inner[k]=inner[k]||0;return play({g:G,m,inner})},
+      demo(){svg.removeAttribute('hidden');i.hidden=true;pad.hidden=true;const inner=[];FR.forEach(([c,e])=>inner[e]=c);for(let k=0;k<inner.length;k++)inner[k]=inner[k]||0;return play({g:G,m,inner})},
+      reveal(){}};
+  }
+  /* ---------- agrupamiento: animación en 3 pasos ---------- */
+  function agrupW(D,ans){
+    if(!document.getElementById('ntwCss'))notableW(1,1,1);
+    const NS='http://www.w3.org/2000/svg',uid='ag'+Math.random().toString(36).slice(2,8),NB=' ';
+    const w=document.createElement('div');w.className='gw ntw';
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 360 420');svg.setAttribute('role','img');svg.setAttribute('aria-label','Comprobación paso a paso');svg.setAttribute('hidden','');
+    const note=document.createElement('p');note.className='ntn';note.setAttribute('role','status');
+    const i=document.createElement('input');i.className='field';i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label','Tu respuesta');i.placeholder='Escribe tu respuesta';
+    const pad=mathPad(i,true);w.append(svg,note,i,pad);note.textContent='Escribe la factorización completa y presiona Comprobar: aquí se muestran los 3 pasos.';note.className='ntn y';
+    const K=()=>{const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k'));return v>0?v:1};
+    const wait=ms=>new Promise(r=>setTimeout(r,ms*K()));
+    const E=(tag,at,par,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(par||svg).appendChild(e);return e};
+    const tx=(x,y,t,size,cls,anc)=>E('text',{x,y,'text-anchor':anc||'middle','font-size':size||28,class:cls||''},null,t);
+    const tw=(t,size)=>{const e=tx(-999,-999,t,size,'','start'),v=e.getComputedTextLength();e.remove();return v};
+    const pop=(e,d)=>e&&e.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.25)',offset:.7},{opacity:1,transform:'none'}],{duration:(d||450)*K(),easing:'ease-out'});
+    const draw=(p,d)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:(d||600)*K(),fill:'forwards',easing:'ease-in-out'}).finished.then(()=>{p.style.strokeDashoffset=0})};
+    const fade=(e,d)=>e&&e.animate([{opacity:1},{opacity:0}],{duration:(d||400)*K(),fill:'forwards'});
+    const color=(e,c)=>{if(!e)return;e.classList.remove('y','g','r','o');if(c)e.classList.add(c);e.setAttribute('filter',c?'url(#'+uid+c+')':'')};
+    const fly=(src,x,y,t,size,anc)=>{const e=tx(x,y,t,size,'',anc||'start');if(!src)return e;const b0=src.getBBox(),b1=e.getBBox();
+      e.animate([{transform:'translate('+((b0.x+b0.width/2)-(b1.x+b1.width/2))+'px,'+((b0.y+b0.height/2)-(b1.y+b1.height/2))+'px) scale(1.05)',opacity:.3},{transform:'none',opacity:1}],{duration:750*K(),easing:'cubic-bezier(.3,.7,.3,1)'});return e};
+    const rg=[],ring=(e)=>{const b=e.getBBox(),el=E('ellipse',{cx:b.x+b.width/2,cy:b.y+b.height/2,rx:b.width/2+9,ry:b.height/2+6,class:'ln'});rg.push(el);return draw(el,400)},unring=()=>rg.splice(0).forEach(e=>fade(e,350));
+    /* línea centrada hecha de piezas: devuelve posiciones, no crea texto */
+    function lay(parts,size,max){let S=size;const W=()=>parts.reduce((s,t)=>s+tw(t,S),0);while(W()>(max||340)&&S>13)S-=1;let x=(360-W())/2;const xs=[];parts.forEach(t=>{xs.push(x);x+=tw(t,S)});return{xs,S}}
+    let run=0;
+    async function play(ok){
+      const me=++run,alive=()=>me===run&&svg.isConnected;svg.replaceChildren();note.textContent='';note.className='ntn';
+      const defs=E('defs');[['y','#facc15'],['g','#4ade80'],['r','#f87171']].forEach(([k,c])=>{const f=E('filter',{id:uid+k,x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);E('feGaussianBlur',{stdDeviation:3,result:'b'},f);const mg=E('feMerge',{},f);E('feMergeNode',{in:'b'},mg);E('feMergeNode',{in:'SourceGraphic'},mg)});
+      const end=(o,t)=>{note.textContent=t;note.className='ntn '+(o?'g':'r');return o};
+      const bc=E('circle',{cx:30,cy:30,r:17,fill:'#14104a',stroke:'#facc15','stroke-width':2.5,filter:'url(#'+uid+'y)'}),bn=tx(30,38,'',21,'y'),bl=E('text',{x:56,y:36,'font-size':14,class:'m'});
+      let sn=0;const stepN=t=>{bn.textContent=++sn;bl.textContent=t;pop(bc,400);pop(bn,400);bl.animate([{opacity:0},{opacity:1}],{duration:400*K()})};
+      const T=D.T,ord=D.ord;
+      /* expresión original */
+      const o=[];T.forEach((t,k)=>{if(k)o.push(NB+(t.n?'−':'+')+NB);o.push((k===0&&t.n?'−':'')+t.b)});
+      const L0=lay(o,26),Y0=84;let oi=0;const OB=[],OS=[];
+      T.forEach((t,k)=>{if(k){OS[k]=tx(L0.xs[oi],Y0,o[oi],L0.S,'','start');oi++}OB[k]=tx(L0.xs[oi],Y0,o[oi],L0.S,'','start');oi++});
+      OB.concat(OS).forEach(e=>e&&e.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:350*K(),fill:'backwards'}));
+      await wait(700);if(!alive())return null;
+      /* PASO 1: agrupar */
+      stepN('Agrupa en pares');await wait(500);if(!alive())return null;
+      const gp=[];ord.forEach((k,j)=>{const t=T[k],first=j%2===0;if(j===0)gp.push('(');if(j===2)gp.push(NB+'+'+NB+'(');
+        if(!first)gp.push(NB+(t.n?'−':'+')+NB);gp.push((first&&t.n?'−':'')+t.b);if(j===1)gp.push(')');if(j===3)gp.push(')')});
+      const L1=lay(gp,26),Y1=Y0+46;
+      note.textContent=D.moved?'Se reordenan los términos para que cada par comparta algo.':'';note.className='ntn y';
+      OB.concat(OS).forEach(e=>e&&color(e,'y'));await wait(500);
+      const GE=[],GB=[];let gi=0;
+      ord.forEach((k,j)=>{const t=T[k],first=j%2===0;
+        if(j===0){GE.push(tx(L1.xs[gi],Y1,gp[gi],L1.S,'','start'));gi++}
+        if(j===2){GE.push(tx(L1.xs[gi],Y1,gp[gi],L1.S,'','start'));gi++}
+        if(!first){GE.push(tx(L1.xs[gi],Y1,gp[gi],L1.S,'','start'));gi++}
+        const e=fly(OB[k],L1.xs[gi],Y1,gp[gi],L1.S,'start');GB[j]=e;GE.push(e);gi++;
+        if(j===1||j===3){GE.push(tx(L1.xs[gi],Y1,gp[gi],L1.S,'','start'));gi++}});
+      GE.forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:500*K(),fill:'backwards'}));
+      await wait(900);if(!alive())return null;OB.concat(OS).forEach(e=>fade(e,500));
+      const cm=[[GB[0],GB[1],D.c1],[GB[2],GB[3],D.c2]];
+      for(const[a,b,c]of cm){const b0=a.getBBox(),b1=b.getBBox(),xm=(b0.x+b1.x+b1.width)/2;[a,b].forEach(e=>color(e,'y'));const l=tx(xm,Y1+34,'comparten '+c,15,'y');pop(l,400);await wait(900);if(!alive())return null}
+      note.textContent='';await wait(500);
+      /* PASO 2: factor común de cada grupo */
+      stepN('Factor común de cada grupo');GB.forEach(e=>color(e,''));await wait(500);if(!alive())return null;
+      const rows=[[D.gs1,D.G1,0],[D.gs2,D.G2,1]],R=[],RY=[Y1+96,Y1+144];
+      for(let r=0;r<2;r++){
+        const p1='('+rows[r][0]+')'+NB+'='+NB,p2=rows[r][1],p3='('+D.D1+')',Lr=lay([p1,p2,p3],22);
+        const src=GB[r*2];const e1=fly(src,Lr.xs[0],RY[r],p1,Lr.S,'start');await wait(900);if(!alive())return null;
+        const e2=tx(Lr.xs[1],RY[r],p2,Lr.S,'y','start');pop(e2,400);color(e2,'y');await wait(600);if(!alive())return null;
+        const e3=tx(Lr.xs[2],RY[r],p3,Lr.S,'','start');pop(e3,450);R[r]=[e1,e2,e3];await wait(700);if(!alive())return null}
+      R.forEach(r=>color(r[2],'g'));ring(R[0][2]);ring(R[1][2]);
+      note.textContent='Paréntesis iguales: ('+D.D1+')';note.className='ntn g';await wait(1700);if(!alive())return null;
+      note.textContent='';unring();R.forEach(r=>color(r[2],''));
+      /* PASO 3: factor común otra vez */
+      stepN('Saca el paréntesis como factor común');await wait(500);if(!alive())return null;
+      const p3=[D.G1,'('+D.D1+')',NB+(D.n2?'−':'+')+NB,D.G2a,'('+D.D1+')'],L3=lay(p3,24),Y3=RY[1]+56;
+      const q=[fly(R[0][1],L3.xs[0],Y3,p3[0],L3.S),fly(R[0][2],L3.xs[1],Y3,p3[1],L3.S),tx(L3.xs[2],Y3,p3[2],L3.S,'','start'),fly(R[1][1],L3.xs[3],Y3,p3[3],L3.S),fly(R[1][2],L3.xs[4],Y3,p3[4],L3.S)];
+      pop(q[2],400);await wait(1000);if(!alive())return null;
+      color(q[1],'g');color(q[4],'g');ring(q[1]);ring(q[4]);note.textContent='El paréntesis ('+D.D1+') se repite: se saca como factor común.';note.className='ntn y';await wait(1500);if(!alive())return null;
+      const p4=['('+D.D1+')','(',D.G1,NB+(D.n2?'−':'+')+NB,D.G2a,')'],L4=lay(p4,28),Y4=Y3+56;
+      const f=[fly(q[1],L4.xs[0],Y4,p4[0],L4.S),tx(L4.xs[1],Y4,'(',L4.S,'','start'),fly(q[0],L4.xs[2],Y4,p4[2],L4.S),fly(q[2],L4.xs[3],Y4,p4[3],L4.S),fly(q[3],L4.xs[4],Y4,p4[4],L4.S),tx(L4.xs[5],Y4,')',L4.S,'','start')];
+      pop(f[1],400);pop(f[5],400);unring();color(q[1],'');color(q[4],'');note.textContent='';await wait(1100);if(!alive())return null;
+      const cl=ok?'g':'r';f.forEach(e=>color(e,cl));
+      const b0=f[0].getBBox(),b1=f[5].getBBox();draw(E('rect',{x:b0.x-10,y:b0.y-8,width:b1.x+b1.width-b0.x+20,height:Math.max(b0.height,b1.height)+16,rx:12,fill:'none',class:'ln '+(ok?'sg':'sr'),filter:'url(#'+uid+cl+')'}),600);
+      await wait(700);return end(ok,ok?'Respuesta: '+D.res+' ✓':'Tu respuesta no coincide. La respuesta es '+D.res+'.');
+    }
+    return{el:w,
+      check(){const v=i.value.trim();if(!v)return{need:'Escribe tu respuesta.'};
+        let ok=false;try{ok=!!ans(v)}catch(_){}
+        svg.removeAttribute('hidden');w.classList.add('busy');i.blur();i.disabled=true;pad.hidden=true;
+        {const up=sm=>{const sc=w.closest('#ovFac'),q=sc&&sc.querySelector('#fQ'),top=(q||svg).getBoundingClientRect().top-(sc?sc.getBoundingClientRect().top:0)-8;if(sc)sc.scrollTo({top:Math.max(0,sc.scrollTop+top),behavior:sm?'smooth':'auto'});else svg.scrollIntoView({block:'start',behavior:'smooth'})};
+          setTimeout(()=>up(true),120);setTimeout(()=>up(false),900)}
+        return{wait:play(ok).then(r=>{w.classList.remove('busy');i.disabled=false;return !!r})}},
+      unlock(){pad.hidden=false},
+      demo(){svg.removeAttribute('hidden');i.hidden=true;pad.hidden=true;return play(true)},
+      reveal(){}};
+  }
+  /* ---------- fórmula general: datos (a, b, c, raíces) y comprobación de la respuesta ---------- */
+  function gnRoots(a,b,c){
+    const Dc=b*b-4*a*c;if(Dc<0)return{disc:Dc,kind:'none'};
+    const s=Math.round(Math.sqrt(Dc)),red=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return{n,d}};
+    if(s*s===Dc)return{disc:Dc,kind:Dc===0?'one':'two',sq:s,r1:red(-b+s,2*a),r2:red(-b-s,2*a)};
+    let k=1,m=Dc;for(let f=2;f*f<=m;f++)while(m%(f*f)===0){m/=f*f;k*=f}
+    const mk=sg=>{let p=-b,q=sg*k,d=2*a;const g=gcd(gcd(Math.abs(p),Math.abs(q)),Math.abs(d))||1;p/=g;q/=g;d/=g;if(d<0){p=-p;q=-q;d=-d}return{p,q,m,d}};
+    return{disc:Dc,kind:'two',irr:true,k,m,r1:mk(1),r2:mk(-1)};
+  }
+  /* texto de una raíz: n/d o (p + q√m)/d ; H=true usa la fracción apilada del juego */
+  function gnFr(n,d,H){return d===1?String(n):H?'⟦'+n+'|'+d+'⟧':n+'/'+d}
+  function gnNum(r){const qq=Math.abs(r.q),rad=(qq===1?'':qq)+'√'+r.m;return r.p?N(r.p)+(r.q<0?' − ':' + ')+rad:(r.q<0?'−':'')+rad}
+  function gnRT(r,H){
+    if(r.m){const nt=gnNum(r);return r.d===1?nt:H?'⟦'+nt+'|'+r.d+'⟧':'('+nt+')/'+r.d}
+    return r.d===1?N(r.n):H?'⟦'+N(r.n)+'|'+r.d+'⟧':N(r.n)+'/'+r.d}
+  /* factor (v − raíz) con el signo contrario ya aplicado; null si la raíz es 0 */
+  function gnFac(r,H){
+    if(!r.m){if(r.n===0)return null;return r.n<0?{sg:' + ',t:gnFr(-r.n,r.d,H)}:{sg:' − ',t:gnFr(r.n,r.d,H)}}
+    const qq=Math.abs(r.q),rad=(qq===1?'':qq)+'√'+r.m;
+    if(!r.p)return{sg:r.q<0?' + ':' − ',t:r.d===1?rad:H?'⟦'+rad+'|'+r.d+'⟧':rad+'/'+r.d};
+    const nt=gnNum(r);return{sg:' − ',t:r.d===1?'('+nt+')':H?'⟦'+nt+'|'+r.d+'⟧':'('+nt+')/'+r.d};
+  }
+  function gnData(text){
+    const bad=m=>{throw new Error(m)};
+    const s=String(text).toLowerCase().replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/[·×]/g,'*').replace(/\s+/g,'').replace(/=0$/,'');
+    if(!s)bad('Escribe el trinomio, por ejemplo 3u²+25 o −14+9x²+5x.');
+    const L=[...new Set(s.match(/[a-z]/g)||[])];
+    if(L.length!==1)bad(L.length?'Usa una sola letra en el polinomio.':'El polinomio necesita una letra (x, u, h…).');
+    const v=L[0],parts=s.match(/[+-]?[^+-]+/g);
+    if(!parts||parts.join('')!==s)bad('Revisa el polinomio: está incompleto o tiene un símbolo no válido.');
+    const T=[],seen={};
+    for(const p of parts){
+      const m=/^([+-]?)(\d*)\*?(?:([a-z])(?:\^(\d))?)?$/.exec(p);
+      if(!m||(!m[2]&&!m[3]))bad('No entiendo «'+p+'». Escribe términos como 3u², −5u o 25.');
+      const deg=m[3]?(m[4]?+m[4]:1):0;
+      if(deg>2||(m[3]&&m[4]!==undefined&&+m[4]<1))bad('Debe ser un trinomio de grado 2 (con '+v+'²).');
+      if(m[2].length>3)bad('Los números son demasiado grandes.');
+      if(seen[deg])bad('Hay dos términos del mismo tipo: reduce los términos semejantes primero.');seen[deg]=1;
+      T.push({deg,coef:(m[1]==='-'?-1:1)*(m[2]?+m[2]:1),imp:!m[2]&&deg>0});
+    }
+    const co=[0,0,0];T.forEach(t=>co[t.deg]=t.coef);const[c,b,a]=co;
+    if(!a)bad('Debe tener el término con '+v+'².');
+    if(Math.abs(a)>99||Math.abs(b)>99||Math.abs(c)>999)bad('Los números son demasiado grandes.');
+    const R=gnRoots(a,b,c),reorder=T.some((t,i)=>i&&t.deg>T[i-1].deg);
+    let pre=a===1?'':a===-1?'−':N(a),res,resH,f1,f2;
+    if(R.kind==='none')res=resH='no hay solución';
+    else{f1=gnFac(R.r1);f2=gnFac(R.r2);const g1=gnFac(R.r1,true),g2=gnFac(R.r2,true);
+      const mk=(f,H)=>f?'('+v+f.sg+f.t+')':v;
+      res=pre+mk(f1)+mk(f2);resH=pre+mk(g1)+mk(g2)}
+    const D={v,a,b,c,T,reorder,R,kind:R.kind,disc:R.disc,pre,res,resH,qText:s};
+    /* pasos escritos (para la lista y la solución) */
+    const st=['a = '+N(a)+' &nbsp; b = '+N(b)+' &nbsp; c = '+N(c)+(reorder?' (el polinomio se ordena primero)':''),
+      v==='x'?'':'',
+      'x = ⟦−b ± √(b² − 4ac)|2a⟧ = ⟦−('+N(b)+') ± √(('+N(b)+')² − 4('+N(a)+')('+N(c)+'))|2('+N(a)+')⟧',
+      'b² − 4ac = '+R.disc].filter(Boolean);
+    if(R.kind==='none')st.push('El número bajo la raíz es negativo: <b>no hay solución</b> en los reales.');
+    else{
+      const rs=R.irr?'√'+R.disc+' = '+(R.k>1?R.k:'')+'√'+R.m:'√'+R.disc+' = '+R.sq;
+      st.push(rs);
+      if(R.kind==='one')st.push('La raíz es 0: una sola solución, x₁ = x₂ = '+gnRT(R.r1,true));
+      else st.push('x₁ = '+gnRT(R.r1,true)+' &nbsp; x₂ = '+gnRT(R.r2,true));
+      st.push('Factores: a(x − x₁)(x − x₂) = '+resH.replace(/x/g,'x'))}
+    D.steps=st;return D;
+  }
+  /* valor numérico de lo que escribe el estudiante (con la letra del polinomio) */
+  function gnEval(s,v,X){
+    const t=s.match(/\d*\.?\d+|[a-z]|[+\-*\/^()√]/g)||[];if(t.join('')!==s)return NaN;let i=0;
+    const expr=()=>{let r=term();while(t[i]==='+'||t[i]==='-'){const k=t[i++]==='+'?1:-1;r+=k*term()}return r};
+    const term=()=>{let r=unary();for(;;){const c=t[i];if(c==='*'){i++;r*=unary()}else if(c==='/'){i++;r/=unary()}else if(c&&/^[\d.a-z(√]/.test(c))r*=unary();else return r}};
+    const unary=()=>{if(t[i]==='-'){i++;return -unary()}if(t[i]==='+'){i++;return unary()}return power()};
+    const power=()=>{const b=atom();if(t[i]==='^'){i++;return Math.pow(b,unary())}return b};
+    const atom=()=>{const c=t[i++];if(c==='('){const r=expr();if(t[i++]!==')')throw 0;return r}if(c==='√')return Math.sqrt(atom());if(c===v)return X;if(c&&/^\d*\.?\d+$/.test(c))return parseFloat(c);throw 0};
+    try{const r=expr();return i===t.length?r:NaN}catch(_){return NaN}
+  }
+  function gnSame(txt,D){
+    if(D.kind==='none')return false;
+    const s=String(txt).toLowerCase().replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/\s+/g,'').replace(/,/g,'.');
+    if(!s)return false;
+    for(const X of[-2.3,-1,.5,1.7,3.1]){const y=gnEval(s,D.v,X),t=D.a*X*X+D.b*X+D.c;if(!(Math.abs(y-t)<=1e-6*Math.max(1,Math.abs(t))))return false}
+    const g=(s.match(/\(/g)||[]).length;return g>=2||/\)\^2/.test(s)||(g===1&&!/\^2/.test(s));
+  }
+  function gnEx(D){
+    const R=D.R;
+    return{task:'Factoriza con la fórmula general',q:toRich(D.qText),res:toRich(D.resH),steps:D.steps,
+      hints:['Ordena el polinomio y escribe a, b y c (si falta un término, vale 0; si la letra va sola, el número es 1).','Sustituye en x = ⟦−b ± √(b² − 4ac)|2a⟧ y resuelve primero lo de adentro de la raíz.','Si queda negativo bajo la raíz no hay solución; si no, la factorización es a(x − x₁)(x − x₂).'],
+      ui:()=>generalW(D)};
+  }
+  const gnTxt=(a,b,c,rev)=>{const t=[[a,2],[b,1],[c,0]].filter(p=>p[0]).map(([k,e])=>({k,e}));if(rev)t.reverse();return t.map(({k,e},i)=>{const ab=Math.abs(k),sg=k<0?'-':(i?'+':'');return sg+((ab===1&&e)?'':ab)+(e?'x'+(e>1?'^'+e:''):'')}).join('')};
+  function generalW(D){
+    if(!document.getElementById('ntwCss'))notableW(1,1,1);
+    if(!document.getElementById('gnwCss')){const c=document.createElement('style');c.id='gnwCss';c.textContent='.ntw svg .o{fill:#fb923c}.ntw svg .ca{fill:#fb923c}.ntw svg .cb{fill:#4ade80}.ntw svg .cc{fill:#38bdf8}.ntw .ln.ca{stroke:#fb923c}.ntw .ln.cb{stroke:#4ade80}.ntw .ln.cc{stroke:#38bdf8}.ntw .gnno{display:block;margin:6px auto 2px;padding:8px 14px;border-radius:12px;border:1.5px solid #f87171;background:#2a0f2e;color:#fca5a5;font:800 14px var(--mono);cursor:pointer}.ntw .gnno:disabled{opacity:.4}';document.head.appendChild(c)}
+    const NS='http://www.w3.org/2000/svg',uid='gn'+Math.random().toString(36).slice(2,8),NB=' ';
+    const{v,a,b,c,R}=D;
+    const w=document.createElement('div');w.className='gw ntw';
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 360 420');svg.setAttribute('role','img');svg.setAttribute('aria-label','Comprobación paso a paso');svg.setAttribute('hidden','');
+    const note=document.createElement('p');note.className='ntn y';note.setAttribute('role','status');
+    const i=document.createElement('input');i.className='field';i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label','Tu respuesta');i.placeholder='Escribe la factorización';
+    const nb=document.createElement('button');nb.type='button';nb.className='gnno';nb.textContent='No hay solución';
+    const pad=mathPad(i,true);w.append(svg,note,i,nb,pad);
+    note.textContent='Escribe la factorización con la fórmula general y presiona Comprobar. Si no hay raíces reales, toca «No hay solución».';
+    let noSol=false;
+    const K=()=>{const q=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k'));return q>0?q:1};
+    const wait=ms=>new Promise(r=>setTimeout(r,ms*K()));
+    const E=(tag,at,par,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(par||svg).appendChild(e);return e};
+    const tx=(x,y,t,size,cls,anc)=>E('text',{x,y,'text-anchor':anc||'middle','font-size':size||28,class:cls||''},null,t);
+    const sp=t=>String(t).replace(/ /g,' ');
+    const tw=(t,size)=>{const e=tx(-999,-999,sp(t),size,'','start'),q=e.getComputedTextLength();e.remove();return q};
+    const pop=(e,d)=>e&&e.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.25)',offset:.7},{opacity:1,transform:'none'}],{duration:(d||450)*K(),easing:'ease-out'});
+    const draw=(p,d)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:(d||600)*K(),fill:'forwards',easing:'ease-in-out'}).finished.then(()=>{p.style.strokeDashoffset=0})};
+    const fade=(e,d)=>e&&e.animate([{opacity:1},{opacity:0}],{duration:(d||400)*K(),fill:'forwards'});
+    const fadeIn=(e,d)=>e&&e.animate([{opacity:0},{opacity:1}],{duration:(d||450)*K()});
+    const color=(e,cl)=>{if(!e||e.tagName==='line'||e.tagName==='path')return;e.classList.remove('y','g','r','o');if(cl)e.classList.add(cl);e.setAttribute('filter',cl?'url(#'+uid+cl+')':'')};
+    const reveal=e=>{e.style.opacity=1;pop(e,450)};
+    const flyEl=(e,src)=>{const b0=src.getBBox(),b1=e.getBBox();e.animate([{transform:'translate('+((b0.x+b0.width/2)-(b1.x+b1.width/2))+'px,'+((b0.y+b0.height/2)-(b1.y+b1.height/2))+'px) scale(1.05)',opacity:.3},{transform:'none',opacity:1}],{duration:800*K(),easing:'cubic-bezier(.3,.7,.3,1)'})};
+    /* fila centrada hecha de piezas {t,id,cls,hid}; las fracciones llevan n:[piezas] y d:[piezas] */
+    function mkRow(items,y,S0,o){
+      o=o||{};let S=S0;
+      const pw=(ps,s)=>ps.reduce((q,p)=>q+tw(p.t,s),0),iw=(it,s)=>it.p?pw(it.p,s):Math.max(pw(it.n,s),pw(it.d,s))+14,W=()=>items.reduce((q,it)=>q+iw(it,S),0);
+      while(W()>(o.max||344)&&S>11)S-=.5;
+      let x=(o.cx||180)-W()/2;const g=E('g'),map={},all=[];
+      /* raíz completa: la rayita cubre todo lo de adentro (de la pieza rad:'open' a la rad:'close') */
+      const rads=(list,px0,py)=>{let px=px0,xs=null;list.forEach(p=>{const w=tw(p.t,S);if(p.rad==='open')xs=px+w-1;if(p.rad==='close'&&xs!==null){const ln=E('path',{d:'M'+xs+' '+(py-S*.7)+' L'+xs+' '+(py-S*1.1)+' L'+(px+3)+' '+(py-S*1.1),fill:'none',stroke:'#f4f1ff','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},g);ln.__id=p.id+'rl';all.push(ln);(map[p.id+'rl']||(map[p.id+'rl']=[])).push(ln);xs=null}px+=w})};
+      const put=(p,px,py)=>{const e=E('text',{x:px,y:py,'text-anchor':'start','font-size':S,class:p.cls||''},g,sp(p.t));if(p.hid)e.style.opacity=0;e.__id=p.id;e.__hid=!!p.hid;all.push(e);if(p.id)(map[p.id]||(map[p.id]=[])).push(e);return e};
+      items.forEach(it=>{
+        if(it.p){let px=x;it.p.forEach(p=>{put(p,px,y);px+=tw(p.t,S)});x+=iw(it,S);rads(it.p,x-iw(it,S),y)}
+        else{const q=iw(it,S),yl=y-S*.3;
+          let nx=x+(q-pw(it.n,S))/2;rads(it.n,nx,yl-7);it.n.forEach(p=>{put(p,nx,yl-7);nx+=tw(p.t,S)});
+          let dx=x+(q-pw(it.d,S))/2;rads(it.d,dx,yl+S*.85+5);it.d.forEach(p=>{put(p,dx,yl+S*.85+5);dx+=tw(p.t,S)});
+          const ln=E('line',{x1:x+2,x2:x+q-2,y1:yl,y2:yl,stroke:'#f4f1ff','stroke-width':2,'stroke-linecap':'round'},g);all.push(ln);x+=q}
+      });
+      return{g,map,all,S,y};
+    }
+    /* entra la fila: lo que ya existía vuela desde la fila anterior, lo nuevo aparece */
+    function enter(row,prev,mode){
+      row.all.forEach(e=>{if(e.__hid)return;const src=prev&&e.__id&&prev.map[e.__id]&&(prev.map[e.__id][row.map[e.__id].indexOf(e)]||prev.map[e.__id][0]);
+        if(src)flyEl(e,src);else if(mode==='pop'&&e.tagName==='text')pop(e,450);else fadeIn(e,500)});
+      if(prev)prev.all.forEach(e=>fade(e,450));
+    }
+    const ids=(row,list)=>list.flatMap(k=>row.map[k]||[]);
+    let run=0;
+    async function play(ok){
+      const me=++run,alive=()=>me===run&&svg.isConnected,A=async ms=>{await wait(ms);return alive()};
+      svg.replaceChildren();note.textContent='';note.className='ntn';
+      const defs=E('defs');[['y','#facc15'],['g','#4ade80'],['r','#f87171']].forEach(([k,cl])=>{const f=E('filter',{id:uid+k,x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);E('feGaussianBlur',{stdDeviation:3,result:'b'},f);const mg=E('feMerge',{},f);E('feMergeNode',{in:'b'},mg);E('feMergeNode',{in:'SourceGraphic'},mg)});
+      [['ahr','#f87171'],['ahy','#facc15']].forEach(([k,cl])=>{const m=E('marker',{id:uid+k,markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'},defs);E('path',{d:'M0,0 L8,4 L0,8 z',fill:cl},m)});
+      const end=(o,t)=>{note.textContent=t;note.className='ntn '+(o?'g':'r');return o};
+      const bc=E('circle',{cx:30,cy:30,r:17,fill:'#14104a',stroke:'#facc15','stroke-width':2.5,filter:'url(#'+uid+'y)'}),bn=tx(30,38,'',21,'y'),bl=E('text',{x:56,y:36,'font-size':14,class:'m'});
+      let sn=0;const stepN=t=>{bn.textContent=++sn;bl.textContent=t;pop(bc,400);pop(bn,400);bl.animate([{opacity:0},{opacity:1}],{duration:400*K()})};
+      /* gráfica de la parábola con sus raíces marcadas */
+      const grEls=[];
+      const graph=async(x0,y0,w,h)=>{
+        const f=x=>a*x*x+b*x+c,xv=-b/(2*a),yv=f(xv);let lo,hi;
+        if(R.kind!=='none'){const sq=Math.sqrt(R.disc),r=[(-b+sq)/(2*a),(-b-sq)/(2*a)],mn=Math.min(...r),mx=Math.max(...r),pd=Math.max(1,(mx-mn)*.6);lo=mn-pd;hi=mx+pd}
+        else{const sp=Math.max(2,Math.sqrt(-R.disc)/(2*Math.abs(a))+1.5);lo=xv-sp*1.6;hi=xv+sp*1.6}
+        const ys=[f(lo),f(hi),yv,0];let ya=Math.min(...ys),yb=Math.max(...ys);const pd2=(yb-ya)*.12||1;ya-=pd2;yb+=pd2;
+        const X=x=>x0+(x-lo)/(hi-lo)*w,Y=y=>y0+h-(y-ya)/(yb-ya)*h,keep=e=>{grEls.push(e);return e};
+        const fr=keep(E('rect',{x:x0-6,y:y0-6,width:w+12,height:h+12,rx:12,fill:'none',stroke:'#3b3794','stroke-width':1.5}));fadeIn(fr,400);
+        const ax=keep(E('line',{x1:x0,x2:x0+w,y1:Y(0),y2:Y(0),stroke:'#9b97d6','stroke-width':1.5}));fadeIn(ax,400);
+        if(lo<0&&hi>0){const ay=keep(E('line',{x1:X(0),x2:X(0),y1:y0,y2:y0+h,stroke:'#9b97d6','stroke-width':1.5}));fadeIn(ay,400)}
+        let d='';for(let i=0;i<=60;i++){const x=lo+(hi-lo)*i/60;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+        const cv=keep(E('path',{d,class:'ln cc','stroke-width':3}));cv.style.fill='none';
+        await wait(450);await draw(cv,1100);
+        if(R.kind!=='none'){const sq=Math.sqrt(R.disc),rs=R.kind==='one'?[(-b)/(2*a)]:[(-b+sq)/(2*a),(-b-sq)/(2*a)];
+          rs.forEach((r,j)=>{const dt=keep(E('circle',{cx:X(r),cy:Y(0),r:5.5,fill:'#facc15'}));pop(dt,450);
+            const lb=keep(tx(X(r),Y(0)+(a>0?20:-10),R.kind==='one'?'x₁ = x₂':'x'+(j?'₂':'₁'),14,'y'));pop(lb,450)})}
+        else{const lb=keep(tx(x0+w/2,y0+h+22,'no toca el eje x',13,'r'));pop(lb,450)}
+      };
+      let cal=null;const callout=(t,cl,y)=>{if(cal)fade(cal,250);cal=tx(180,y||300,t,15,cl||'y');pop(cal,400);return cal};
+      const arcs=[];const clearArcs=()=>arcs.splice(0).forEach(e=>fade(e,350));
+      /* flecha curva (roja) entre dos piezas, con el signo de la operación */
+      async function arrow(e1,e2,sym,above,mk){
+        const b0=e1.getBBox(),b1=e2.getBBox(),x1=b0.x+b0.width/2,x2=b1.x+b1.width/2,xm=(x1+x2)/2;
+        const y0=above?Math.min(b0.y,b1.y)-14:Math.max(b0.y+b0.height,b1.y+b1.height)+3,yc=above?y0-40:y0+40;
+        const p=E('path',{d:'M'+x1+' '+y0+' Q'+xm+' '+yc+' '+x2+' '+y0,class:'ln '+(mk==='y'?'':'sr')});const t=tx(xm,(y0+yc)/2+(above?-6:17),sym,18,mk==='y'?'y':'r');pop(t,400);arcs.push(p,t);
+        await draw(p,600);p.setAttribute('marker-end','url(#'+uid+(mk==='y'?'ahy':'ahr')+')');
+      }
+      /* flecha recta con punta de a/b/c hacia su etiqueta */
+      async function point(src,lx,ly,cls){
+        const b0=src.getBBox(),x1=b0.x+b0.width/2,y1=b0.y+b0.height+6;
+        const p=E('path',{d:'M'+x1+' '+y1+' L'+x1+' '+(ly-18),class:'ln '+cls});await draw(p,600);p.setAttribute('marker-end','url(#'+uid+'ahy)');return p;
+      }
+      /* ---- piezas del polinomio ---- */
+      const SUP=['','','²'];
+      const termP=(t,first,full)=>{/* piezas de un término: signo, número, letra */
+        const ab=Math.abs(t.coef),id='t'+t.deg,out=[],hi=full&&t.imag;
+        out.push({t:first?(t.coef<0?'−':''):(t.coef<0?' − ':' + '),id:id+'s',cls:t.imag?'r':'',hid:hi});
+        if(!(t.imp&&!full))out.push({t:t.imp?'1':String(ab),id:id+'c',cls:t.imag||t.imp?'r':'',hid:hi||(t.imp&&full)});
+        if(t.deg)out.push({t:v+SUP[t.deg],id:id+'v',cls:t.imag?'r':'',hid:hi});
+        return out;
+      };
+      const poly=(terms,full)=>terms.flatMap((t,k)=>termP(t,k===0,full));
+      const typed=D.T.map(t=>({deg:t.deg,coef:t.coef,imp:t.imp,imag:false}));
+      const canon=[2,1,0].map(d=>typed.find(t=>t.deg===d)||{deg:d,coef:0,imp:false,imag:true});
+      const canonOrd=canon.filter(t=>!t.imag);
+      /* 1: la expresión escrita */
+      let PY=92,prev=null;
+      const typedRow=mkRow([{p:poly(typed,false).map(p=>({...p,id:'o'+p.id}))}],PY,26);enter(typedRow,null,'fade');
+      let polyRow=typedRow;
+      if(!await A(900))return null;
+      /* PASO 0 (solo si está desordenado): ordenar de mayor a menor exponente */
+      if(D.reorder){
+        stepN('Ordena el polinomio');note.textContent='Se ordena de mayor a menor exponente: '+v+'², '+v+', número.';note.className='ntn y';
+        typedRow.all.forEach(e=>color(e,'y'));
+        if(!await A(900))return null;
+        const ord=mkRow([{p:poly(canonOrd,false)}],PY+60,26);
+        ord.all.forEach(e=>{const src=typedRow.map['o'+e.__id];if(src)flyEl(e,src[0]);else fadeIn(e)});
+        typedRow.all.forEach(e=>{color(e,'');fade(e,600)});
+        polyRow=ord;if(!await A(1500))return null;note.textContent='';
+        ord.all.forEach(e=>fade(e,350));
+      }
+      /* PASO 1: identificar a, b y c (el 1 y el 0 que no se escriben, en rojo) */
+      stepN('Identifica a, b y c en ax²+bx+c');
+      const P=mkRow([{p:poly(canon,true)}],PY,26);
+      P.all.forEach(e=>{if(e.__hid)return;const s0=!D.reorder&&typedRow.map['o'+e.__id];if(s0)flyEl(e,s0[0]);else fadeIn(e,500)});
+      if(!D.reorder)typedRow.all.forEach(e=>fade(e,450));
+      if(!await A(900))return null;
+      /* términos que faltan o que llevan 1 invisible: aparecen en rojo */
+      const miss=canon.filter(t=>t.imag),impl=canon.filter(t=>t.imp);
+      if(miss.length||impl.length){
+        const txt=[];if(miss.length)txt.push('Falta el término en '+(miss[0].deg===1?v:'el número')+': vale 0.');
+        if(impl.length)txt.push('Cuando la letra va sola, el número es 1 (no se escribe).');
+        note.textContent=txt.join(' ');note.className='ntn r';
+        P.all.filter(e=>e.__hid).forEach(e=>{reveal(e)});
+        if(!await A(1700))return null;
+      }
+      note.textContent='';
+      const CL=['ca','cb','cc'],LB=['a','b','c'],VAL=[a,b,c],KEY=['t2c','t1c','t0c'];
+      P.all.forEach(e=>{const k=KEY.indexOf(e.__id);if(k>=0&&e.getAttribute('class')!=='r')e.setAttribute('class',CL[k])});
+      const lx=[];KEY.forEach((k,j)=>{const e=P.map[k][0],bb=e.getBBox();lx.push(bb.x+bb.width/2)});
+      
+      const lab=[],LY=PY+110;
+      for(let j=0;j<3;j++){
+        const e=P.map[KEY[j]][0];
+        await point(e,lx[j],LY,CL[j]);
+        const l=tx(lx[j],LY+8,LB[j]+' = '+N(VAL[j]),22,CL[j]);pop(l,450);lab.push(l);
+        if(!await A(600))return null}
+      await wait(900);if(!alive())return null;
+      /* PASO 2: sustituir en la fórmula general */
+      stepN('Sustituye en la fórmula general');
+      svg.querySelectorAll('path.ln').forEach(p=>fade(p,400));lab.forEach(l=>fade(l,400));
+      const FL=[{p:[{t:'x = '}]},{n:[{t:'−'},{t:'b',cls:'cb'},{t:' ± '},{t:'√',rad:'open'},{t:'b',cls:'cb'},{t:'² − 4'},{t:'a',cls:'ca'},{t:'c',cls:'cc'},{t:'',rad:'close'}],d:[{t:'2'},{t:'a',cls:'ca'}]}];
+      const G1=mkRow(FL,PY+150,21);enter(G1,null,'fade');
+      note.textContent='Esta es la fórmula general.';note.className='ntn y';
+      if(!await A(1700))return null;
+      note.textContent='Los números se trasladan: primero las a, luego las b y al final las c.';
+      const ap=t=>'('+t+')';
+      const SUBN=[{t:'−',id:'m1'},{t:ap(N(b)),id:'b1',cls:'cb',k:'b'},{t:' ± ',id:'pm'},{t:'√',id:'rt',rad:'open'},{t:ap(N(b)),id:'b2',cls:'cb',k:'b'},{t:'²',id:'sq'},{t:' − 4',id:'m4'},{t:ap(N(a)),id:'a1',cls:'ca',k:'a'},{t:ap(N(c)),id:'c1',cls:'cc',k:'c'},{t:'',id:'cl',rad:'close'}];
+      const SUBD=[{t:'2',id:'two'},{t:ap(N(a)),id:'a2',cls:'ca',k:'a'}];
+      const hideKey=ps=>ps.map(p=>p.k?{...p,hid:true}:p);
+      const G2=mkRow([{p:[{t:'x = ',id:'x'}]},{n:hideKey(SUBN),d:hideKey(SUBD)}],PY+270,20);
+      G2.all.forEach(e=>{if(!e.__hid)fadeIn(e,500)});
+      if(!await A(900))return null;
+      for(const k of['a','b','c']){
+        const j='abc'.indexOf(k),src=P.map[KEY[j]][0];
+        G2.all.filter(e=>e.__hid&&((k==='a'&&(e.__id==='a1'||e.__id==='a2'))||(k==='b'&&(e.__id==='b1'||e.__id==='b2'))||(k==='c'&&e.__id==='c1'))).forEach(e=>{e.style.opacity=1;e.__hid=false;flyEl(e,src)});
+        if(!await A(1100))return null}
+      note.textContent='';await wait(900);if(!alive())return null;
+      /* PASO 3: resolver paréntesis, la raíz y clasificar */
+      stepN('Resuelve las operaciones');
+      [typedRow,P,G1].forEach(r=>r&&r.all.forEach(e=>fade(e,450)));
+      let NUMP=SUBN.map(p=>({t:p.t,id:p.id,cls:p.cls,rad:p.rad})),DENP=SUBD.map(p=>({t:p.t,id:p.id,cls:p.cls}));
+      const RY=190;let row=G2;
+      const items=()=>[{p:[{t:'x = ',id:'x'}]},{n:NUMP,d:DENP}];
+      {const r0=mkRow(items(),RY,22);enter(r0,G2,'pop');row=r0;await wait(1100);if(!alive())return null}
+      const rebuild=async(nm,cl)=>{const nr=mkRow(items(),RY,22);enter(nr,row,'pop');
+        if(cl)ids(nr,[nm]).forEach(e=>color(e,cl));row=nr;await wait(900);return alive()};
+      const swap=(arr,from,to,rep)=>{const i0=arr.findIndex(p=>p.id===from),i1=arr.findIndex(p=>p.id===to);arr.splice(i0,i1-i0+1,...rep)};
+      /* aplica una operación: ilumina, flecha, texto, y reemplaza por el resultado */
+      async function op(arr,from,to,above,sym,text,rep,mk){
+        const i0=arr.findIndex(p=>p.id===from),i1=arr.findIndex(p=>p.id===to);
+        const idl=arr.slice(i0,i1+1).map(p=>p.id),els=idl.flatMap(k=>row.map[k]||[]);
+        els.forEach(e=>color(e,'y'));await wait(300);if(!alive())return false;
+        await arrow(els[0],els[els.length-1],sym,above,mk);callout(text);
+        if(!await A(1500))return false;
+        clearArcs();els.forEach(e=>color(e,''));
+        swap(arr,from,to,rep);await rebuild(rep[0].id,'g');if(!alive())return false;row.all.forEach(e=>color(e,''));return true;
+      }
+      const bb2=b*b,q1=-4*a,q2=q1*c,D0=R.disc;
+      const sg=n=>n<0?' − ':' + ';
+      if(!await op(NUMP,'m1','b1',true,'×',(b<0?'−('+N(b)+') = '+N(-b)+'  (− por − es +)':'−('+N(b)+') = '+N(-b)),[{t:N(-b),id:'nb'}])) return null;
+      if(!await op(NUMP,'b2','sq',true,'×','('+N(b)+')² = '+bb2,[{t:String(bb2),id:'bb'}])) return null;
+      if(!await op(NUMP,'m4','a1',true,'×','−4('+N(a)+') = '+N(q1)+(a<0?'  (− por − es +)':''),[{t:sg(q1),id:'s1'},{t:String(Math.abs(q1)),id:'f4'}])) return null;
+      if(!await op(NUMP,'s1','c1',true,'×',N(q1)+'('+N(c)+') = '+N(q2)+(q1<0&&c<0?'  (− por − es +)':''),[{t:sg(q2),id:'s2'},{t:String(Math.abs(q2)),id:'f5'}])) return null;
+      if(!await op(DENP,'two','a2',false,'×','2('+N(a)+') = '+N(2*a),[{t:N(2*a),id:'den'}])) return null;
+      /* la suma o resta de adentro de la raíz */
+      if(!await op(NUMP,'bb','f5',true,'+',bb2+(q2<0?' − ':' + ')+Math.abs(q2)+' = '+D0,[{t:String(D0),id:'rad'}])) return null;
+      callout(D0>0?D0+' > 0 → hay 2 soluciones':D0===0?'0 → hay 1 sola solución':N(D0)+' < 0 → no hay solución',D0<0?'r':'g',D0<0?262:300);
+      note.textContent=D0>0?'Se evalúa la raíz: mayor que 0 → dos soluciones.':D0===0?'La raíz da 0: solo hay una solución.':'Una raíz con número negativo no existe en los reales.';note.className='ntn '+(D0<0?'r':D0===0?'y':'g');
+      if(!await A(1900))return null;
+      if(D0<0){
+        await graph(110,285,140,100);if(!await A(1500))return null;
+        ids(row,['rad']).forEach(e=>color(e,'r'));
+        const okk=ok;return end(okk,okk?'Correcto: no hay solución, porque la raíz de un negativo no existe.':'No hay solución: la raíz de '+N(D0)+' no existe en los reales.');
+      }
+      /* la raíz */
+      const rv=R.irr?(R.k>1?R.k:'')+'√'+R.m:String(R.sq);
+      if(!await op(NUMP,'rt','cl',true,'√',R.irr?'√'+D0+' = '+(R.k>1?R.k+'√'+R.m:'(no es exacta: se deja indicada)'):'√'+D0+' = '+R.sq,[{t:rv,id:'rv'}])) return null;
+      note.textContent='';
+      /* PASO 4: las dos soluciones */
+      stepN(R.kind==='one'?'La solución':'Las dos soluciones');
+      if(cal)fade(cal,300);
+      const one=R.kind==='one',nbT=N(-b),den=N(2*a);
+      const lab1=idp=>[{t:idp==='1'?'x₁ = ':'x₂ = ',id:idp==='1'?'x':'x2'}];
+      const Y1=one?190:125,Y2=275;
+      const rowN=(idp,num,y)=>mkRow([{p:lab1(idp)},{n:num,d:[{t:den,id:'den'}]}],y,24,{cx:92,max:172});
+      const mkN=sgn=>[{t:nbT,id:'nb'},{t:sgn,id:'pm'},{t:rv,id:'rv'}];
+      let r1=rowN('1',mkN(' + '),Y1);enter(r1,row,'pop');
+      let r2=null;if(!one){r2=rowN('2',mkN(' − '),Y2);enter(r2,row,'pop')}
+      note.textContent=one?'La raíz da 0: las dos soluciones son iguales, x₁ = x₂.':'Una con el signo + y otra con el signo −.';note.className='ntn y';
+      if(!await A(2000))return null;
+      /* resolver el numerador (solo si son números enteros) */
+      if(!R.irr){
+        const n1=-b+R.sq,n2=-b-R.sq;
+        const s1=rowN('1',[{t:N(n1),id:'nn1'}],Y1);enter(s1,r1,'pop');r1=s1;
+        if(!one){const s2=rowN('2',[{t:N(n2),id:'nn2'}],Y2);enter(s2,r2,'pop');r2=s2}
+        callout(one?nbT+' + 0 = '+N(n1):nbT+' + '+rv+' = '+N(n1)+'  ;  '+nbT+' − '+rv+' = '+N(n2),'y',368);
+        if(!await A(2300))return null;
+      }
+      /* simplificar (ley de signos) y dejar x₁ y x₂ */
+      const finI=(r,idp)=>r.m?(r.d===1?{p:[{t:gnNum(r),id:'v'+idp}]}:{n:[{t:gnNum(r),id:'v'+idp}],d:[{t:String(r.d),id:'vd'+idp}]}):(r.d===1?{p:[{t:N(r.n),id:'v'+idp}]}:{n:[{t:N(r.n),id:'v'+idp}],d:[{t:String(r.d),id:'vd'+idp}]});
+      const mkFin=(idp,r,y)=>mkRow([{p:lab1(idp)},finI(r,idp)],y,24,{cx:92,max:172});
+      const needS=(r,sg)=>R.irr?(r.p!==-b||r.q!==sg*R.k||r.d!==2*a):(()=>{const n=-b+sg*R.sq;return !(2*a>0&&gcd(n,2*a)===1&&Math.abs(2*a)!==1)})();
+      if(needS(R.r1,1)||(!one&&needS(R.r2,-1))){
+        const wd=callout('simplificar','y',368);wd.setAttribute('font-size',24);
+        note.textContent=(2*a<0)?'Se simplifica con la ley de signos: − entre − da +, y + entre − da −.':'Se simplifica: se divide arriba y abajo entre el mismo número.';
+        if(!await A(1900))return null;
+      }
+      if(cal){fade(cal,250);cal=null}
+      const f1=mkFin('1',R.r1,Y1);enter(f1,r1,'pop');
+      let f2=null;if(!one){f2=mkFin('2',R.r2,Y2);enter(f2,r2,'pop')}
+      f1.all.forEach(e=>color(e,'g'));if(f2)f2.all.forEach(e=>color(e,'g'));
+      note.textContent='';await graph(196,70,150,250);if(!await A(2200))return null;
+      /* PASO 5: los factores */
+      stepN('Escribe los factores');grEls.forEach(e=>fade(e,450));
+      f1.all.forEach(e=>color(e,''));if(f2)f2.all.forEach(e=>color(e,''));
+      const top=mkRow(one?[{p:[{t:'x₁ = x₂ = ',id:'xl'}]},finI(R.r1,'1')]:[{p:[{t:'x₁ = ',id:'xl1'}]},finI(R.r1,'1'),{p:[{t:'   x₂ = ',id:'xl2'}]},finI(R.r2,'2')],98,22);
+      enter(top,null,'fade');f1.all.forEach(e=>fade(e,450));if(f2)f2.all.forEach(e=>fade(e,450));
+      await wait(900);if(!alive())return null;
+      /* a: se encierra en un círculo y pasa tal cual */
+      const AF=a!==1,H1=gnFac(R.r1),H2=gnFac(R.r2);
+      const fpieces=(F,idp)=>F?[{t:'(',id:'o'+idp,hid:true},{t:v,id:'v'+idp+'f',hid:true},{t:F.sg,id:'sg'+idp,hid:true},{t:F.t,id:'rt'+idp,hid:true},{t:')',id:'c'+idp,hid:true}]:[{t:v,id:'v'+idp+'f',hid:true}];
+      const ansP=[];if(AF)ansP.push({t:a===-1?'−':String(a),id:'afin',hid:true});
+      ansP.push(...fpieces(H1,'1'),...fpieces(H2,'2'));
+      const ans=mkRow([{p:ansP}],310,28,{max:330});
+      const ay=ans.y;
+      if(AF){
+        note.textContent='a = '+N(a)+(Math.abs(a)>1||a<0?': va primero, encerrada en un círculo.':'');note.className='ntn y';
+        const at=tx(180,170,'a = '+N(a),24,'ca');pop(at,450);arcs.push(at);await wait(900);if(!alive())return null;
+        const ae=ans.map.afin[0];ae.style.opacity=1;ae.__hid=false;flyEl(ae,at);await wait(900);if(!alive())return null;
+        const bb=ae.getBBox(),rg=E('ellipse',{cx:bb.x+bb.width/2,cy:bb.y+bb.height/2,rx:Math.max(bb.width/2+12,20),ry:bb.height/2+8,class:'ln ca'});rg.style.fill='none';await draw(rg,500);arcs.push(rg);
+      }else{note.textContent='a = 1: no se escribe.';note.className='ntn y';await wait(900);if(!alive())return null}
+      /* los dos paréntesis */
+      note.textContent='Se abren los paréntesis de cada factor.';svg.querySelectorAll('ellipse').forEach(q=>fade(q,600));
+      ['o1','c1','o2','c2'].forEach(k=>(ans.map[k]||[]).forEach(e=>{e.style.opacity=1;e.__hid=false;pop(e,450)}));
+      if(!await A(1200))return null;
+      /* la variable del polinomio */
+      note.textContent='La variable del polinomio ('+v+') va en los dos paréntesis.';
+      const vv=tx(180,205,v,40,'y');color(vv,'y');pop(vv,450);arcs.push(vv);if(!await A(900))return null;
+      for(const idp of['1','2']){(ans.map['v'+idp+'f']||[]).forEach(e=>{e.style.opacity=1;e.__hid=false;flyEl(e,vv)});await wait(800);if(!alive())return null}
+      /* x₁ y x₂ con el signo contrario */
+      for(const[idp,F]of[['1',H1],['2',H2]]){
+        if(!F)continue;
+        const srcs=top.map['v'+idp]||[];srcs.forEach(e=>color(e,'y'));
+        note.textContent='x'+(idp==='1'?'₁':'₂')+' pasa al paréntesis con el signo contrario.';note.className='ntn y';
+        await wait(500);
+        ['sg'+idp,'rt'+idp].forEach(k=>(ans.map[k]||[]).forEach(e=>{e.style.opacity=1;e.__hid=false;if(srcs[0])flyEl(e,srcs[0])}));
+        await wait(1200);if(!alive())return null;srcs.forEach(e=>color(e,''));
+      }
+      note.textContent='';
+      const cl=ok?'g':'r';ans.all.forEach(e=>color(e,cl));
+      const x0=Math.min(...ans.all.map(e=>e.getBBox().x)),x1=Math.max(...ans.all.map(e=>{const q=e.getBBox();return q.x+q.width}));
+      draw(E('rect',{x:x0-12,y:ay-34,width:x1-x0+24,height:50,rx:12,fill:'none',class:'ln '+(ok?'sg':'sr'),filter:'url(#'+uid+cl+')'}),600);
+      await wait(700);return end(ok,ok?'Respuesta: '+D.res+' ✓':'Tu respuesta no coincide. La respuesta es '+D.res+'.');
+    }
+    nb.onclick=()=>{if(nb.disabled)return;noSol=true;const bt=document.getElementById('fCheck');if(bt&&!bt.hidden)bt.click()};
+    return{el:w,
+      check(){const t=i.value.trim(),none=noSol||/^(no\s*hay|sin\s*soluci)/i.test(t);noSol=false;
+        if(!none&&!t)return{need:'Escribe la factorización o toca «No hay solución».'};
+        let ok=false;try{ok=none?D.kind==='none':gnSame(t,D)}catch(_){}
+        svg.removeAttribute('hidden');w.classList.add('busy');i.blur();i.disabled=true;nb.disabled=true;pad.hidden=true;
+        {const up=sm=>{const sc=w.closest('#ovFac'),q=sc&&sc.querySelector('#fQ'),tp=(q||svg).getBoundingClientRect().top-(sc?sc.getBoundingClientRect().top:0)-8;if(sc)sc.scrollTo({top:Math.max(0,sc.scrollTop+tp),behavior:sm?'smooth':'auto'});else svg.scrollIntoView({block:'start',behavior:'smooth'})};
+          setTimeout(()=>up(true),120);setTimeout(()=>up(false),900)}
+        return{wait:play(ok).then(r=>{w.classList.remove('busy');i.disabled=false;nb.disabled=false;return !!r})}},
+      unlock(){pad.hidden=false},
+      demo(){svg.removeAttribute('hidden');i.hidden=true;nb.hidden=true;pad.hidden=true;return play(true)},
       reveal(){}};
   }
   function notableW(m,b,s){
     if(!document.getElementById('ntwCss')){const c=document.createElement('style');c.id='ntwCss';
-      c.textContent='.ntw svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;background:#0e0840;border:1.5px solid #3a2f8f;border-radius:12px}.ntw svg text{font-family:var(--mono);font-weight:800;fill:#f4f1ff}.ntw .ln{fill:none;stroke:#facc15;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ntw .ln.sg{stroke:#4ade80}.ntw .ln.sr{stroke:#f87171}.ntw .ln.l{stroke:#a78bfa}.ntw svg .y{fill:#facc15}.ntw svg .g{fill:#4ade80}.ntw svg .r{fill:#f87171}.ntw svg .m{fill:#c4b5fd;font-weight:700}.ntw svg *{transform-box:fill-box;transform-origin:center}.ntw .ntn{margin:0;min-height:20px;font:700 14px var(--mono);line-height:1.45;text-align:center}.ntw .ntn.r{color:#f87171}.ntw .ntn.g{color:#4ade80}.ntw .ntn.y{color:#facc15}.ntw.busy .mpw{opacity:.4;pointer-events:none}';
+      c.textContent='.ntw svg{width:100%;max-width:440px;max-height:64vh;height:auto;display:block;margin:0 auto;background:#0e0840;border:1.5px solid #3a2f8f;border-radius:12px}.ntw svg text{font-family:var(--mono);font-weight:800;fill:#f4f1ff}.ntw .ln{fill:none;stroke:#facc15;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ntw .ln.sg{stroke:#4ade80}.ntw .ln.sr{stroke:#f87171}.ntw .ln.l{stroke:#a78bfa}.ntw svg .y{fill:#facc15}.ntw svg .g{fill:#4ade80}.ntw svg .r{fill:#f87171}.ntw svg .m{fill:#c4b5fd;font-weight:700}.ntw svg *{transform-box:fill-box;transform-origin:center}.ntw .ntn{margin:0;min-height:20px;font:700 14px var(--mono);line-height:1.45;text-align:center}.ntw .ntn.r{color:#f87171}.ntw .ntn.g{color:#4ade80}.ntw .ntn.y{color:#facc15}.ntw.busy .mpw{opacity:.4;pointer-events:none}';
       document.head.appendChild(c)}
     const NS='http://www.w3.org/2000/svg',uid='nt'+Math.random().toString(36).slice(2,8);
     const w=document.createElement('div');w.className='gw ntw';
@@ -5443,7 +5994,7 @@ const FAC=(()=>{
     return{el:w,
       check(){const v=i.value.trim();if(!v)return{need:'Escribe tu respuesta.'};const A=parseAns(v);
         if(!A)return{need:'Escribe la respuesta como un binomio al cuadrado, por ejemplo (x + 5)².'};
-        w.classList.add('busy');i.blur();i.disabled=true;pad.hidden=true;
+        svg.removeAttribute('hidden');w.classList.add('busy');i.blur();i.disabled=true;pad.hidden=true;
         {const up=sm=>{const sc=w.closest('#ovFac'),q=sc&&sc.querySelector('#fQ'),top=(q||svg).getBoundingClientRect().top-(sc?sc.getBoundingClientRect().top:0)-8;if(sc)sc.scrollTo({top:Math.max(0,sc.scrollTop+top),behavior:sm?'smooth':'auto'});else svg.scrollIntoView({block:'start',behavior:'smooth'})};
           setTimeout(()=>up(true),120);setTimeout(()=>up(false),900)}
         return{wait:play(A).then(ok=>{w.classList.remove('busy');i.disabled=false;return !!ok})}},
@@ -5464,6 +6015,9 @@ const FAC=(()=>{
       if(D){const opts=[R(a)],seen=[a];D.alts.forEach(x=>{if(opts.length<4&&!seen.some(y=>sameAns(x,y))){seen.push(x);opts.push(R(x))}});
         if(opts.length>=2)return{task:'Arma la tabla de signos',q:R(q),res:R(a),steps:st.map(R),hints:hs,tips:tp.map(R),opts,ok:v=>v===0,table:D.table}}
     }
+    if(k==='general'){let D=null;try{D=gnData(q)}catch(_){}if(D)return gnEx(D)}
+    if(k==='polinomios'){let D=null;try{D=AU.agrupData(q)}catch(_){}
+      if(D&&sameAns(D.res,a))return{task:'Factoriza por agrupación',q:R(q),res:R(a),steps:st.map(R),hints:hs,tips:tp.map(R),ui:()=>agrupW(D,v=>sameAns(v,a))}}
     return{task:'Resuelve y escribe tu respuesta',q:R(q),res:R(a),steps:st.map(R),hints:hs,tips:tp.map(R),ui:()=>freeW(a)};
   }
   const freeCode=(k,d)=>k+':f:'+b64e(JSON.stringify(d));
@@ -5530,11 +6084,11 @@ const FAC=(()=>{
   }
   function seeItem(c,ex){
     const box=el('fDemo');tok++;
-    if(!/^[a-z]+:f:/.test(c)){steps(box,ex,false);if(kind==='factor'&&ex.ui){const W=ex.ui();if(W.demo){box.prepend(W.el);requestAnimationFrame(()=>{W.el.scrollIntoView({block:'start',behavior:'smooth'});W.demo()})}}return}
+    if(!/^[a-z]+:f:/.test(c)){steps(box,ex,false);if((kind==='factor'||kind==='polinomios'||kind==='general')&&ex.ui){const W=ex.ui();if(W.demo){box.prepend(W.el);requestAnimationFrame(()=>{W.el.scrollIntoView({block:'start',behavior:'smooth'});W.demo()})}}return}
     box.replaceChildren();
     const add=(h,cls)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=h;box.appendChild(d)};
     const D=exData(c);
-    add('<b>Ejercicio</b>','fs');add(rich(ex.q),'fq');add('<b>Tu solución</b>','fs');ex.steps.forEach(s=>add(rich(s),'fs'));add(rich(ex.res),'fs res');
+    add('<b>Ejercicio</b>','fs');add(rich(ex.q),'fq');add('<b>Tu solución</b>','fs');ex.steps.forEach(s=>add(rich(s),'fs'));add(rich(ex.res),'fs res');if((kind==='polinomios'||kind==='general')&&ex.ui){const W=ex.ui();if(W.demo){box.prepend(W.el);requestAnimationFrame(()=>{W.el.scrollIntoView({block:'start',behavior:'smooth'});W.demo()})}}
     if(AU.can(kind)){
       try{const g=AU.solve(kind,D.q);add('<b>Solución del juego</b>','fs');g.steps.forEach(s=>add(rich(toRich(s)),'fs'));add(rich(toRich(g.res)),'fs res');
         add(sameAns(g.res,D.a)?'✅ Tu respuesta coincide con la del juego.':'⚠️ Tu respuesta es distinta a la del juego: compáralas.','fs')}
@@ -5546,16 +6100,21 @@ const FAC=(()=>{
 /* ---------- teclado del juego en todas las casillas (el del celular no aparece; el del computador sí funciona) ---------- */
 (()=>{
   const P=document.createElement('div');P.className='gpad';P.hidden=true;let cur=null;
-  ['7','8','9','⌫','4','5','6','−','1','2','3','/','0','.','x','Listo'].forEach(t=>{
+  const NUMK=['7','8','9','⌫','4','5','6','−','1','2','3','/','0','.','x','Listo','abc'],
+    LETK=[...'qwertyuiop',...'asdfghjkl','⌫',...'zxcvbnm','(',')','^','123','+','−','/','=','²','Listo'];
+  const drawP=letters=>{P.replaceChildren();P.style.gridTemplateColumns=letters?'repeat(10,1fr)':'';
+    (letters?LETK:NUMK).forEach(t=>{
     const b=document.createElement('button');b.type='button';b.textContent=t;b.onpointerdown=e=>e.preventDefault();
+    if(t==='abc')b.style.gridColumn='span 4';if(letters&&t==='123')b.style.gridColumn='span 2';if(letters&&t==='Listo')b.style.gridColumn='span 2';
     b.onclick=()=>{
+      if(t==='abc'){drawP(true);return}if(t==='123'){drawP(false);return}
       if(t==='Listo'){P.hidden=true;ov.style.paddingBottom='';if(cur)cur.blur();return}
       if(!cur)return;const v=cur.value,a=cur.selectionStart??v.length,z=cur.selectionEnd??a;let nv,p;
       if(t==='⌫'){const s=a===z&&a>0?a-1:a;nv=v.slice(0,s)+v.slice(z);p=s}else{nv=v.slice(0,a)+t+v.slice(z);p=a+t.length}
       cur.value=nv;cur.focus({preventScroll:true});cur.setSelectionRange(p,p);cur.dispatchEvent(new Event('input',{bubbles:true}));
-    };P.appendChild(b)});
+    };P.appendChild(b)})};drawP(false);
   ov.appendChild(P);
-  const OWN=['lQ','lA'],NAT=['fPin','lS','lT','lH'];
+  const OWN=['lQ','lA'],NAT=['fPin','lS','lT','lH','fcDiv'];
   const mark=e=>{const i=e.target;if(!i||!/^(INPUT|TEXTAREA)$/.test(i.tagName)||i.type==='checkbox'||NAT.includes(i.id))return;i.setAttribute('inputmode','none')};
   ov.addEventListener('pointerdown',mark,true);ov.addEventListener('touchstart',mark,true);
   ov.addEventListener('focusin',e=>{
@@ -5683,7 +6242,7 @@ const FAC=(()=>{
     const old=d.querySelector('.fctab');if(old){old.remove();return}
     const L=list(kind),base=String(c).split(';')[0],pn=document.createElement('div');pn.className='fctab';
     const tbl=document.createElement('div'),inp=document.createElement('input'),note=document.createElement('p');
-    inp.className='field';inp.setAttribute('aria-label','Divisores de la tabla');inp.placeholder='Divisores, por ejemplo 2, 3';
+    inp.className='field';inp.id='fcDiv';inp.setAttribute('inputmode','text');inp.setAttribute('aria-label','Divisores de la tabla');inp.placeholder='Divisores, por ejemplo 2, 3';
     const show=t=>{tbl.replaceChildren();const g=document.createElement('table');t.rows.forEach((r,k)=>{const tr=document.createElement('tr');r.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});const td=document.createElement('td');td.className='dv';td.textContent=k<t.divs.length?t.divs[k]:'';tr.appendChild(td);g.appendChild(tr)});tbl.appendChild(g);
       const f=document.createElement('p');f.textContent='FC numérico = '+(t.divs.length>1?t.divs.join(' × ')+' = ':'')+t.G+(t.custom?' (tabla corregida)':' (tabla automática)');tbl.appendChild(f)};
     const cur=parse(c);show(cur.tab);inp.value=cur.tab.divs.join(', ');
@@ -5702,6 +6261,7 @@ const FAC=(()=>{
     el('fPinBox').hidden=false;el('fPin').value='';el('fPin').focus();
   };
   el('fPin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el('fPinOk').click()}});
+  el('fPin').addEventListener('input',e=>{const t=e.target,v=t.value.replace(/\D/g,'').slice(0,4);if(v!==t.value)t.value=v;if(v.length===4)el('fPinOk').click()});
   el('fPinOk').onclick=()=>{if(el('fPin').value===getPin()){tutorOn=true;openTutor()}else{sfx.buzz();el('fPin').value='';el('fPin').placeholder='PIN incorrecto'}};
   el('fAdd').onclick=()=>{let c;try{c=fromAny2(el('fExpr').value)}catch(e){el('fNote').textContent=e.message+' Puedes agregarlo como ejercicio libre: se abrió abajo.';openFree({q:el('fExpr').value});return}add(c)};
   {const ch=document.createElement('div');ch.id='fChips';ch.className='fchips';const pr=document.createElement('div');pr.id='fPrev';pr.className='fedV';el('fFields').after(ch,pr);let pt;el('fExpr').addEventListener('input',()=>{clearTimeout(pt);el('fNote').textContent='';pt=setTimeout(prevT,350)})}
@@ -5736,6 +6296,72 @@ const FAC=(()=>{
 })();
 
 /* ---------- menú principal: cascada de tarjetas de muestra (sin parar) + opciones abajo ---------- */
+/* Fondo del menú: cuadrícula tenue, estrellas a la deriva y una curva violeta con una tangente dorada que se mueve (canvas, sin librerías). */
+(()=>{
+  const ov=document.getElementById('ovMenu');if(!ov)return;
+  const cv=document.createElement('canvas');cv.id='mnBg';cv.setAttribute('aria-hidden','true');ov.insertBefore(cv,ov.firstChild);
+  const cx=cv.getContext('2d');if(!cx)return;
+  let W=0,H=0,dpr=1,stars=[];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const fit=()=>{dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(110,W*H/9000));stars=Array.from({length:n},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.5,1.7),vx:rnd(-.012,.012),vy:rnd(-.02,-.004),ph:rnd(0,6.28),c:Math.random()<.2?'250,204,21':'167,139,250'}))};
+  const SETS=[{c:[0,0,0,1],t:'f(x) = x³'},{c:[0,-2.2,0,.9],t:'f(x) = 0.9x³ − 2.2x'},{c:[.6,-1.4,-1,.55],t:'f(x) = 0.55x³ − x² − 1.4x + 0.6'},{c:[0,1.2,0,-.8],t:'f(x) = −0.8x³ + 1.2x'}];
+  const ss=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+  const CYC=11,MORPH=2.6;
+  function coefs(t){const i=Math.floor(t/CYC),k=ss((t-i*CYC)/MORPH),A=SETS[i%SETS.length].c,B=SETS[(i+1)%SETS.length].c;
+    /* durante el último tramo del ciclo se transforma hacia la siguiente */
+    const u=ss((t-i*CYC-(CYC-MORPH))/MORPH);return{c:A.map((v,j)=>v+(B[j]-v)*u),a:1-Math.abs(2*u-1)*0,set:SETS[i%SETS.length],u}}
+  const f=(c,x)=>c[0]+x*(c[1]+x*(c[2]+x*c[3])),df=(c,x)=>c[1]+x*(2*c[2]+3*x*c[3]);
+  function draw(ms){
+    const t=(window.__BGT!=null?window.__BGT:ms)/1000;
+    const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04061a');g.addColorStop(1,'#0a0f2e');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    /* cuadrícula */
+    const sc=Math.min(W/4.8,H/5.2),ox=W/2,oy=H*.64,ys=sc*.34;
+    cx.lineWidth=1;cx.strokeStyle='rgba(120,130,210,.07)';cx.beginPath();
+    for(let k=Math.ceil(-ox/(sc/2));k<=Math.floor((W-ox)/(sc/2));k++){const x=ox+k*sc/2;cx.moveTo(x,0);cx.lineTo(x,H)}
+    for(let k=Math.ceil(-(H-oy)/ys);k<=Math.floor(oy/ys);k++){const y=oy-k*ys;cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke();
+    cx.strokeStyle='rgba(150,160,240,.16)';cx.beginPath();cx.moveTo(0,oy);cx.lineTo(W,oy);cx.moveTo(ox,0);cx.lineTo(ox,H);cx.stroke();
+    /* números del plano cartesiano */
+    cx.font='500 10px "JetBrains Mono",monospace';cx.fillStyle='rgba(170,180,255,.4)';cx.textAlign='center';
+    for(let k=Math.ceil(-ox/sc);k<=Math.floor((W-ox)/sc);k++){if(k)cx.fillText(String(k).replace('-','−'),ox+k*sc,oy+13)}
+    cx.textAlign='right';
+    for(let k=Math.ceil(-(H-oy)/ys);k<=Math.floor(oy/ys);k++){if(k&&k%2===0)cx.fillText(String(k).replace('-','−'),ox-5,oy-k*ys+3)}
+    cx.fillText('0',ox-5,oy+13);
+    /* estrellas */
+    for(const s of stars){s.x+=s.vx*16;s.y+=s.vy*16;if(s.y<-4){s.y=H+4;s.x=rnd(0,W)}if(s.x<-4)s.x=W+4;if(s.x>W+4)s.x=-4;
+      const a=.25+.45*(.5+.5*Math.sin(t*1.3+s.ph));cx.fillStyle='rgba('+s.c+','+a.toFixed(3)+')';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+    /* curva y tangente */
+    const{c,set,u}=coefs(t),X=x=>ox+x*sc,Y=v=>oy-v*ys,xmax=Math.max(2.6,W/sc/2+.2);
+    /* dos puntos sobre la curva: uno entra desde −∞ y otro desde +∞, se juntan, recorren la curva y vuelven a salir */
+    const xm=.2,TT=19,tau=t%TT,wander=s=>{const r=ss(s/1.4);return[xm+2.2*Math.sin(.7*s)*r,xm-2.2*Math.sin(.55*s)*r]};
+    let xa,xb,merged=0;
+    if(tau<4.6){const p=ss(tau/4.6);xa=-xmax+(xm+xmax)*p;xb=xmax-(xmax-xm)*p;merged=Math.max(0,(p-.93)/.07)}
+    else if(tau<5.4){xa=xb=xm;merged=1-(tau-4.6)/.8}
+    else if(tau<14){[xa,xb]=wander(tau-5.4)}
+    else{const p=ss((tau-14)/(TT-14)),[ea,eb]=wander(14-5.4);xa=ea+(-xmax-ea)*p;xb=eb+(xmax-eb)*p}
+    const ya=f(c,xa),yb=f(c,xb),dx=xb-xa,m=Math.abs(dx)>.04?(yb-ya)/dx:df(c,(xa+xb)/2);
+    cx.save();cx.globalCompositeOperation='lighter';cx.lineJoin='round';cx.lineCap='round';
+    const path=fn=>{cx.beginPath();let first=true;for(let x=-xmax;x<=xmax;x+=.04){const px=X(x),py=Y(fn(x));if(first){cx.moveTo(px,py);first=false}else cx.lineTo(px,py)}};
+    for(const[w,al]of[[9,.07],[4,.16],[1.6,.85]]){cx.lineWidth=w;cx.strokeStyle='rgba(167,139,250,'+al+')';path(x=>f(c,x));cx.stroke()}
+    const lv=.35+.65*Math.min(1,Math.abs(dx)/.6);
+    for(const[w,al]of[[8,.05],[3.5,.12],[1.4,.7]]){cx.lineWidth=w;cx.strokeStyle='rgba(250,204,21,'+(al*lv).toFixed(3)+')';path(x=>ya+m*(x-xa));cx.stroke()}
+    const dot=(px,py,col)=>{const r=cx.createRadialGradient(px,py,0,px,py,16);r.addColorStop(0,'rgba('+col+',.95)');r.addColorStop(.25,'rgba('+col+',.35)');r.addColorStop(1,'rgba('+col+',0)');cx.fillStyle=r;cx.beginPath();cx.arc(px,py,16,0,6.283);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(px,py,2.2,0,6.283);cx.fill()};
+    dot(X(xa),Y(ya),'167,139,250');dot(X(xb),Y(yb),'250,204,21');
+    if(merged>0){const r=cx.createRadialGradient(X(xm),Y(f(c,xm)),0,X(xm),Y(f(c,xm)),34);r.addColorStop(0,'rgba(255,255,255,'+(.6*merged).toFixed(3)+')');r.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=r;cx.beginPath();cx.arc(X(xm),Y(f(c,xm)),34,0,6.283);cx.fill()}
+    cx.restore();
+    /* etiquetas pequeñas */
+    cx.font='500 11px "JetBrains Mono",monospace';cx.textAlign='left';
+    const la=.55*(1-Math.min(1,u*2)),inb=(px,py,w)=>[Math.max(10,Math.min(W-w,px)),Math.max(20,Math.min(H-24,py))];
+    cx.fillStyle='rgba(190,180,255,'+la.toFixed(3)+')';{const[lx,ly]=inb(X(xa)+14,Y(ya)+28,190);cx.fillText(set.t,lx,ly)}
+    cx.fillStyle='rgba(250,204,21,'+la.toFixed(3)+')';{const b0=ya-m*xa,[lx,ly]=inb(X(xb)+14,Y(yb)-14,170);cx.fillText('g(x) = '+m.toFixed(1)+'x '+(b0<0?'− ':'+ ')+Math.abs(b0).toFixed(1),lx,ly)}
+    /* oscurece arriba y abajo para que el menú se lea bien */
+    const v=cx.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(4,6,26,.55)');v.addColorStop(.3,'rgba(4,6,26,.15)');v.addColorStop(.75,'rgba(4,6,26,.15)');v.addColorStop(1,'rgba(4,6,26,.6)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
+  }
+  fit();window.addEventListener('resize',()=>{fit();if(!ov.hidden)draw(performance.now())});
+  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm){draw(3000);return}
+  const loop=ms=>{if(!ov.hidden&&!document.hidden)draw(ms);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+})();
 (()=>{
   const ov=$('#ovMenu');if(!ov)return;
   if(/^#sala-\d{6}$/.test(location.hash||''))return; // estudiantes que entran por QR: directo al juego
@@ -5763,7 +6389,7 @@ const FAC=(()=>{
   const TEMAS=[
     {id:'algebra',name:'Álgebra',col:'#6f7a55',m:[base('factor'),ren('polinomios','Agrupamiento'),
       nuevo('difcuad','Diferencia de cuadrados','#8a6a3b','a² − b²','Completa los dos paréntesis.'),
-      nuevo('general','Fórmula general','#5f7487','x₁ , x₂','Factoriza usando las raíces de la fórmula general.'),
+      Object.assign(nuevo('general','Fórmula general','#5f7487','x₁ , x₂','Factoriza usando las raíces de la fórmula general.'),{art:A('M10 56H90M50 14V86')+'<path class="gpar" pathLength="1" d="M16 92Q50 -20 84 92"/><circle class="gdt" cx="29.7" cy="56" r="2.8"/><circle class="gdt" cx="70.3" cy="56" r="2.8" style="animation-delay:.25s"/>'+T(29.7,70,'x₁').replace('<text','<text class="gtx"')+T(70.3,70,'x₂').replace('<text','<text class="gtx"')}),
       nuevo('notable','Fórmula notable','#76609a','(a+b)²','Escribe la factorización del trinomio cuadrado perfecto y mira la comprobación en 5 pasos.'),
       ren('sintetica','División sintética',{ready:1,desc:'Completa el cociente con el método de división sintética.'}),
       nuevo('completar','Completación de cuadrados','#9a5a5a','+ − k²','Completa los factores después de completar cuadrados.'),
