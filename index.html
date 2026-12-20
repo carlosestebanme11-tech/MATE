@@ -455,6 +455,14 @@ body.kq #panel,body.kq #ctrlsTutor,body.kq #ctrlsGame,body.kq #speed,body.kq #ta
 #mnToast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#2a2623;border:1px solid #f2c14e;color:#f2c14e;padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
 #mnToast.on{opacity:1}
 /* ===== cuenta del tutor (vidrio) ===== */
+#ovMenu:not(.inhome)>#mnSnd{display:none}
+.nmq{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:16px;background:rgba(5,6,16,.7);backdrop-filter:blur(6px)}
+.nmc{width:min(360px,100%);display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),#15172b;border:1px solid rgba(255,255,255,.2);box-shadow:0 24px 70px rgba(0,0,0,.6);color:#f4efe9}
+.nmc h3{margin:0;font-size:22px}.nmc p{margin:0;color:#c9c2b8;font-size:14px}
+.nmc input{background:rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.28);border-radius:12px;color:#fff;font:inherit;font-size:17px;padding:11px 14px;outline:0}
+.nmc input:focus{border-color:#f0a35e}
+.nmb{border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f0773c,#e2563a)}
+.nmk{border:0;background:none;color:#b9aea4;font:inherit;font-size:14px;cursor:pointer;padding:4px}
 #mnSnd{display:grid;place-items:center;padding:0}
 #mnSnd svg{width:22px;height:22px}
 #mnSnd.mut::after{content:"";position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;background:#c0392b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");border:1.5px solid #2a2623}
@@ -2037,16 +2045,97 @@ async function weighIn(q){
     }
   }finally{if(e===epoch)busy=false;updateGameButtons()}
 }
-/* ---------- historial de partidas (se guarda en este dispositivo; lo ve el tutor en su panel) ---------- */
+/* ---------- historial de partidas ----------
+   Cada partida (individual o en sala) se guarda en este dispositivo y además se envía a una "bitácora" en el mismo broker público
+   que usan las salas (mensajes retenidos en balanzax/v1/log/<id>). El panel del tutor lee esa bitácora, así ve las partidas de
+   cualquier dispositivo, también fuera del horario de tutorías. */
+const RLOG=(()=>{
+  const T='balanzax/v1/log/',brokers=()=>(typeof BX_BROKERS!=='undefined'?(window.BX_BROKERS||BX_BROKERS):[]);
+  const rid=()=>Math.random().toString(36).slice(2,9);
+  const timers={};
+  function pub(e){
+    try{
+      if(typeof WebSocket!=='function'||typeof mqttOpen!=='function')return;
+      clearTimeout(timers[e.id]);
+      timers[e.id]=setTimeout(()=>{
+        const body=JSON.stringify(e);if(body.length>3800)return;
+        brokers().forEach(async u=>{try{const c=await mqttOpen(u,'bxl'+rid(),'balanzax/v1/logw/'+e.id);c.publish(T+e.id,body,true);setTimeout(()=>c.close(),1800)}catch(_){}});
+      },e.role==='sala'?2500:300);
+    }catch(_){}
+  }
+  /* escucha la bitácora; devuelve una función para detenerla */
+  function watch(onEntry,onState){
+    const cl=[];let alive=true,okN=0;
+    try{
+      brokers().forEach(async u=>{
+        try{
+          const c=await mqttOpen(u,'bxr'+rid(),'balanzax/v1/logw/r'+rid());
+          if(!alive){c.close();return}
+          cl.push(c);okN++;if(onState)onState(okN);
+          c.onmsg=(t,p)=>{if(!t.startsWith(T)||!p||p.length>4096)return;try{onEntry(JSON.parse(p))}catch(_){}};
+          c.onclose=()=>{okN=Math.max(0,okN-1);if(onState)onState(okN)};
+          c.subscribe(T+'+');
+        }catch(_){}
+      });
+    }catch(_){}
+    return()=>{alive=false;cl.forEach(c=>{try{c.close()}catch(_){}})};
+  }
+  function del(ids){
+    try{
+      if(!ids.length||typeof mqttOpen!=='function')return;
+      brokers().forEach(async u=>{try{const c=await mqttOpen(u,'bxd'+rid(),'balanzax/v1/logw/d'+rid());ids.forEach(id=>c.publish(T+id,'',true));setTimeout(()=>c.close(),2500)}catch(_){}});
+    }catch(_){}
+  }
+  return{pub,watch,del};
+})();
 const HIST=(()=>{
-  const K='bx_hist';
+  const K='bx_hist',CAP=600;
   const load=()=>{try{const a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}};
-  const save=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(0,400)))}catch(_){}};
-  const myName=()=>{try{return(localStorage.getItem('bx_name')||'').slice(0,16)||'Jugador'}catch(_){return'Jugador'}};
-  function upsert(e){const a=load(),i=a.findIndex(x=>x.id===e.id);if(i>=0){e.ts=a[i].ts;if(JSON.stringify(a[i])===JSON.stringify(e))return;a[i]=e}else{e.ts=Date.now();a.unshift(e)}save(a)}
-  return{load,save,
-    solo(mode,g){try{if(!g||g.room||!g.order)return;if(!g.hid)g.hid='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);upsert({id:g.hid,mode:String(mode||'Juego'),room:'',role:'solo',players:[{n:myName(),s:g.score|0,r:g.right|0,t:g.order.length}]})}catch(_){}},
-    room(code,sid,mode,players){try{if(!code||!sid||!players||!players.length)return;upsert({id:'r'+code+'-'+sid,mode:String(mode||'Juego'),room:String(code),role:'sala',players:players.slice(0,60).map(p=>({n:String(p.n).slice(0,16),s:p.s|0,r:p.r|0,t:p.t|0}))})}catch(_){}}
+  const save=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(0,CAP)))}catch(_){}};
+  const rawName=()=>{try{if(localStorage.getItem('bx_auth')==='1')return'Tutor';return(localStorage.getItem('bx_name')||'').replace(/\s+/g,' ').trim().slice(0,16)}catch(_){return''}};
+  const same=(a,b)=>{const x={...a},y={...b};delete x.u;delete y.u;return JSON.stringify(x)===JSON.stringify(y)};
+  function upsert(e,remote){const a=load(),i=a.findIndex(x=>x.id===e.id);e.u=Date.now();if(i>=0){e.ts=a[i].ts;if(same(a[i],e))return;a[i]=e}else{e.ts=Date.now();a.unshift(e)}save(a);if(remote)RLOG.pub(e)}
+  /* valida lo que llega de la bitácora (cualquiera puede escribir en ella) */
+  const num=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||0)));
+  function clean(o){
+    try{
+      if(!o||typeof o!=='object'||typeof o.id!=='string'||!/^[A-Za-z0-9_-]{3,48}$/.test(o.id)||!Array.isArray(o.players))return null;
+      const room=String(o.room||'');if(!/^\d{0,6}$/.test(room))return null;
+      return{id:o.id,mode:String(o.mode||'Juego').slice(0,60),room,role:o.role==='sala'?'sala':'solo',ts:num(o.ts,1e12,4e12),u:num(o.u,0,4e12),
+        players:o.players.slice(0,60).map(p=>({n:String((p&&p.n)||'Jugador').slice(0,16),s:num(p&&p.s,-1e6,1e6),r:num(p&&p.r,0,1e4),t:num(p&&p.t,0,1e4)}))};
+    }catch(_){return null}
+  }
+  function merge(o){
+    const e=clean(o);if(!e)return false;
+    const a=load(),i=a.findIndex(x=>x.id===e.id);
+    if(i>=0){if((a[i].u||0)>=e.u)return false;a[i]=e}else a.push(e);
+    a.sort((x,y)=>y.ts-x.ts);save(a);return true;
+  }
+  /* pregunta el nombre una sola vez, para que el tutor sepa quién practicó */
+  function askName(done){
+    const w=document.createElement('div');w.className='nmq';
+    const card=document.createElement('form');card.className='nmc';
+    const h=document.createElement('h3');h.textContent='¿Cómo te llamas?';
+    const p=document.createElement('p');p.textContent='Así tu tutor verá tu práctica y tu puntaje.';
+    const i=document.createElement('input');i.type='text';i.maxLength=16;i.placeholder='Tu nombre';i.setAttribute('autocomplete','given-name');i.setAttribute('aria-label','Tu nombre');
+    const b=document.createElement('button');b.type='submit';b.textContent='Guardar';b.className='nmb';
+    const k=document.createElement('button');k.type='button';k.textContent='Ahora no';k.className='nmk';
+    card.append(h,p,i,b,k);w.append(card);document.body.append(w);setTimeout(()=>i.focus(),80);
+    const end=v=>{w.remove();done(v)};
+    card.onsubmit=e=>{e.preventDefault();const v=i.value.replace(/\s+/g,' ').trim().slice(0,16);if(!v){i.focus();return}try{localStorage.setItem('bx_name',v)}catch(_){}end(v)};
+    k.onclick=()=>end('');
+  }
+  let skipped=false;
+  return{load,save,merge,
+    solo(mode,g){try{
+      if(!g||g.room||!g.order)return;if(!g.hid)g.hid='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      const snap={id:g.hid,mode:String(mode||'Juego').slice(0,60),s:g.score|0,r:g.right|0,t:g.order.length};
+      const rec=n=>upsert({id:snap.id,mode:snap.mode,room:'',role:'solo',players:[{n:n||'Jugador',s:snap.s,r:snap.r,t:snap.t}]},true);
+      const nm=rawName();
+      if(nm||skipped)rec(nm);
+      else{skipped=true;rec('');askName(v=>{if(v)rec(v)})}
+    }catch(_){}},
+    room(code,sid,mode,players,remote){try{if(!code||!sid||!players||!players.length)return;upsert({id:'r'+code+'-'+sid,mode:String(mode||'Juego').slice(0,60),room:String(code),role:'sala',players:players.slice(0,60).map(p=>({n:String(p.n).slice(0,16),s:p.s|0,r:p.r|0,t:p.t|0}))},!!remote)}catch(_){}}
   };
 })();
 window.__HIST=HIST;
@@ -2601,7 +2690,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(!rm)return;
       const L=players().map(p=>({me:p.isMe,n:clean(p.presence.n),s:+p.presence.s||0,k:+p.presence.k||0,r:+p.presence.r||0,i:+p.presence.i||0,t:+p.presence.t||0,f:p.presence.f===1,e:p.presence.e===undefined?-1:+p.presence.e}));
       L.sort((a,b)=>b.s-a.s||b.r-a.r||a.n.localeCompare(b.n));
-      try{const hp=hostPeer(),gm=role==='host'?hostGm:(hp&&hp.presence.gm)||'',sid=role==='host'?(hostStage==='lobby'?'':histRound):(rd>0?String(rd):'');if(sid&&L.length)HIST.room(rm.name,sid,gm==='x'?document.getElementById('fName').textContent:gm==='q'?'Ecuaciones cuadráticas':'Ecuaciones lineales',L)}catch(_){}
+      try{const hp=hostPeer(),gm=role==='host'?hostGm:(hp&&hp.presence.gm)||'',sid=rd>0?String(rd):'';if(sid&&L.length)HIST.room(rm.name,sid,gm==='x'?document.getElementById('fName').textContent:gm==='q'?'Ecuaciones cuadráticas':'Ecuaciones lineales',L,role==='host')}catch(_){}
       const done=L.filter(p=>p.e===hostIx).length;
       $('#rmInfo').textContent=role==='host'?(L.length+(L.length===1?' estudiante conectado':' estudiantes conectados')+(hostStage==='play'?' · respondieron '+done+' de '+L.length:'')):(rd?'Juego en curso. Tu puntaje aparece aquí.':'Conectado como '+me+'. Esperando a que el tutor inicie el juego…');
       const tab=$('#rmTab');tab.replaceChildren(row('h',['#','jugador','puntos','racha','ejerc.']));
@@ -6837,7 +6926,7 @@ const FAC=(()=>{
   const tx_fmtTs=t=>new Date(t).toLocaleString('es-CR',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
   const tx_students=()=>{const a=tx_LSg('bx_students',[]);return Array.isArray(a)?a:[]};
   const tx_sessions=()=>{const a=tx_LSg('bx_sess',[]);return Array.isArray(a)?a:[]};
-  const tx_AS={view:'inicio',col:false,light:!!tx_LSg('bx_adm_light',false),sel:null,filter:''};
+  const tx_AS={open:{},view:'inicio',col:false,light:!!tx_LSg('bx_adm_light',false),sel:null,filter:''};
   let tx_main=null,tx_navBtns={};
   const tx_arm=(b,fn)=>{const t=b.textContent;let on=false,tm=0;b.addEventListener('click',e=>{e.stopPropagation();if(!on){on=true;b.textContent='¿Seguro? Toca otra vez';b.classList.add('arm');tm=setTimeout(()=>{on=false;b.textContent=t;b.classList.remove('arm')},3000)}else{clearTimeout(tm);on=false;fn()}})};
   const tx_NAV=[['inicio','Inicio','home'],['partidas','Partidas','games'],['estudiantes','Estudiantes','users'],['asistencia','Asistencia','cal']];
@@ -6860,12 +6949,16 @@ const FAC=(()=>{
     tx_ovD.append(sb,tx_main);
     tx_ovD.addEventListener('click',()=>{menu.hidden=true});
   }
+  let tx_stop=null,tx_rt=0,tx_gone={},tx_n=0;
+  const tx_status=n=>{const e=document.getElementById('cloudSt');if(e)e.textContent=n>0?'● Conectado a la bitácora de partidas':'○ Sin conexión a la bitácora: solo se ven las partidas de este dispositivo'};
+  const tx_refresh=()=>{clearTimeout(tx_rt);tx_rt=setTimeout(()=>{if(tx_ovD.hidden)return;if(tx_AS.view==='partidas'||tx_AS.view==='inicio'){const y=tx_main.scrollTop;tx_render();tx_main.scrollTop=y}},600)};
+  const tx_startWatch=()=>{if(tx_stop)tx_stop();tx_n=0;tx_stop=RLOG.watch(o=>{if(o&&tx_gone[o.id])return;if(HIST.merge(o))tx_refresh()},n=>{tx_n=n;tx_status(n)})};
   function tx_openAdmin(){
     if(!tx_authed())return tx_accOpen();
     tx_AS.col=matchMedia('(max-width:720px)').matches;
-    tx_buildAdmin();tx_ovD.classList.toggle('col',tx_AS.col);tx_ovD.classList.toggle('light',tx_AS.light);tx_ovD.hidden=false;tx_render();
+    tx_buildAdmin();tx_ovD.classList.toggle('col',tx_AS.col);tx_ovD.classList.toggle('light',tx_AS.light);tx_ovD.hidden=false;tx_render();tx_startWatch();
   }
-  function tx_closeAdmin(){tx_ovD.hidden=true}
+  function tx_closeAdmin(){tx_ovD.hidden=true;if(tx_stop){tx_stop();tx_stop=null}}
   window.__openAdmin=tx_openAdmin;
   function tx_render(){
     Object.entries(tx_navBtns).forEach(([k,b])=>b.classList.toggle('on',k===tx_AS.view));
@@ -6880,7 +6973,7 @@ const FAC=(()=>{
     tx_main.append(tx_hh('div',{class:'acards'},
       [[H.length,'Partidas registradas'],[H.filter(x=>x.room).length,'Partidas en sala'],[S.length,'Estudiantes en la lista'],[SS.length,'Sesiones de asistencia']].map(([n,l])=>tx_hh('div',{class:'astat'},tx_hh('b',{text:n}),tx_hh('span',{text:l})))));
     const rec=tx_hh('div',{class:'apanel'},tx_hh('h3',{text:'Últimas partidas'}));
-    if(!H.length)rec.append(tx_hh('p',{class:'aemp',text:'Todavía no hay partidas guardadas. Se registran solas cuando se juega en este dispositivo.'}));
+    if(!H.length)rec.append(tx_hh('p',{class:'aemp',text:'Todavía no hay partidas. Se registran solas cuando alguien juega, solo o en una sala, desde cualquier dispositivo.'}));
     H.slice(0,5).forEach(e=>{const top=(e.players||[])[0];rec.append(tx_hh('div',{class:'arow',style:'margin-bottom:6px'},tx_hh('b',{text:e.mode}),tx_hh('span',{class:'tag'+(e.room?' room':''),text:tx_rowTag(e)}),tx_hh('span',{class:'amsg',style:'margin:0;margin-left:auto',text:(top?top.n+' · '+top.s+' pts · ':'')+tx_fmtTs(e.ts)})))});
     tx_main.append(rec);
     const ses=SS.find(x=>x.date===tx_today());
@@ -6891,21 +6984,22 @@ const FAC=(()=>{
     tx_main.append(pa);
   }
   function tx_vPartidas(){
-    tx_title('Partidas','Cada vez que se juega queda guardado: modo, sala, quiénes estaban y sus puntajes.');
+    tx_title('Partidas','Se registra todo lo que se juega, solo o en sala y desde cualquier dispositivo: modo, sala, quiénes estaban y sus puntajes.');
     const H=HIST.load(),modes=[...new Set(H.map(x=>x.mode))];
     const sel=tx_hh('select',{class:'asel','aria-label':'Filtrar por modo',onchange:()=>{tx_AS.filter=sel.value;tx_render()}},tx_hh('option',{value:'',text:'Todos los modos'}),modes.map(m=>tx_hh('option',{value:m,text:m,selected:tx_AS.filter===m})));
-    const clr=tx_hh('button',{class:'abtn',type:'button',text:'Borrar historial'});tx_arm(clr,()=>{HIST.save([]);tx_render()});
-    tx_main.append(tx_hh('div',{class:'abar'},sel,clr));
+    const clr=tx_hh('button',{class:'abtn',type:'button',text:'Borrar historial'});tx_arm(clr,()=>{const ids=HIST.load().map(x=>x.id);ids.forEach(id=>{tx_gone[id]=1});RLOG.del(ids);HIST.save([]);tx_render()});
+    const rf=tx_hh('button',{class:'abtn',type:'button',text:'Actualizar',onclick:()=>{tx_startWatch();tx_status(0);tx_render()}});
+    tx_main.append(tx_hh('div',{class:'abar'},sel,rf,clr),tx_hh('p',{class:'amsg',id:'cloudSt',style:'margin:-6px 0 14px'}));tx_status(tx_n);
     const L=H.filter(x=>!tx_AS.filter||x.mode===tx_AS.filter);
     if(!L.length){tx_main.append(tx_hh('p',{class:'aemp',text:'No hay partidas para mostrar.'}));return}
     L.forEach(e=>{
       const P=e.players||[];
       const t=tx_hh('table',{class:'at'},tx_hh('tr',null,['Puesto','Jugador','Puntos','Aciertos'].map(x=>tx_hh('th',{text:x}))),
         P.map((p,i)=>tx_hh('tr',null,tx_hh('td',{text:i+1}),tx_hh('td',{text:p.n}),tx_hh('td',{text:p.s}),tx_hh('td',{text:p.t?(p.r||0)+'/'+p.t:'-'}))));
-      const del=tx_hh('button',{class:'abtn',type:'button',text:'Eliminar',style:'margin-top:10px'});tx_arm(del,()=>{HIST.save(HIST.load().filter(x=>x.id!==e.id));tx_render()});
-      tx_main.append(tx_hh('details',{class:'ags'},
+      const del=tx_hh('button',{class:'abtn',type:'button',text:'Eliminar',style:'margin-top:10px'});tx_arm(del,()=>{tx_gone[e.id]=1;RLOG.del([e.id]);HIST.save(HIST.load().filter(x=>x.id!==e.id));tx_render()});
+      const det=tx_hh('details',{class:'ags',open:!!tx_AS.open[e.id],ontoggle:()=>{tx_AS.open[e.id]=det.open}},
         tx_hh('summary',null,tx_hh('b',{text:e.mode}),tx_hh('span',{class:'tag'+(e.room?' room':''),text:tx_rowTag(e)}),tx_hh('span',{class:'tag',text:P.length+(P.length===1?' jugador':' jugadores')}),tx_hh('span',{class:'amsg',style:'margin:0 0 0 auto',text:tx_fmtTs(e.ts)})),
-        tx_hh('div',{class:'agbody'},P.length?t:tx_hh('p',{class:'amsg',text:'Sin jugadores registrados.'}),del)));
+        tx_hh('div',{class:'agbody'},P.length?t:tx_hh('p',{class:'amsg',text:'Sin jugadores registrados.'}),del));tx_main.append(det);
     });
   }
   function tx_vEstudiantes(){
