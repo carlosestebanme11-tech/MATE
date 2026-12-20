@@ -7033,7 +7033,7 @@ const FAC=(()=>{
     tx_main.append(tx_hh('div',{class:'abar'},di,tx_hh('button',{class:'abtn pri',type:'button',text:'＋ Nueva sesión',onclick:()=>{
       const d=di.value||tx_today();let a=tx_sessions(),s=a.find(x=>x.date===d);
       if(!s){s={id:tx_uid(),date:d,marks:{}};a.push(s);tx_LSs('bx_sess',a)}tx_AS.sel=s.id;tx_render()}}),
-      tx_hh('button',{class:'abtn',type:'button',style:'margin-left:auto',text:'Exportar CSV',onclick:tx_exportCsv})));
+      tx_hh('button',{class:'abtn',type:'button',style:'margin-left:auto',text:'Exportar Excel',onclick:tx_exportCsv})));
     if(!SS.length){tx_main.append(tx_hh('p',{class:'aemp',text:'Aún no hay sesiones. Elija una fecha y toque «Nueva sesión».'}));return}
     tx_main.append(tx_hh('div',{class:'achips'},SS.map(s=>{const v=Object.values(s.marks||{});return tx_hh('button',{class:'achip'+(s.id===tx_AS.sel?' on':''),type:'button',onclick:()=>{tx_AS.sel=s.id;tx_render()}},tx_fmtDay(s.date),tx_hh('small',{text:v.filter(x=>x==='p').length+'P·'+v.filter(x=>x==='a').length+'A'}))})));
     const cur=SS.find(x=>x.id===tx_AS.sel);
@@ -7061,13 +7061,67 @@ const FAC=(()=>{
       S.map(s=>{const p=all2.filter(q=>(q.marks||{})[s.id]==='p').length,a=all2.filter(q=>(q.marks||{})[s.id]==='a').length;return tx_hh('tr',null,tx_hh('td',{text:s.name}),tx_hh('td',{text:p}),tx_hh('td',{text:a}),tx_hh('td',{text:p+a?Math.round(100*p/(p+a))+' %':'-'}))}));
     tx_main.append(tx_hh('div',{class:'apanel',style:'margin-top:18px'},tx_hh('h3',{text:'Resumen de todas las sesiones'}),tx_hh('div',{class:'agbody',style:'padding:0'},t)));
   }
+  function tx_zip(files){
+    const enc=new TextEncoder(),T=new Uint32Array(256);
+    for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+    const crc=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=T[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+    const parts=[],cen=[];let off=0;
+    const u16=v=>[v&255,v>>>8&255],u32=v=>[v&255,v>>>8&255,v>>>16&255,v>>>24&255];
+    files.forEach(([name,str])=>{
+      const nm=enc.encode(name),d=enc.encode(str),c=crc(d);
+      const h=new Uint8Array([0x50,0x4B,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),0,0,...nm]);
+      parts.push(h,d);
+      cen.push(new Uint8Array([0x50,0x4B,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off),...nm]));
+      off+=h.length+d.length;
+    });
+    let cl=0;cen.forEach(x=>cl+=x.length);
+    const end=new Uint8Array([0x50,0x4B,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cl),...u32(off),0,0]);
+    return new Blob([...parts,...cen,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
   function tx_exportCsv(){
     const S=tx_students(),SS=tx_sessions().sort((a,b)=>a.date.localeCompare(b.date));
-    const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-    const rows=[['Estudiante',...SS.map(s=>s.date),'Presentes','Ausentes']];
-    S.forEach(s=>{const v=SS.map(x=>({p:'P',a:'A'}[(x.marks||{})[s.id]]||''));rows.push([s.name,...v,v.filter(x=>x==='P').length,v.filter(x=>x==='A').length])});
-    const csv='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
-    try{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=tx_hh('a',{href:u,download:'asistencia-MAT001.csv'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(_){}
+    const X=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const col=n=>{let r='';n++;while(n>0){const m=(n-1)%26;r=String.fromCharCode(65+m)+r;n=Math.floor((n-1)/26)}return r};
+    const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const lab=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);return m?(+m[3])+'-'+MES[+m[2]-1]:d};
+    const N=SS.length,tc=N+1,last=col(tc);
+    const cs=(r,c,v,st)=>'<c r="'+col(c)+r+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>';
+    const ce=(r,c,st)=>'<c r="'+col(c)+r+'" s="'+st+'"/>';
+    let r1=cs(1,0,'MAT001',2)+cs(1,1,'ASISTENCIA DE SESIONES',2);
+    for(let c=2;c<=tc;c++)r1+=ce(1,c,2);
+    let r2=cs(2,0,'NOMBRE',2);
+    SS.forEach((x,i)=>r2+=cs(2,i+1,lab(x.date),2));
+    r2+=ce(2,tc,2);
+    let rows='<row r="1" ht="24" customHeight="1">'+r1+'</row><row r="2" ht="22" customHeight="1">'+r2+'</row>';
+    S.forEach((s,i)=>{
+      const r=i+3;let c='';let p=0;
+      c+=cs(r,0,s.name,1);
+      SS.forEach((x,j)=>{const m=(x.marks||{})[s.id];if(m==='p'){p++;c+=cs(r,j+1,'P',3)}else if(m==='a')c+=cs(r,j+1,'A',4);else c+=ce(r,j+1,5)});
+      const rng=N?col(1)+r+':'+col(N)+r:'';
+      c+='<c r="'+col(tc)+r+'" s="5" t="str"><f>'+(N?'COUNTIF('+rng+',"P")&amp;"/"&amp;'+N:'"0/0"')+'</f><v>'+p+'/'+N+'</v></c>';
+      rows+='<row r="'+r+'" ht="20" customHeight="1">'+c+'</row>';
+    });
+    const lr=Math.max(2,S.length+2);
+    /* fila de totales por sesión */
+    const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="'+(tc+1)+'" width="11" customWidth="1"/></cols><sheetData>'+rows+'</sheetData><mergeCells count="1"><mergeCell ref="B1:'+(N?col(N)+'1':last+'1')+'"/></mergeCells></worksheet>';
+    /* Total: columna combinada en filas 1-2 */
+    let sh=sheet;
+    const tot=cs(1,tc,'Total',2);
+    sh=sh.replace(N?'':'§','');
+    sh=sh.replace('<c r="'+last+'1" s="2"/>',tot);
+    sh=sh.replace('<mergeCells count="1">','<mergeCells count="2"><mergeCell ref="'+last+'1:'+last+'2"/>');
+    const bd='<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>';
+    const xf=(f,fi,al)=>'<xf numFmtId="0" fontId="'+f+'" fillId="'+fi+'" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+al+'" vertical="center" wrapText="1"/></xf>';
+    const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF92D050"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFF0000"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'+bd+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,0,'left')+xf(1,0,'center')+xf(0,2,'center')+xf(0,3,'center')+xf(0,0,'center')+'</cellXfs></styleSheet>';
+    const files=[
+      ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Asistencia" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml',styles],
+      ['xl/worksheets/sheet1.xml',sh]
+    ];
+    try{const u=URL.createObjectURL(tx_zip(files));const a=tx_hh('a',{href:u,download:'asistencia-MAT001.xlsx'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(_){}
   }
   ov.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mnFs')))keepFs()});
   const unlock=()=>{if(ov.hidden)return;try{getAC()}catch(e){}menuMusic.start()};
