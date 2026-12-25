@@ -6955,18 +6955,29 @@ const FAC=(()=>{
   const tx_startWatch=()=>{if(tx_stop)tx_stop();tx_n=0;tx_stop=RLOG.watch(o=>{if(o&&tx_gone[o.id])return;if(HIST.merge(o))tx_refresh()},n=>{tx_n=n;tx_status(n)})};
   function tx_openAdmin(){
     if(!tx_authed())return tx_accOpen();
-    tx_AS.col=matchMedia('(max-width:720px)').matches;
+    tx_AS.col=matchMedia('(max-width:720px)').matches;tx_AS.key=false;
     tx_buildAdmin();tx_ovD.classList.toggle('col',tx_AS.col);tx_ovD.classList.toggle('light',tx_AS.light);tx_ovD.hidden=false;tx_render();tx_startWatch();
   }
-  function tx_closeAdmin(){tx_ovD.hidden=true;if(tx_stop){tx_stop();tx_stop=null}}
+  function tx_closeAdmin(){tx_ovD.hidden=true;tx_AS.key=false;if(tx_stop){tx_stop();tx_stop=null}}
   window.__openAdmin=tx_openAdmin;
   function tx_render(){
     Object.entries(tx_navBtns).forEach(([k,b])=>b.classList.toggle('on',k===tx_AS.view));
     tx_main.replaceChildren();tx_main.scrollTop=0;
+    if(!tx_AS.key&&tx_AS.view!=='estudiantes'){tx_vLock();return}
     ({inicio:tx_vInicio,partidas:tx_vPartidas,estudiantes:tx_vEstudiantes,asistencia:tx_vAsistencia})[tx_AS.view]();
   }
   const tx_title=(t,s)=>tx_main.append(tx_hh('h1',{text:t}),tx_hh('p',{class:'sub',text:s}));
   const tx_rowTag=e=>e.room?'Sala '+e.room:'Individual';
+  const tx_keyOk=v=>String(v||'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()==='milu';
+  function tx_vLock(){
+    tx_title('Palabra clave','Para ver las partidas y la asistencia escribe la palabra clave.');
+    const inp=tx_hh('input',{class:'ainp',type:'password',placeholder:'Palabra clave',maxlength:40,autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:false,'aria-label':'Palabra clave',style:'flex:1;min-width:180px'});
+    const msg=tx_hh('p',{class:'amsg',style:'margin:8px 0 0;min-height:1.2em',role:'alert'});
+    const go=()=>{if(tx_keyOk(inp.value)){tx_AS.key=true;tx_render()}else{msg.textContent='Palabra clave incorrecta.';inp.value='';inp.focus()}};
+    inp.onkeydown=e=>{if(e.key==='Enter')go()};
+    tx_main.append(tx_hh('div',{class:'apanel'},tx_hh('h3',{text:'Sección protegida'}),tx_hh('div',{class:'abar',style:'margin:10px 0 0'},inp,tx_hh('button',{class:'abtn pri',type:'button',text:'Entrar',onclick:go})),msg));
+    setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(_){}},50);
+  }
   function tx_vInicio(){
     tx_title('Hola, Caem11','Resumen de tu actividad.');
     const H=HIST.load(),S=tx_students(),SS=tx_sessions();
